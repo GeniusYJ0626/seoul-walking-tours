@@ -775,7 +775,11 @@ function renderSVG() {
     return { x, y };
   }
 
-  const pts = STOPS.map(s => ({ ...s, ...proj(s.lat, s.lng) }));
+  const pts = STOPS.map(s => {
+    const p = proj(s.lat, s.lng);
+    const n = NUDGE[s.id] || [0, 0];
+    return { ...s, x: p.x + n[0], y: p.y + n[1] };
+  });
   const pathD = pts.map((p, i) => (i === 0 ? `M ${p.x.toFixed(1)} ${p.y.toFixed(1)}` : `L ${p.x.toFixed(1)} ${p.y.toFixed(1)}`)).join(' ');
 
   // 옛 삼청동천 물길 (개략)
@@ -816,18 +820,27 @@ function renderSVG() {
   html += `<path d="${streamD}" fill="none" stroke="var(--water)" stroke-width="1.6" stroke-dasharray="3 4" opacity="0.8"/>`;
   html += `<path d="${pathD}" fill="none" stroke="var(--accent)" stroke-width="2.5" stroke-dasharray="6 4" opacity="0.7"/>`;
 
+  const NUDGE = {
+    5: [10, 6],
+    6: [14, -6],
+    7: [10, 0],
+    8: [-24, 26],
+    9: [-4, -18],
+    10: [26, 16]
+  };
+
   const offsets = {
-    1: [14, 4],
-    2: [14, -4],
-    3: [-14, 4],
-    4: [-14, -8],
-    5: [14, 16],
-    6: [14, 2],
-    7: [14, 4],
-    8: [-16, -10],
-    9: [14, -6],
-    10: [14, 14],
-    11: [-16, 4]
+    1: [14, 4, 'start'],
+    2: [14, -4, 'start'],
+    3: [-14, 4, 'end'],
+    4: [-14, -8, 'end'],
+    5: [14, 16, 'start'],
+    6: [14, 2, 'start'],
+    7: [14, 4, 'start'],
+    8: [-2, 22, 'middle'],
+    9: [0, -20, 'middle'],
+    10: [16, 14, 'start'],
+    11: [-16, 4, 'end']
   };
 
   pts.forEach(p => {
@@ -835,8 +848,7 @@ function renderSVG() {
     const isDone = getSaved(p.id);
     const fill = isSel ? '#2F7F9E' : (isDone ? '#2E6B5E' : '#3A434D');
     const r = isSel ? 15 : 12;
-    const [dx, dy] = offsets[p.id] || [14, 4];
-    const anchor = dx < 0 ? 'end' : 'start';
+    const [dx, dy, anchor] = offsets[p.id] || [14, 4, 'start'];
     html += `
       <g class="pin-group" onclick="selectStop(${p.id})" role="button" tabindex="0" aria-label="${p.name}">
         ${isSel ? `<circle cx="${p.x}" cy="${p.y}" r="21" fill="#2F7F9E" opacity="0.18"/>` : ''}
