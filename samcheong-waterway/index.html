@@ -1224,6 +1224,7 @@
       font-size: 0.86rem;
       color: var(--on-surface-variant);
     }
+    #course-total-duration { white-space: nowrap; }
     .closing-footer p {
       margin: var(--space-xs) 0 0;
       max-width: 62ch;
@@ -1790,7 +1791,7 @@
         walk: 6,
         legShort: `도보 4분`,
         keyOps: `상시 · 주거 골목`,
-        label: [-16, 14, `end`],
+        label: [-16, -8, `end`],
         mapQuery: `팔판길 서울 종로구 팔판길`
       },
       {
@@ -1974,7 +1975,7 @@
         walk: 2,
         legShort: `도보 4분`,
         keyOps: `성인 15,000원 · 월 휴관 · 당일 관람`,
-        label: [14, 20, `start`],
+        label: [14, 6, `start`],
         mapQuery: `뮤지엄한미 삼청 서울 종로구 삼청로9길 45`
       },
       {
@@ -2023,7 +2024,7 @@
         walk: 2,
         legShort: `도보 2분`,
         keyOps: `상시 · 마을 골목 물길`,
-        label: [14, -6, `start`],
+        label: [14, 4, `start`],
         mapQuery: `삼청동천 삼청로11길 19`
       },
       {
@@ -2072,7 +2073,7 @@
         walk: 10,
         legShort: `도보 2분`,
         keyOps: `상시 · 예불 시간 정숙`,
-        label: [-14, -8, `end`],
+        label: [-14, -4, `end`],
         mapQuery: `칠보사 서울 종로구 삼청로9길 51`
       },
       {
@@ -2117,7 +2118,7 @@
         walk: 0,
         legShort: `도보 10분`,
         keyOps: `무료 · 숲속도서관 월 휴관`,
-        label: [-16, 4, `end`],
+        label: [0, -17, `middle`],
         mapQuery: `삼청공원 서울 종로구 북촌로 134-1`
       }
     ];
@@ -2986,7 +2987,7 @@
     }
 
     // 가까이 붙은 8·9·10 지점을 읽기 쉽게 조금씩 밀어 놓는다
-    const NUDGE = { 7: [2, 22], 8: [34, 2], 9: [-6, -22] };
+    const NUDGE = { 7: [-7, 15], 8: [19, 6], 9: [-12, -24] };
     let nodePts = [];
 
     function buildGraphic() {
@@ -3023,7 +3024,7 @@
         <text x="22" y="26" font-family="var(--font-label)" font-size="10.5" fill="var(--on-surface-variant)">N ↑ · 개략 도보 노선도 (실제 약 4.3km · 거리·방향은 도식)</text>
         <path d="${streamD}" fill="none" stroke="var(--water, #2f7f9e)" stroke-width="8" stroke-linecap="round" stroke-linejoin="round" opacity="0.14" />
         <path d="${streamD}" fill="none" stroke="var(--water, #2f7f9e)" stroke-width="1.6" stroke-dasharray="4 4" opacity="0.85" />
-        <text x="${streamPts[1][0] + 8}" y="${streamPts[1][1] - 8}" font-family="var(--font-label)" font-size="10" fill="var(--water, #2f7f9e)">옛 삼청동천 물길</text>
+        <text x="70" y="58" font-family="var(--font-label)" font-size="10" fill="var(--water, #2f7f9e)">옛 삼청동천 물길</text>
         <text x="${north[0]}" y="${north[1] - 6}" text-anchor="middle" font-family="var(--font-label)" font-size="10.5" fill="var(--on-surface-variant)">북악산</text>
         <text x="${startPt[0] + 8}" y="${startPt[1] + 16}" font-family="var(--font-label)" font-size="10" fill="var(--on-surface-variant)">안국역 2번 출구</text>
         <g>
