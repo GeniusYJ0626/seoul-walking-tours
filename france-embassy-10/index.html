@@ -1,0 +1,752 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
+<title>프랑스대사관 출발 10곳 도보 투어 · 서울 도보 투어</title>
+<meta name="description" content="주한 프랑스대사관에서 출발해 충정로·서소문·경기감영지·손기정공원·만리재까지 걷는 10곳 도보 코스. 1장 동선 지도, 시간표, 장소별 해설과 방문 체크.">
+<meta name="theme-color" content="#FAF7F2" media="(prefers-color-scheme: light)">
+<meta name="theme-color" content="#141619" media="(prefers-color-scheme: dark)">
+<meta property="og:type" content="article">
+<meta property="og:title" content="프랑스대사관 출발 10곳 도보 투어">
+<meta property="og:description" content="충정로·서소문·경기감영지·손기정공원·만리재까지, 10곳을 잇는 서울 도보 코스.">
+<link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><rect width='100' height='100' rx='22' fill='%23C85A32'/><text x='50' y='70' font-size='58' text-anchor='middle' fill='%23fff' font-family='sans-serif'>🚶</text></svg>">
+<style>
+  :root {
+    --bg: #FAF7F2;
+    --surface: #FFFFFF;
+    --surface-2: #F3EDE3;
+    --ink: #1E242B;
+    --muted: #626973;
+    --line: #E4DCCF;
+    --accent: #C85A32;
+    --accent-soft: #FBECE6;
+    --sage: #2E6B5E;
+    --sage-soft: #E7F2EF;
+    --amber: #A66A1F;
+    --amber-soft: #FBF1E1;
+    --shadow: 0 4px 18px rgba(30, 36, 43, 0.06);
+  }
+  @media (prefers-color-scheme: dark) {
+    :root {
+      --bg: #141619;
+      --surface: #1E2126;
+      --surface-2: #262A31;
+      --ink: #F2EFE9;
+      --muted: #A3AAB4;
+      --line: #323741;
+      --accent: #E27750;
+      --accent-soft: rgba(226, 119, 80, 0.16);
+      --sage: #67B8A5;
+      --sage-soft: rgba(103, 184, 165, 0.16);
+      --amber: #E4A853;
+      --amber-soft: rgba(228, 168, 83, 0.16);
+      --shadow: 0 6px 20px rgba(0, 0, 0, 0.35);
+    }
+  }
+  * { box-sizing: border-box; }
+  html, body {
+    margin: 0;
+    padding: 0;
+    background: var(--bg);
+    color: var(--ink);
+    font-family: 'Pretendard', -apple-system, BlinkMacSystemFont, 'Malgun Gothic', 'Apple SD Gothic Neo', sans-serif;
+    line-height: 1.6;
+    -webkit-font-smoothing: antialiased;
+    -webkit-text-size-adjust: 100%;
+  }
+  a { color: var(--accent); }
+  .wrap {
+    max-width: 1080px;
+    margin: 0 auto;
+    padding: 16px 16px calc(36px + env(safe-area-inset-bottom));
+  }
+  .topnav {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    font-size: 13px;
+    font-weight: 600;
+    padding: 2px 0 10px;
+  }
+  .topnav a { text-decoration: none; }
+  .topnav span { color: var(--muted); font-weight: 500; }
+  header {
+    padding: 8px 4px 16px;
+    border-bottom: 1px solid var(--line);
+    margin-bottom: 16px;
+  }
+  .eyebrow {
+    font-size: 12px;
+    font-weight: 700;
+    letter-spacing: 0.06em;
+    color: var(--accent);
+  }
+  h1 {
+    font-family: 'Hahmlet', Georgia, serif;
+    font-size: 24px;
+    line-height: 1.3;
+    margin: 4px 0 6px;
+  }
+  .sub {
+    font-size: 14px;
+    color: var(--muted);
+    margin: 0;
+  }
+  .progress-bar {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    margin-top: 12px;
+    font-size: 13px;
+    color: var(--muted);
+  }
+  .track {
+    flex: 1;
+    height: 6px;
+    background: var(--line);
+    border-radius: 999px;
+    overflow: hidden;
+  }
+  .fill {
+    height: 100%;
+    width: 0%;
+    background: var(--sage);
+    transition: width 0.25s ease;
+  }
+  .layout {
+    display: grid;
+    grid-template-columns: 1fr;
+    gap: 16px;
+  }
+  @media (min-width: 860px) {
+    .layout {
+      grid-template-columns: 1.05fr 1fr;
+      align-items: start;
+    }
+    .sticky-col { position: sticky; top: 16px; }
+  }
+  .card {
+    background: var(--surface);
+    border: 1px solid var(--line);
+    border-radius: 16px;
+    box-shadow: var(--shadow);
+    overflow: hidden;
+  }
+  .map-head {
+    padding: 14px 16px 10px;
+    display: flex;
+    justify-content: space-between;
+    align-items: baseline;
+    gap: 10px;
+    border-bottom: 1px solid var(--line);
+  }
+  .map-head h2 {
+    font-family: 'Hahmlet', serif;
+    font-size: 16px;
+    margin: 0;
+  }
+  .map-head span {
+    font-size: 12px;
+    color: var(--muted);
+    text-align: right;
+  }
+  .svg-box {
+    background: var(--surface-2);
+    padding: 10px;
+  }
+  svg#routeMap {
+    width: 100%;
+    height: auto;
+    display: block;
+    border-radius: 10px;
+    background: var(--surface);
+    border: 1px solid var(--line);
+  }
+  .pin-group { cursor: pointer; }
+  .pin-circle { transition: fill 0.15s ease; }
+  .open-box {
+    border-top: 1px solid var(--line);
+    padding: 12px 14px 14px;
+  }
+  .open-head {
+    display: flex;
+    justify-content: space-between;
+    align-items: baseline;
+    gap: 8px;
+  }
+  .open-head strong { font-size: 14px; }
+  .open-head span { font-size: 12px; color: var(--muted); white-space: nowrap; }
+  .open-addr {
+    margin: 2px 0 10px;
+    font-size: 12px;
+    color: var(--muted);
+  }
+  .open-btns {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 8px;
+  }
+  .btn-link {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    gap: 4px;
+    min-height: 38px;
+    font-size: 12.5px;
+    font-weight: 700;
+    color: var(--accent);
+    background: var(--accent-soft);
+    border: 1px solid transparent;
+    padding: 8px 6px;
+    border-radius: 10px;
+    text-decoration: none;
+    text-align: center;
+    line-height: 1.2;
+  }
+  .btn-link.naver { color: #03A94D; background: var(--sage-soft); }
+  .btn-link.kakao { color: #3A2E1F; background: #FAE100; }
+  @media (prefers-color-scheme: dark) {
+    .btn-link.kakao { color: #241C10; }
+  }
+  .btn-link:active { opacity: 0.75; }
+  .route-btn {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 6px;
+    margin: 0 14px 12px;
+    min-height: 40px;
+    font-size: 13px;
+    font-weight: 700;
+    color: var(--ink);
+    background: var(--surface-2);
+    border: 1px solid var(--line);
+    border-radius: 10px;
+    text-decoration: none;
+  }
+  .chips {
+    display: flex;
+    gap: 6px;
+    overflow-x: auto;
+    padding: 10px 14px;
+    border-bottom: 1px solid var(--line);
+    scrollbar-width: none;
+    -webkit-overflow-scrolling: touch;
+  }
+  .chips::-webkit-scrollbar { display: none; }
+  .chip {
+    flex: 0 0 auto;
+    border: 1px solid var(--line);
+    background: var(--surface-2);
+    color: var(--ink);
+    border-radius: 999px;
+    padding: 5px 11px;
+    font-size: 12px;
+    font-weight: 600;
+    cursor: pointer;
+    font-family: inherit;
+  }
+  .chip.active {
+    background: var(--accent);
+    color: #fff;
+    border-color: var(--accent);
+  }
+  .detail-body { padding: 16px; }
+  .badge {
+    display: inline-block;
+    font-size: 11px;
+    font-weight: 700;
+    padding: 3px 8px;
+    border-radius: 6px;
+    margin-bottom: 8px;
+  }
+  .badge.open { background: var(--sage-soft); color: var(--sage); }
+  .badge.warn { background: var(--amber-soft); color: var(--amber); }
+  .detail-title {
+    font-family: 'Hahmlet', serif;
+    font-size: 20px;
+    margin: 0 0 4px;
+    line-height: 1.35;
+  }
+  .detail-meta {
+    font-size: 13px;
+    color: var(--muted);
+    margin: 0 0 12px;
+  }
+  .detail-sec { margin-bottom: 12px; }
+  .detail-sec h3 {
+    font-size: 12px;
+    font-weight: 700;
+    color: var(--accent);
+    margin: 0 0 4px;
+    letter-spacing: 0.03em;
+  }
+  .detail-sec p { margin: 0; font-size: 14px; }
+  .check-row {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    padding: 12px 14px;
+    background: var(--surface-2);
+    border-radius: 10px;
+    cursor: pointer;
+    margin-top: 12px;
+    user-select: none;
+  }
+  .check-row input { width: 18px; height: 18px; accent-color: var(--sage); }
+  .list-card { margin-top: 16px; }
+  .stop-item {
+    display: flex;
+    align-items: flex-start;
+    gap: 12px;
+    padding: 12px 16px;
+    border-bottom: 1px solid var(--line);
+    cursor: pointer;
+  }
+  .stop-item:last-child { border-bottom: none; }
+  .stop-item.active { background: var(--accent-soft); }
+  .stop-num {
+    flex: 0 0 26px;
+    height: 26px;
+    border-radius: 50%;
+    background: var(--accent);
+    color: #fff;
+    font-size: 12px;
+    font-weight: 700;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    margin-top: 2px;
+  }
+  .stop-item.done .stop-num { background: var(--sage); }
+  .stop-info { flex: 1; min-width: 0; }
+  .stop-info strong { display: block; font-size: 15px; line-height: 1.4; }
+  .stop-info span { display: block; font-size: 12px; color: var(--muted); }
+  .stop-check {
+    width: 20px;
+    height: 20px;
+    margin-top: 4px;
+    accent-color: var(--sage);
+  }
+  footer {
+    margin-top: 24px;
+    padding-top: 14px;
+    border-top: 1px solid var(--line);
+    font-size: 12px;
+    color: var(--muted);
+  }
+  footer p { margin: 0 0 4px; }
+  @media (max-width: 380px) {
+    h1 { font-size: 21px; }
+    .open-btns { grid-template-columns: 1fr; }
+  }
+</style>
+</head>
+<body>
+<div class="wrap">
+  <nav class="topnav"><a href="../">← 서울 도보 투어</a> <span>/ 프랑스대사관 출발 10곳</span></nav>
+
+  <header>
+    <div class="eyebrow">2026.12.21 (월) 11:00 출발 · 10곳 도보 코스</div>
+    <h1>🇫🇷 프랑스대사관 출발 10곳 도보 투어</h1>
+    <p class="sub">대사관 → 충정로·서소문·경기감영지(북쪽) → 손기정공원·만리재(남서쪽) · 일몰 17:14 전 애오개역 하산</p>
+    <div class="progress-bar">
+      <div class="track"><div class="fill" id="progressFill"></div></div>
+      <span id="progressText">0 / 10 완료</span>
+    </div>
+  </header>
+
+  <div class="layout">
+    <div class="sticky-col">
+      <div class="card">
+        <div class="map-head">
+          <h2>🗺️ 1장짜리 전체 동선 지도</h2>
+          <span>핀을 누르면 상세가 바뀝니다</span>
+        </div>
+        <div class="svg-box">
+          <svg id="routeMap" viewBox="0 0 420 460" role="img" aria-label="프랑스대사관 10곳 도보 동선 지도"></svg>
+        </div>
+        <a class="route-btn" id="routeLink" href="#" target="_blank" rel="noopener">🧭 10곳 전체 동선을 구글 지도로 열기 ↗</a>
+        <div class="open-box">
+          <div class="open-head">
+            <strong id="gmapLabel">1. 주한 프랑스대사관</strong>
+            <span id="gmapTime">10:45~11:50</span>
+          </div>
+          <p class="open-addr" id="gmapAddr">서대문구 서소문로 43-12</p>
+          <div class="open-btns">
+            <a id="naverLink" class="btn-link naver" href="#" target="_blank" rel="noopener">네이버 지도</a>
+            <a id="kakaoLink" class="btn-link kakao" href="#" target="_blank" rel="noopener">카카오맵</a>
+            <a id="googleLink" class="btn-link" href="#" target="_blank" rel="noopener">구글 지도</a>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <div>
+      <div class="card">
+        <div class="chips" id="chipBar"></div>
+        <div class="detail-body">
+          <span class="badge open" id="dBadge">월요일 오픈</span>
+          <h2 class="detail-title" id="dTitle"></h2>
+          <p class="detail-meta" id="dMeta"></p>
+          <div class="detail-sec">
+            <h3>역사적 의미</h3>
+            <p id="dHistory"></p>
+          </div>
+          <div class="detail-sec">
+            <h3>현장 뷰포인트</h3>
+            <p id="dView"></p>
+          </div>
+          <div class="detail-sec" id="dWarnBox">
+            <h3>방문 유의</h3>
+            <p id="dWarn"></p>
+          </div>
+          <label class="check-row">
+            <input type="checkbox" id="dCheck">
+            <span>이 장소 답사 완료 표시</span>
+          </label>
+        </div>
+      </div>
+
+      <div class="card list-card" id="stopList"></div>
+    </div>
+  </div>
+
+  <footer>
+    <p>체크 표시는 이 브라우저에만 저장됩니다(다른 기기와 공유되지 않음).</p>
+    <p>운영시간·휴관일은 바뀔 수 있으니 방문 전에 한 번 더 확인하세요.</p>
+  </footer>
+</div>
+
+<script>
+const STOPS = [
+  {
+    id: 1,
+    short: "프랑스대사관",
+    name: "1. 주한 프랑스대사관",
+    time: "10:45~11:50",
+    status: "11:00 예약 관람",
+    statusType: "open",
+    addr: "서대문구 서소문로 43-12",
+    lat: 37.561502,
+    lng: 126.965418,
+    history: "1905년 을사늑약에 항거해 순국한 충정공 민영환의 별장 터(합동 30번지)를, 1910년 영사관으로 격하된 프랑스가 금 1만 2천 원에 매입했습니다. 1962년 김중업이 한옥 배치(둥근 정원을 감싼 4개 동)와 한옥 처마처럼 들린 지붕을 완공했고, 2023년 4월 조민석 건축가 리모델링으로 원형을 되찾았습니다.",
+    view: "① 1층 필로티(빈 아래층) 덕분에 지붕이 떠 보이는 선 ② 관저 외벽에 윤명로·김종학 화백이 옛 기와·자기를 부숴 붙인 모자이크 ③ 한불 수교 140주년 《이배 – 장-미셸 오토니엘》 전시(옥상 펜스 브론즈 붓질, 유리벽 앞 금빛 목걸이, 정원 연꽃).",
+    warn: "11시 예약 회차이므로 10~15분 일찍 도착해 신분 확인에 여유를 두세요."
+  },
+  {
+    id: 2,
+    short: "프랑스로",
+    name: "2. 프랑스로 · 충정로2길 골목",
+    time: "11:50~",
+    status: "상시 개방",
+    statusType: "open",
+    addr: "서대문구 충정로2길 일대 (약 300m)",
+    lat: 37.560691,
+    lng: 126.964054,
+    history: "2019년 6월 서대문구가 대사관 제안을 받아 지정한 첫 명예도로명(2029년 5월까지 유효)입니다. 충정로는 일제강점기 '죽첨정'이었다가 1946년 민영환의 시호를 따서 바꿨고, 합동은 만초천의 조개(蛤), 미근동은 '미나리가 물결치는 마을'에서 유래했습니다.",
+    view: "대사관 담장을 따라 붙은 프랑스 문화 타일 벽화와 집집마다 달린 '프랑스로' 명판, 그리고 충정각(붉은 벽돌)·대사관 담장·단층 순대국집(백암토종순대)이 한 화면에 겹치는 언덕 구도.",
+    warn: "언덕 골목과 계단이 있어 편한 신발을 권합니다."
+  },
+  {
+    id: 3,
+    short: "충정각",
+    name: "3. 충정각",
+    time: "~12:15",
+    status: "월요일 오픈 (식사 가능)",
+    statusType: "open",
+    addr: "서대문구 충정로2길 8",
+    lat: 37.560480,
+    lng: 126.963693,
+    history: "대한제국 전차·전등을 부설한 한성전기회사 기사장 미국인 R. A. 맥렐란이 살던 집(1901~1903년 헨리 볼드 고든 설계 추정). 2022년 서울시는 마포로5구역 재개발에서 '서울에 남은 서양식 건물 중 유일한 9각형 터릿'을 이유로 보전을 결정했습니다.",
+    view: "① 축대 위에 얹혀 2층이 3층처럼 보이는 높이감 ② 북서쪽 모서리의 9각형 터릿과 그 한 면에 난 현관문 ③ 붉은 벽돌 벽에 검은 벽돌로 액센트를 준 창문 둘레.",
+    warn: "현재 이탈리안 레스토랑·전시 공간으로 운영 중입니다. 식사 없이 외관만 볼 때는 담장 밖에서 조용히 보세요."
+  },
+  {
+    id: 4,
+    short: "충정아파트",
+    name: "4. 충정아파트",
+    time: "12:15~12:30",
+    status: "외관만 관람 (거주 건물)",
+    statusType: "warn",
+    addr: "서대문구 충정로 30",
+    lat: 37.561561,
+    lng: 126.964095,
+    history: "건축물대장 기준 1937년 8월 29일 준공된 국내 현존 최고령 철근콘크리트 아파트(당시 52세대). 6·25 때 인민재판소·트레머 호텔, 1961년 코리아관광호텔 사기극을 거쳤고 1979년 도로 확장으로 전면 7~8m가 잘려 나갔습니다. 2026년 6월 두산건설이 시공사로 선정됐으나 아직 철거 전입니다.",
+    view: "① 1층 상가보다 위층 주거 층고가 높아 가로 띠가 하나 더 있어 보이는 실루엣 ② 1979년 잘린 뒤 주민들이 마당 쪽으로 덧댄 계단·복도 ③ 1962년 불법 증축한 5층.",
+    warn: "주민 거주 건물이라 내부 출입·촬영 금지! 반드시 길 건너 인도에서만 보세요."
+  },
+  {
+    id: 5,
+    short: "서소문건널목",
+    name: "5. 서소문 철길 건널목",
+    time: "12:35~",
+    status: "상시 개방 (공사 주의)",
+    statusType: "warn",
+    addr: "서대문구 서소문로 철길 건널목",
+    lat: 37.561780,
+    lng: 126.968680,
+    history: "사라진 한양 서소문(소의문) 자리에 일제가 경의선 서소문역을 두었던 곳입니다. 하루 550~600회 열차가 지나고 보행·차량 통행량이 하루 8만 8천 회가 넘어 전국 18번째로 바쁜 건널목이며, 영화 《타짜》 촬영지입니다.",
+    view: "5분마다 차단기가 내려오는 풍경과 함께 위를 보세요. 1966년 지은 서소문고가차도가 2026년 7월 철거 완료된 뒤, 2026년 8월부터 2029년 개통 목표인 새 고가 신설 공사가 진행 중입니다.",
+    warn: "공사 펜스 안과 선로 위 출입은 절대 금지입니다. 인도에서만 관람하세요."
+  },
+  {
+    id: 6,
+    short: "서소문아파트",
+    name: "6. 서소문아파트",
+    time: "~13:05",
+    status: "외관·통로 상시",
+    statusType: "open",
+    addr: "서대문구 충정로 28",
+    lat: 37.562728,
+    lng: 126.968071,
+    history: "만초천(욱천)을 복개한 물길 위에 1971~72년 세운 길이 115m·126가구 상가아파트입니다. 하천 위라 대지권이 없어 재건축이 불가능한 '보존의 역설' 덕분에 원형이 남아 있습니다.",
+    view: "① 둥글게 보이지만 실제로는 3-4동, 6-7동 사이에서 두 번 꺾인 세 직선 ② 7동과 8동 사이 상가 한 칸을 터서 뒷골목으로 이어 놓은 개구부 ③ 통로 안에서 올려다본 복도·전선과 1층 맨홀.",
+    warn: "거주 건물입니다. 주민 얼굴이 나오지 않게 조용히 지나가세요."
+  },
+  {
+    id: 7,
+    short: "경기감영지",
+    name: "7. 경기감영지 유적 전시관",
+    time: "13:15~13:55",
+    status: "월요일 오픈 (06:00~19:00, 무료)",
+    statusType: "open",
+    addr: "종로구 통일로 134 디타워 돈의문 B1",
+    lat: 37.566507,
+    lng: 126.966453,
+    history: "1460년 무렵 돈의문 밖으로 옮겨와 1896년까지 경기도 관찰사가 행정·사법을 맡던 '조선의 경기도청'입니다. 2015년 빌딩 건설 중 지하에서 관풍각 터·연못(원지)·내아 유구가 원형 그대로 발굴돼 무료 전시관으로 열었습니다.",
+    view: "① 네모난 연못(원지) 유구와 관풍각 초석 ② 삼성 리움 소장 보물 제1394호 〈경기감영도 병풍〉 확대 사진(돈의문·영은문·연꽃 연못·감사의 긴 행렬) ③ 나오며 건물 뒤편 한양도성 언덕 연결.",
+    warn: "평일만 엽니다(주말·공휴일 휴관). 12/21 월요일은 정상 오픈합니다."
+  },
+  {
+    id: 8,
+    short: "손기정공원",
+    name: "8. 손기정체육공원 · 월계관수",
+    time: "14:15~14:45",
+    status: "공원 상시 (기념관 월요일 휴관)",
+    statusType: "warn",
+    addr: "중구 손기정로 101",
+    lat: 37.555930,
+    lng: 126.965107,
+    history: "손기정 선생이 1936년 베를린올림픽 마라톤을 우승할 때 다녔던 양정고보 자리가 1988년 학교 이전 뒤 공원이 됐습니다. 1918년 양정고보 구관 건물이 기념관입니다.",
+    view: "기념관 앞 20m 높이의 손기정 월계관 기념수(서울시 기념물 제5호). 시상대에서 일장기를 가릴 때 든 묘목을 1936년 심은 것인데, 당시 월계수 잎이 모자라 미국참나무(대왕참나무)로 대신했기 때문에 실제로는 도토리가 열리는 참나무입니다! 바닥에 떨어진 잎 모양을 확인해 보세요. 1918년 구관 벽돌 아치와 한국전쟁 총흔, 심훈 시비도 야외에서 볼 수 있습니다.",
+    warn: "12/21(월)은 기념관 휴관일이라 야외 공원·월계관수·동상만 볼 수 있습니다."
+  },
+  {
+    id: 9,
+    short: "만리시장·성당",
+    name: "9. 만리시장 · 성 니콜라스 대성당",
+    time: "14:50~15:20",
+    status: "상시 개방",
+    statusType: "open",
+    addr: "용산구 만리재로 / 마포구 마포대로18길 43",
+    lat: 37.551470,
+    lng: 126.957130,
+    history: "만리시장(1968년 개장, 서울미래유산)은 1950~60년대 신상옥·최은희 영화 세트장이 있던 자리에 1982년 노점이 모여 형성됐다고 전합니다. 성 니콜라스 대성당은 1903년 고종이 땅을 기증해 정동에 세운 한국 정교회 주교좌 성당이 적산 몰수·소송을 거쳐 1968년 아현동에 지은 국내 유일 비잔틴 양식 성당입니다.",
+    view: "만리시장의 3층 상가 골목 정취와, 애오개역 쪽 성 니콜라스 대성당의 동그란 반구형 비잔틴 돔.",
+    warn: "성당은 종교 시설이므로 예배 시간을 피해 조용히 외관 위주로 보세요. (만리시장 좌표: 37.5512, 126.9635)"
+  },
+  {
+    id: 10,
+    short: "만리배수지공원",
+    name: "10. 돼지쌀슈퍼 · 만리배수지공원",
+    time: "15:25~16:30",
+    status: "상시 개방 (일몰 17:14 전 추천)",
+    statusType: "open",
+    addr: "마포구 손기정로 32 → 아현동 87-7",
+    lat: 37.554708,
+    lng: 126.961584,
+    history: "돼지쌀슈퍼는 영화 《기생충》에서 기정이 복숭아를 훔쳐 나오던 동네 슈퍼와 가파른 계단입니다. 계단을 오르면 나오는 만리배수지공원은 1956년 아현동·중림동에 물을 대던 물탱크 자리로, 반세기 넘게 철조망으로 막혀 있다가 2012년 8월 상부를 공원으로 열었습니다.",
+    view: "서쪽으로 인왕산·안산, 북쪽으로 북한산, 남동으로 남산 N서울타워까지 서울의 산줄기 네 곳이 한눈에 들어옵니다. 12월 일몰(17:14) 직전 오후 4시 전후에 오르면 아현동 골목 너머 노을이 가장 예쁩니다. 보고 애오개역으로 하산하면 끝!",
+    warn: "돼지쌀슈퍼 골목은 주민 거주지이므로 조용히 지나가세요. 공원 오름길에 계단이 있습니다."
+  }
+];
+
+let selectedId = 1;
+
+/* 저장이 막힌 브라우저(일부 인앱 브라우저·시크릿 모드)에서도 페이지가 멈추지 않도록 감싼다 */
+const store = {
+  get(k) { try { return localStorage.getItem(k); } catch (e) { return null; } },
+  set(k, v) { try { localStorage.setItem(k, v); } catch (e) {} }
+};
+function getSaved(id) { return store.get('fe10_visited_' + id) === '1'; }
+function setSaved(id, val) { store.set('fe10_visited_' + id, val ? '1' : '0'); }
+
+function renderSVG() {
+  const svg = document.getElementById('routeMap');
+  const lats = STOPS.map(s => s.lat);
+  const lngs = STOPS.map(s => s.lng);
+  const minLat = Math.min(...lats) - 0.0022;
+  const maxLat = Math.max(...lats) + 0.0022;
+  const minLng = Math.min(...lngs) - 0.0028;
+  const maxLng = Math.max(...lngs) + 0.0028;
+
+  const W = 420, H = 460, PAD = 34;
+  function proj(lat, lng) {
+    const x = PAD + ((lng - minLng) / (maxLng - minLng)) * (W - PAD * 2);
+    const y = PAD + ((maxLat - lat) / (maxLat - minLat)) * (H - PAD * 2);
+    return { x, y };
+  }
+
+  const pts = STOPS.map(s => ({ ...s, ...proj(s.lat, s.lng) }));
+  const pathD = pts.map((p, i) => (i === 0 ? `M ${p.x.toFixed(1)} ${p.y.toFixed(1)}` : `L ${p.x.toFixed(1)} ${p.y.toFixed(1)}`)).join(' ');
+
+  const landmarks = [
+    { name: '서대문역', lat: 37.5658, lng: 126.9666 },
+    { name: '충정로역', lat: 37.5599, lng: 126.9637 },
+    { name: '서울역(서부)', lat: 37.5548, lng: 126.9690 },
+    { name: '애오개역', lat: 37.5536, lng: 126.9568 }
+  ].map(l => ({ ...l, ...proj(l.lat, l.lng) }));
+
+  let html = `
+    <defs>
+      <marker id="arrow" viewBox="0 0 10 10" refX="7" refY="5" markerWidth="5" markerHeight="5" orient="auto-start-reverse">
+        <path d="M 0 1 L 10 5 L 0 9 z" fill="var(--accent)" opacity="0.55"/>
+      </marker>
+    </defs>
+    <text x="16" y="22" font-size="11" font-weight="700" fill="var(--muted)">N ↑  북쪽(경기감영지) ↔ 남서쪽(만리배수지)</text>
+  `;
+
+  landmarks.forEach(l => {
+    html += `<g opacity="0.7">
+      <rect x="${l.x - 24}" y="${l.y - 9}" width="48" height="18" rx="4" fill="var(--surface-2)" stroke="var(--line)"/>
+      <text x="${l.x}" y="${l.y + 4}" text-anchor="middle" font-size="9.5" font-weight="600" fill="var(--muted)">${l.name}</text>
+    </g>`;
+  });
+
+  html += `<path d="${pathD}" fill="none" stroke="var(--accent)" stroke-width="2.5" stroke-dasharray="6 4" opacity="0.65"/>`;
+
+  const offsets = {
+    1: [14, -8],
+    2: [-14, 18],
+    3: [-18, -12],
+    4: [-18, -10],
+    5: [14, 4],
+    6: [14, -8],
+    7: [14, 4],
+    8: [14, 4],
+    9: [-10, 18],
+    10: [14, -6]
+  };
+
+  pts.forEach(p => {
+    const isSel = p.id === selectedId;
+    const isDone = getSaved(p.id);
+    const fill = isSel ? '#C85A32' : (isDone ? '#2E6B5E' : '#3A434D');
+    const r = isSel ? 15 : 12;
+    const [dx, dy] = offsets[p.id] || [14, 4];
+    const anchor = dx < 0 ? 'end' : 'start';
+    html += `
+      <g class="pin-group" onclick="selectStop(${p.id})" role="button" tabindex="0" aria-label="${p.name}">
+        ${isSel ? `<circle cx="${p.x}" cy="${p.y}" r="21" fill="#C85A32" opacity="0.18"/>` : ''}
+        <circle class="pin-circle" cx="${p.x}" cy="${p.y}" r="${r}" fill="${fill}" stroke="#fff" stroke-width="2"/>
+        <text x="${p.x}" y="${p.y + 4}" text-anchor="middle" font-size="11" font-weight="700" fill="#fff">${p.id}</text>
+        <text x="${p.x + dx}" y="${p.y + dy}" text-anchor="${anchor}" font-size="11" font-weight="${isSel ? '700' : '600'}" fill="${isSel ? 'var(--accent)' : 'var(--ink)'}">${p.short}</text>
+      </g>
+    `;
+  });
+
+  svg.innerHTML = html;
+}
+
+function renderChips() {
+  const bar = document.getElementById('chipBar');
+  bar.innerHTML = STOPS.map(s => `
+    <button class="chip ${s.id === selectedId ? 'active' : ''}" onclick="selectStop(${s.id})">${s.id}. ${s.short}</button>
+  `).join('');
+}
+
+function renderDetail() {
+  const s = STOPS.find(x => x.id === selectedId);
+  const badge = document.getElementById('dBadge');
+  badge.textContent = s.status;
+  badge.className = 'badge ' + s.statusType;
+  document.getElementById('dTitle').textContent = s.name;
+  document.getElementById('dMeta').textContent = `${s.time} · ${s.addr}`;
+  document.getElementById('dHistory').textContent = s.history;
+  document.getElementById('dView').textContent = s.view;
+  document.getElementById('dWarn').textContent = s.warn;
+  document.getElementById('dCheck').checked = getSaved(s.id);
+
+  const latStr = s.lat.toFixed(6);
+  const lngStr = s.lng.toFixed(6);
+  const plainName = s.name.replace(/^\d+\.\s*/, '');
+
+  document.getElementById('gmapLabel').textContent = s.name;
+  document.getElementById('gmapTime').textContent = s.time;
+  document.getElementById('gmapAddr').textContent = s.addr;
+
+  document.getElementById('googleLink').href =
+    `https://www.google.com/maps/search/?api=1&query=${latStr},${lngStr}`;
+  document.getElementById('naverLink').href =
+    `https://map.naver.com/p/?c=${lngStr},${latStr},17`;
+  document.getElementById('kakaoLink').href =
+    `https://map.kakao.com/link/map/${encodeURIComponent(plainName.slice(0, 40))},${latStr},${lngStr}`;
+}
+
+function renderRouteLink() {
+  const first = STOPS[0];
+  const last = STOPS[STOPS.length - 1];
+  const mid = STOPS.slice(1, -1)
+    .map(s => `${s.lat.toFixed(6)},${s.lng.toFixed(6)}`)
+    .join('|');
+  document.getElementById('routeLink').href =
+    `https://www.google.com/maps/dir/?api=1&origin=${first.lat},${first.lng}` +
+    `&destination=${last.lat},${last.lng}&waypoints=${encodeURIComponent(mid)}&travelmode=walking`;
+}
+
+function renderList() {
+  const list = document.getElementById('stopList');
+  list.innerHTML = STOPS.map(s => {
+    const done = getSaved(s.id);
+    return `
+      <div class="stop-item ${s.id === selectedId ? 'active' : ''} ${done ? 'done' : ''}" onclick="selectStop(${s.id})">
+        <div class="stop-num">${done ? '✓' : s.id}</div>
+        <div class="stop-info">
+          <strong>${s.name.replace(/^\d+\.\s*/, '')}</strong>
+          <span>${s.time} · ${s.status}</span>
+        </div>
+        <input class="stop-check" type="checkbox" ${done ? 'checked' : ''} onclick="event.stopPropagation(); toggleDone(${s.id}, this.checked)" aria-label="${s.short} 완료 표시">
+      </div>
+    `;
+  }).join('');
+}
+
+function updateProgress() {
+  const count = STOPS.filter(s => getSaved(s.id)).length;
+  document.getElementById('progressText').textContent = `${count} / ${STOPS.length} 완료`;
+  document.getElementById('progressFill').style.width = `${(count / STOPS.length) * 100}%`;
+}
+
+function selectStop(id) {
+  selectedId = id;
+  renderSVG();
+  renderChips();
+  renderDetail();
+  renderList();
+}
+
+function toggleDone(id, val) {
+  setSaved(id, val);
+  if (id === selectedId) {
+    document.getElementById('dCheck').checked = val;
+  }
+  renderSVG();
+  renderList();
+  updateProgress();
+}
+
+document.getElementById('dCheck').addEventListener('change', function () {
+  toggleDone(selectedId, this.checked);
+});
+
+renderSVG();
+renderChips();
+renderDetail();
+renderRouteLink();
+renderList();
+updateProgress();
+</script>
+</body>
+</html>

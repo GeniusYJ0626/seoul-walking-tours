@@ -1,0 +1,1196 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>북한산 단풍 1박 2일 인문 답사 & 동선 가이드 (11/19~20)</title>
+  <style>
+    :root {
+      --bg: #fbf6ef;
+      --surface: #fffdf9;
+      --surface-soft: #f4ebe0;
+      --ink: #2b211b;
+      --ink-muted: #6e5c52;
+      --accent: #9e2a2b;
+      --accent-soft: #fbeae8;
+      --day2: #a85518;
+      --day2-soft: #fdf0e4;
+      --ginkgo: #b37814;
+      --ginkgo-soft: #fcf3dc;
+      --border: #eadccf;
+      --radius: 16px;
+      --shadow: 0 3px 12px rgba(92, 42, 22, 0.06);
+    }
+    * { box-sizing: border-box; }
+    html, body {
+      margin: 0;
+      padding: 0;
+      background: var(--bg);
+      color: var(--ink);
+      font-family: -apple-system, BlinkMacSystemFont, "Apple SD Gothic Neo", "Noto Sans KR", "Malgun Gothic", sans-serif;
+      line-height: 1.6;
+      -webkit-font-smoothing: antialiased;
+    }
+    a { color: var(--accent); text-decoration: none; }
+    a:hover { text-decoration: underline; }
+    .wrap {
+      max-width: 820px;
+      margin: 0 auto;
+      padding: 20px 16px 64px;
+    }
+    .hero {
+      position: relative;
+      overflow: hidden;
+      background: linear-gradient(135deg, #7c2223 0%, #b3471f 55%, #c97a26 100%);
+      color: #ffffff;
+      border-radius: var(--radius);
+      padding: 26px 22px;
+      margin-bottom: 16px;
+      box-shadow: 0 6px 20px rgba(124, 34, 35, 0.18);
+    }
+    .hero-leaves {
+      position: absolute;
+      right: 12px;
+      top: 10px;
+      opacity: 0.22;
+      pointer-events: none;
+    }
+    .hero-eyebrow {
+      font-size: 13px;
+      opacity: 0.92;
+      letter-spacing: 0.02em;
+      margin-bottom: 6px;
+    }
+    .hero h1 {
+      margin: 0 0 8px;
+      font-size: 22px;
+      font-weight: 700;
+      line-height: 1.35;
+      position: relative;
+    }
+    .hero p {
+      margin: 0 0 14px;
+      font-size: 14px;
+      opacity: 0.94;
+      position: relative;
+    }
+    .hero-actions {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px;
+      position: relative;
+    }
+    .copy-btn {
+      border: 1px solid rgba(255, 255, 255, 0.45);
+      background: rgba(255, 255, 255, 0.16);
+      color: #ffffff;
+      padding: 7px 14px;
+      border-radius: 999px;
+      font-size: 13px;
+      font-weight: 600;
+      cursor: pointer;
+    }
+    .copy-btn:hover {
+      background: rgba(255, 255, 255, 0.26);
+    }
+    .stats-row {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 10px;
+      margin-bottom: 16px;
+    }
+    .stat-box {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: 12px;
+      padding: 12px 14px;
+      box-shadow: var(--shadow);
+    }
+    .stat-label {
+      font-size: 12px;
+      color: var(--ink-muted);
+      margin-bottom: 2px;
+    }
+    .stat-val {
+      font-size: 15px;
+      font-weight: 700;
+      color: var(--ink);
+    }
+    .controls {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+      padding: 14px;
+      margin-bottom: 16px;
+      box-shadow: var(--shadow);
+      display: flex;
+      flex-direction: column;
+      gap: 10px;
+    }
+    .btn-group {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px;
+    }
+    .tab-btn {
+      border: 1px solid var(--border);
+      background: var(--surface-soft);
+      color: var(--ink);
+      padding: 8px 14px;
+      border-radius: 999px;
+      font-size: 14px;
+      font-weight: 600;
+      cursor: pointer;
+      transition: all 0.15s ease;
+    }
+    .tab-btn.active {
+      background: var(--accent);
+      border-color: var(--accent);
+      color: #ffffff;
+    }
+    .tab-btn.meal.active {
+      background: var(--ginkgo);
+      border-color: var(--ginkgo);
+      color: #ffffff;
+    }
+    .meal-spotlight {
+      background: var(--ginkgo-soft);
+      border: 1px solid #e4c686;
+      border-radius: 12px;
+      padding: 14px 16px;
+      margin-top: 4px;
+    }
+    .spotlight-head {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      flex-wrap: wrap;
+      gap: 8px;
+      margin-bottom: 6px;
+    }
+    .spotlight-title {
+      font-size: 15px;
+      font-weight: 700;
+      color: #6b4304;
+    }
+    .spotlight-meta {
+      font-size: 12px;
+      color: #7c520d;
+      font-weight: 600;
+    }
+    .spotlight-desc {
+      font-size: 13.5px;
+      color: var(--ink);
+      margin: 0 0 10px;
+    }
+    .spotlight-actions {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px;
+    }
+    .flow-card {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+      padding: 16px;
+      margin-bottom: 18px;
+      box-shadow: var(--shadow);
+    }
+    .flow-title {
+      font-size: 14px;
+      font-weight: 700;
+      margin: 0 0 10px;
+      color: var(--ink);
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      flex-wrap: wrap;
+      gap: 6px;
+    }
+    .flow-hint {
+      font-size: 12px;
+      font-weight: 400;
+      color: var(--ink-muted);
+    }
+    .flow-pills {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      gap: 6px;
+    }
+    .flow-pill {
+      border: 1px solid var(--border);
+      background: var(--bg);
+      color: var(--ink);
+      padding: 6px 11px;
+      border-radius: 999px;
+      font-size: 13px;
+      font-weight: 600;
+      cursor: pointer;
+      display: inline-flex;
+      align-items: center;
+      gap: 5px;
+      transition: all 0.15s ease;
+    }
+    .flow-pill:hover {
+      border-color: var(--accent);
+    }
+    .flow-pill.selected {
+      background: var(--accent-soft);
+      border-color: var(--accent);
+      color: var(--accent);
+    }
+    .flow-pill.day2.selected {
+      background: var(--day2-soft);
+      border-color: var(--day2);
+      color: var(--day2);
+    }
+    .flow-pill.meal-opt {
+      border-color: #e4c686;
+      background: var(--ginkgo-soft);
+      color: #855609;
+    }
+    .flow-arrow {
+      color: var(--ink-muted);
+      font-size: 13px;
+      user-select: none;
+    }
+    .day-heading {
+      font-size: 17px;
+      font-weight: 700;
+      margin: 22px 0 12px;
+      padding-left: 10px;
+      border-left: 4px solid var(--accent);
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      flex-wrap: wrap;
+      gap: 8px;
+    }
+    .day-heading.day2 {
+      border-left-color: var(--day2);
+    }
+    .day-sub {
+      font-size: 13px;
+      font-weight: 500;
+      color: var(--ink-muted);
+    }
+    .stop-list {
+      display: flex;
+      flex-direction: column;
+      gap: 12px;
+    }
+    .stop-card {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+      padding: 16px;
+      box-shadow: var(--shadow);
+      transition: border-color 0.15s ease, opacity 0.15s ease;
+    }
+    .stop-card.is-active {
+      border-color: var(--accent);
+      box-shadow: 0 4px 16px rgba(158, 42, 43, 0.14);
+    }
+    .stop-card.is-done {
+      opacity: 0.72;
+    }
+    .stop-card.is-dim {
+      opacity: 0.35;
+    }
+    .stop-top {
+      display: flex;
+      align-items: flex-start;
+      justify-content: space-between;
+      gap: 10px;
+    }
+    .stop-left {
+      display: flex;
+      align-items: flex-start;
+      gap: 10px;
+      flex: 1;
+    }
+    .num-badge {
+      min-width: 28px;
+      height: 28px;
+      border-radius: 50%;
+      background: var(--accent-soft);
+      color: var(--accent);
+      font-size: 13px;
+      font-weight: 700;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      margin-top: 2px;
+    }
+    .num-badge.day2 {
+      background: var(--day2-soft);
+      color: var(--day2);
+    }
+    .num-badge.meal {
+      background: var(--ginkgo-soft);
+      color: #855609;
+    }
+    .stop-title-wrap {
+      flex: 1;
+    }
+    .stop-time {
+      font-size: 12px;
+      font-weight: 700;
+      color: var(--accent);
+      margin-bottom: 2px;
+    }
+    .stop-time.day2 { color: var(--day2); }
+    .stop-time.meal { color: #855609; }
+    .stop-name {
+      margin: 0;
+      font-size: 16px;
+      font-weight: 700;
+      color: var(--ink);
+    }
+    .stop-move {
+      font-size: 13px;
+      color: var(--ink-muted);
+      margin-top: 2px;
+    }
+    .check-wrap {
+      display: flex;
+      align-items: center;
+      gap: 6px;
+      font-size: 13px;
+      color: var(--ink-muted);
+      cursor: pointer;
+      white-space: nowrap;
+      padding: 4px 8px;
+      border-radius: 8px;
+      background: var(--bg);
+    }
+    .check-wrap input {
+      width: 17px;
+      height: 17px;
+      accent-color: var(--accent);
+      cursor: pointer;
+    }
+    .meta-chips {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 6px;
+      margin-top: 10px;
+    }
+    .chip {
+      font-size: 12px;
+      padding: 4px 10px;
+      border-radius: 999px;
+      background: var(--surface-soft);
+      color: var(--ink);
+    }
+    .chip.warn {
+      background: #fbeae8;
+      color: #9e2a2b;
+    }
+    .stop-body {
+      margin-top: 12px;
+      padding-top: 12px;
+      border-top: 1px solid var(--border);
+      font-size: 14px;
+      color: var(--ink);
+    }
+    .stop-body p {
+      margin: 0 0 8px;
+    }
+    .insight-box {
+      background: var(--bg);
+      border-left: 3px solid var(--accent);
+      border-radius: 0 10px 10px 0;
+      padding: 10px 12px;
+      margin: 8px 0 12px;
+      font-size: 13.5px;
+    }
+    .insight-box.day2 {
+      border-left-color: var(--day2);
+    }
+    .insight-row {
+      margin-bottom: 6px;
+    }
+    .insight-row:last-child {
+      margin-bottom: 0;
+    }
+    .insight-label {
+      font-weight: 700;
+      color: var(--accent);
+      margin-right: 4px;
+    }
+    .insight-box.day2 .insight-label {
+      color: var(--day2);
+    }
+    .stop-links {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px;
+    }
+    .link-btn {
+      display: inline-block;
+      font-size: 13px;
+      font-weight: 600;
+      padding: 6px 12px;
+      border-radius: 8px;
+      background: var(--accent-soft);
+      color: var(--accent);
+      border: none;
+      cursor: pointer;
+    }
+    .link-btn.secondary {
+      background: var(--surface-soft);
+      color: var(--ink);
+    }
+    .link-btn.ginkgo {
+      background: #855609;
+      color: #ffffff;
+    }
+    .toast {
+      position: fixed;
+      bottom: 20px;
+      left: 50%;
+      transform: translateX(-50%);
+      background: #2b211b;
+      color: #ffffff;
+      padding: 10px 18px;
+      border-radius: 999px;
+      font-size: 13px;
+      font-weight: 600;
+      box-shadow: 0 4px 14px rgba(0, 0, 0, 0.2);
+      z-index: 999;
+    }
+    .hidden { display: none; }
+    @media (max-width: 600px) {
+      .stats-row { grid-template-columns: 1fr; }
+      .hero h1 { font-size: 19px; }
+    }
+  </style>
+</head>
+<body>
+  <div class="wrap">
+    <header class="hero">
+      <svg class="hero-leaves" width="120" height="110" viewBox="0 0 120 110" aria-hidden="true">
+        <path d="M62 10 L70 30 L92 24 L78 44 L98 58 L74 62 L80 86 L60 72 L40 86 L46 62 L22 58 L42 44 L28 24 L50 30 Z" fill="#ffffff"/>
+        <path d="M60 72 L60 102" stroke="#ffffff" stroke-width="3" stroke-linecap="round"/>
+      </svg>
+      <div class="hero-eyebrow">2026년 11월 19일(목) ~ 20일(금) · 가을 단풍 1박 2일</div>
+      <h1>북한산 우이동 · 수유 4.19로 · 방학동 인문 답사</h1>
+      <p>단풍 물든 소귀천계곡길과 우이동 도보 식도락(우리콩순두부·산 음식점·안토 우디플레이트), 그리고 수유·방학동의 근현대와 조선을 잇는 1박 2일 가이드입니다.</p>
+      <div class="hero-actions">
+        <button type="button" id="copy-briefing-btn" class="copy-btn">카톡 공유용 인문 브리핑 복사하기</button>
+      </div>
+    </header>
+
+    <section class="stats-row" aria-label="여행 요약">
+      <div class="stat-box">
+        <div class="stat-label">숙소</div>
+        <div class="stat-val">안토 (구 파라스파라)</div>
+      </div>
+      <div class="stat-box">
+        <div class="stat-label">1일차 식사 선택지</div>
+        <div class="stat-val">순두부 · 산 음식점 · 뷔페</div>
+      </div>
+      <div class="stat-box">
+        <div class="stat-label">방문 완료 체크</div>
+        <div class="stat-val" id="progress-text">0 / 13곳 완료</div>
+      </div>
+    </section>
+
+    <section class="controls" aria-label="일정 필터">
+      <div class="btn-group" role="group" aria-label="일차 선택">
+        <button type="button" class="tab-btn active" data-day="all">전체 일정</button>
+        <button type="button" class="tab-btn" data-day="day1">1일차 · 11/19(목) 우이동 도보</button>
+        <button type="button" class="tab-btn" data-day="day2">2일차 · 11/20(금) 수유·방학동</button>
+      </div>
+      <div class="btn-group" id="meal-controls" role="group" aria-label="1일차 식사 선택">
+        <button type="button" class="tab-btn meal active" data-meal="both">1일차 식당 모두 보기</button>
+        <button type="button" class="tab-btn meal" data-meal="A">선택 A · 우리콩순두부</button>
+        <button type="button" class="tab-btn meal" data-meal="B">선택 B · 산 음식점</button>
+        <button type="button" class="tab-btn meal" data-meal="C">선택 C · 안토 우디플레이트 뷔페</button>
+      </div>
+      <div id="meal-spotlight" class="meal-spotlight hidden" aria-live="polite"></div>
+    </section>
+
+    <section class="flow-card" aria-label="동선 한눈에 보기">
+      <div class="flow-title">
+        <span>동선 한눈에 보기</span>
+        <span class="flow-hint">장소를 누르면 아래 해당 카드로 바로 이동합니다</span>
+      </div>
+      <div class="flow-pills" id="flow-pills"></div>
+    </section>
+
+    <main id="itinerary-root"></main>
+  </div>
+
+  <div id="toast" class="toast hidden" role="status" aria-live="polite"></div>
+
+  <script>
+    const STOPS = [
+      {
+        id: 'anto',
+        day: 'day1',
+        badge: '1',
+        kind: 'day1',
+        mealGroup: 'all',
+        time: '11/19(목) 12:00',
+        name: '안토 (구 파라스파라 서울)',
+        move: '도착 및 사전 주차 · 짐 보관',
+        address: '서울 강북구 삼양로 689 (우이동 산14-3)',
+        hours: '체크인 15:00 이후 (사전 주차 가능)',
+        parking: '리조트 전용 주차장',
+        note: '북한산국립공원 자락의 숲속 리조트입니다. 1일차에는 이곳에 차량을 세워 두고 가벼운 차림으로 우이동 일대를 도보로 둘러봅니다.',
+        officialUrl: 'https://www.antoresort.co.kr/',
+        officialLabel: '안토 공식 홈페이지'
+      },
+      {
+        id: 'woorikong',
+        day: 'day1',
+        badge: 'A',
+        kind: 'meal',
+        mealGroup: 'A',
+        time: '11/19(목) 12:15 (식사 선택지 A)',
+        name: '우리콩순두부 (평점 4.4)',
+        move: '안토에서 도보 5~7분',
+        address: '서울 강북구 삼양로173길 46',
+        hours: '09:30 ~ 19:30 (목요일 정상 영업)',
+        parking: '도보 이동 권장 (주차 협소)',
+        menu: '청국장, 김치비지, 콩국수, 황태구이, 두부김치, 녹두빈대떡',
+        note: '북한산우이역 도보 5분 거리의 오랜 한식당입니다. 직접 만든 손두부와 구수한 청국장, 담백한 김치비지, 바삭한 녹두빈대떡이 대표 메뉴로 산책 전 가볍고 든든한 점심에 잘 어울립니다.',
+        officialUrl: '',
+        officialLabel: ''
+      },
+      {
+        id: 'bonghwang',
+        day: 'day1',
+        badge: '2',
+        kind: 'day1',
+        mealGroup: 'all',
+        time: '11/19(목) 13:20',
+        name: '천도교 봉황각',
+        move: '삼양로173길 따라 도보 3분',
+        address: '서울 강북구 우이동 254',
+        hours: '08:00 ~ 17:00 (무료)',
+        parking: '도보 이동 (우이동 만남의광장 인근)',
+        bg: '1911년 의암 손병희 선생이 우이동 일대 약 27,900평을 매입해 1912년 세운 2층 목조 기와집입니다. 1912년부터 3년간 전국 천도교 지도자들을 7차례에 걸쳐 49일씩 수련시키며 3·1운동의 정신적 토대를 다졌습니다.',
+        feel: '건물 정면의 \'봉황각(鳳凰閣)\' 현판은 천도교 교조 최제우의 시문에서 이름을 땄고, 글씨는 민족대표 33인 중 한 분인 오세창 선생의 친필입니다. 맞은편 언덕에는 1920년 병보석으로 치료 중 운명한 손병희 선생의 묘소가 자리합니다(비개방 구역).',
+        officialUrl: 'https://korean.visitseoul.net/area/%EB%B4%89%ED%99%A9%EA%B0%81/KOP003305',
+        officialLabel: '봉황각 공식 안내'
+      },
+      {
+        id: 'seonungak',
+        day: 'day1',
+        badge: '3',
+        kind: 'day1',
+        mealGroup: 'all',
+        time: '11/19(목) 13:50',
+        name: '선운각',
+        move: '봉황각에서 오르막 도보 10~12분',
+        address: '서울 강북구 삼양로173길 223',
+        hours: '11:00 ~ 19:00 (목요일 정상 영업)',
+        parking: '도보 이동',
+        bg: '1960년대 말 현대그룹 정주영 회장이 지어 오랫동안 요정으로 쓰였던 민간 최대 규모의 한옥입니다. 오늘날 한옥 카페로 열려 있어 근현대사의 이면을 품은 채 시민의 쉼터가 되었습니다.',
+        feel: '조선 궁궐 양식을 닮은 처마 곡선 너머로 병풍처럼 선 북한산 능선과 황금빛 은행나무의 비례미를 감상하며 차 한 잔의 여유를 즐겨보세요.',
+        officialUrl: 'https://onlyseoul.com/ko/restaurants/seonungak/',
+        officialLabel: '선운각 상세 정보'
+      },
+      {
+        id: 'soguicheon',
+        day: 'day1',
+        badge: '4',
+        kind: 'day1',
+        mealGroup: 'all',
+        time: '11/19(목) 14:20 ~ 15:30',
+        name: '소귀천계곡길 (대동문 방향 숲길)',
+        move: '선운각 앞 옥류교 건너 바로 진입 · 왕복 50분',
+        address: '북한산 소귀천계곡길 (대동문 2.3km 구간)',
+        hours: '상시 개방 (일몰 17:20경 감안 15:30 하산 권장)',
+        parking: '도보 산책로',
+        bg: '선운각 앞 옥류교를 건너면 북한산 대동문으로 이어지는 2.3km의 대표적인 단풍 숲길입니다.',
+        feel: '계곡물이 바위 밑으로 스며들었다가 다시 솟아오르는 모습과 소귀천 자연관찰로의 바위 다듬던 옛 흔적을 살피며 늦가을 숲의 호흡을 천천히 느껴보세요.',
+        officialUrl: '',
+        officialLabel: ''
+      },
+      {
+        id: 'san',
+        day: 'day1',
+        badge: 'B',
+        kind: 'meal',
+        mealGroup: 'B',
+        time: '11/19(목) 15:40 (식사 선택지 B)',
+        name: '산 음식점 (평점 4.4)',
+        move: '선운각 바로 아래 도보 2분 · 식사 후 안토 도보 15~20분',
+        address: '서울 강북구 삼양로173길 207',
+        hours: '09:00 ~ 20:00 (목요일 정상 영업)',
+        parking: '무료 주차장 보유 (도보 이동)',
+        menu: '더덕 통구이, 해물파전, 두부김치, 청국장찌개, 고등어구이정식, 황태해장국',
+        note: '선운각 바로 아래에 자리해 소귀천계곡길 하산 직후 들르기 가장 좋습니다. 향긋한 더덕 통구이와 바삭한 해물파전, 구수한 청국장찌개 등 정겨운 산행 뒤풀이 한상을 즐길 수 있습니다.',
+        officialUrl: '',
+        officialLabel: ''
+      },
+      {
+        id: 'woodyplate',
+        day: 'day1',
+        badge: 'C',
+        kind: 'meal',
+        mealGroup: 'C',
+        time: '11/19(목) 저녁 / 또는 11/20(금) 조식 (선택지 C)',
+        name: '안토 뷔페 우디플레이트 (Woody Plate)',
+        move: '안토 리조트 내부 이동 (도보 0분)',
+        address: '서울 강북구 삼양로 689 안토 리조트 내',
+        hours: '주중 런치 109,000원 · 주중 디너 145,000원 · 조식 64,000원',
+        parking: '리조트 투숙객 주차 이용',
+        menu: '신선한 해산물, 그릴(스테이크·양갈비), 일식(스시), 중식, 이탈리안, 디저트',
+        note: '북한산 숲과 폭포 전망을 마주한 안토 대표 뷔페입니다. 주중 디너에는 파울라너·하이네켄 생맥주 2종 무제한(비어 페스타) 프로모션도 함께 운영되며, 사전 예약을 권합니다.',
+        officialUrl: 'https://antoresort.co.kr/information/30201020N00',
+        officialLabel: '우디플레이트 공식 안내'
+      },
+      {
+        id: 'siraegi',
+        day: 'day2',
+        badge: '5',
+        kind: 'day2',
+        mealGroup: 'all',
+        time: '11/20(금) 11:30',
+        name: '시래기화덕생선구이 (2일차 점심)',
+        move: '안토 체크아웃 후 차량 약 8분',
+        address: '서울 강북구 4.19로 61-1',
+        hours: '06:00 ~ 22:00 (금요일 정상 영업)',
+        parking: '자체 무료 주차장',
+        menu: '시래기국, 시래기소고기육개장, 시래기해물전, 화덕 생선구이, 압력 솥밥',
+        note: '구수한 시래기국과 큼직한 화덕 생선구이, 압력 솥밥, 시래기해물전이 어우러진 인기 밥집입니다. (금요일은 바로 옆 대보명가의 제천 약초밥상도 영업합니다.)',
+        officialUrl: 'https://seoulbubu.tistory.com/103',
+        officialLabel: '식당 후기 참고'
+      },
+      {
+        id: 'deosup',
+        day: 'day2',
+        badge: '6',
+        kind: 'day2',
+        mealGroup: 'all',
+        time: '11/20(금) 12:30',
+        name: '더숲 아카데미하우스 (식후 커피)',
+        move: '4.19로 위쪽으로 차량 2~3분',
+        address: '서울 강북구 4.19로 135',
+        hours: '10:00 ~ 22:00',
+        parking: '전용 주차장 (평일 2시간 무료)',
+        bg: '1965년 고(故) 강원룡 목사가 세운 \'한국크리스찬아카데미하우스\'가 원형으로, 군부독재 시절 노동·농민·여성·인권 운동가들이 모여 시대의 난제를 토론하던 대화의 산실이었습니다. 2026년 4월 북카페·전시 복합공간으로 재개관했습니다.',
+        feel: '본관과 \'대화의 집\'을 잇는 통로에 적힌 아카데미하우스의 60년 역사와 강원룡 목사의 사택 \'여해의 집\'을 둘러보고, 본관 통창 너머 북한산 능선을 바라보며 커피와 함께 대화의 가치를 음미해 보세요.',
+        officialUrl: 'http://academyhouse.deosup.com/',
+        officialLabel: '더숲 아카데미하우스'
+      },
+      {
+        id: 'kimsuyoung',
+        day: 'day2',
+        badge: '7',
+        kind: 'day2',
+        mealGroup: 'all',
+        time: '11/20(금) 14:15',
+        name: '김수영문학관',
+        move: '더숲에서 차량 10~15분 이동 후 주차',
+        address: '서울 도봉구 방학로17길 일대',
+        hours: '09:00 ~ 18:00 (무료 · 월요일 휴관)',
+        parking: '문학관 주차장(협소) 또는 방학2동 공영주차장',
+        bg: '시인 김수영의 본가와 묘, 시비가 가까운 방학동 자락에 세워진 문학관이자 방학동 역사문화길의 출발점입니다.',
+        feel: '전시실에 놓인 시인의 육필 원고와 유품 앞에서, 거창한 구호가 아니라 생활의 비애와 소시민적 부끄러움을 정직하게 응시하며 자유를 노래했던 시인의 문장들을 천천히 읽어보세요.',
+        officialUrl: 'https://tour.dobong.go.kr/Contents.asp?code=10006242',
+        officialLabel: '김수영문학관 안내'
+      },
+      {
+        id: 'yeonsan',
+        day: 'day2',
+        badge: '8',
+        kind: 'day2',
+        mealGroup: 'all',
+        time: '11/20(금) 15:00',
+        name: '연산군묘 (사적 제362호)',
+        move: '김수영문학관에서 도보 3~5분',
+        address: '서울 도봉구 방학동 산 77',
+        hours: '11~1월 09:00 ~ 17:30 (무료 · 월요일 휴무)',
+        parking: '김수영문학관·방학2동 공영주차장 이용',
+        bg: '조선 제10대 임금 연산군(1476~1506)과 거창군부인 신씨(1476~1537)의 묘입니다. 중종반정으로 폐위되면서 \'왕릉\'이 아닌 왕자의 예우인 \'묘\'로 격하되었습니다.',
+        feel: '정자각이나 무인석·석마 등 왕릉의 위엄을 덜어낸 간소한 석물 배치에서 권력의 무상함을 볼 수 있습니다. 사후에도 곁을 지킨 폐비 신씨의 서사와 묘역 앞 500년 넘은 방학동 은행나무를 함께 마주해 보세요.',
+        officialUrl: 'https://tour.dobong.go.kr/Contents.asp?code=10001583',
+        officialLabel: '연산군묘 안내'
+      },
+      {
+        id: 'jeongui',
+        day: 'day2',
+        badge: '9',
+        kind: 'day2',
+        mealGroup: 'all',
+        time: '11/20(금) 15:30',
+        name: '양효공 안맹담과 정의공주 묘역',
+        move: '연산군묘 길 건너 도보 3분',
+        address: '서울 도봉구 방학동 (연산군묘 맞은편)',
+        hours: '주간 상시 관람',
+        parking: '연산군묘와 동일',
+        bg: '세종대왕의 둘째 딸이자 훈민정음 창제 당시 음운 연구를 도왔다고 전해지는 정의공주와 부마 안맹담 부부의 묘역입니다.',
+        feel: '연산군묘에서 좁은 길 하나만 건너면 바로 닿습니다. \'한글 창제의 숨은 꽃\' 정의공주와 \'조선의 폐주\' 연산군이 길 하나를 사이에 두고 나란히 잠들어 있는 지리적 대비 자체가 깊은 역사의 질문을 던집니다.',
+        officialUrl: 'https://tour.dobong.go.kr/Contents.asp?code=10005995',
+        officialLabel: '정의공주 묘역 안내'
+      },
+      {
+        id: 'kansong',
+        day: 'day2',
+        badge: '10',
+        kind: 'day2',
+        mealGroup: 'all',
+        time: '11/20(금) 16:00',
+        name: '간송옛집 (전형필 가옥)',
+        move: '정의공주묘에서 도보 8~10분',
+        address: '서울 도봉구 시루봉로 149-18 (방학동)',
+        hours: '09:00 ~ 18:00 (무료 · 일/월요일 휴관)',
+        parking: '전용 주차장 없음 (방학동 도보 연계)',
+        bg: '19세기 말 간송의 양부 전명기가 소출 관리를 위해 지은 뒤 부친 사후 재실로 쓰였던 100여 년 역사의 전통 한옥(국가등록문화재 제521호)입니다. 문화보국의 신념으로 우리 문화유산을 지켜낸 간송 전형필 선생이 자주 머물던 공간입니다.',
+        feel: '단아한 목조 기와집 본채와 꽃담 무늬 굴뚝, 정교한 공돌 쌓기가 돋보이는 우물 \'옥정(玉井)\'을 살펴보세요. 좌측 언덕 위에 나란히 자리한 양부 전명기와 간송 부부의 묘소(출입 제한)를 멀리서 바라보며 답사를 마무리합니다.',
+        officialUrl: 'https://www.kansonghouse.kr/',
+        officialLabel: '간송옛집 홈페이지'
+      }
+    ];
+
+    const KAKAO_BRIEFING = [
+      '[11/19~20 북한산 우이동 · 방학동 가을 인문 답사 브리핑]',
+      '',
+      '1일차 · 우이동 계곡길',
+      '1. 천도교 봉황각: 1912년 손병희 선생이 3·1운동 민족대표를 양성한 수련 도량. 오세창 선생 친필 현판을 올려다보세요.',
+      '2. 선운각 & 소귀천계곡길: 1960년대 말 민간 최대 규모 한옥에서 북한산 능선·은행나무를 감상하고, 옥류교 너머 대동문 방향 단풍 숲길을 걷습니다.',
+      '',
+      '2일차 · 수유 4.19로 & 방학동',
+      '3. 더숲 아카데미하우스: 1965년 강원룡 목사가 세운 대화와 민주화의 산실(옛 크리스찬아카데미). 60년 기록 통로와 숲 뷰 북카페가 어우러진 곳입니다.',
+      '4. 김수영문학관: 자유와 양심을 정직하게 노래했던 김수영 시인의 육필 원고와 시 세계를 만납니다.',
+      '5. 연산군묘(사적 제362호): 왕릉에서 묘로 격하된 간소한 석물, 폐비 신씨의 묘, 500년 된 방학동 은행나무가 여운을 남깁니다.',
+      '6. 정의공주 묘역: 훈민정음 창제를 도운 세종의 둘째 딸 묘역. 길 하나 사이로 연산군묘와 마주한 역사의 대비가 인상적입니다.',
+      '7. 간송옛집(전형필 가옥): 우리 문화재를 지켜낸 간송 전형필 선생의 100년 된 한옥 재실과 우물 옥정(玉井)을 둘러봅니다.'
+    ].join('\n');
+
+    const STORAGE_KEY = 'bukhansan_trip_done_v3';
+    let state = {
+      day: 'all',
+      meal: 'both',
+      selectedId: 'anto',
+      done: {}
+    };
+
+    try {
+      const saved = localStorage.getItem(STORAGE_KEY);
+      if (saved) state.done = JSON.parse(saved);
+    } catch (e) {}
+
+    function saveDone() {
+      try {
+        localStorage.setItem(STORAGE_KEY, JSON.stringify(state.done));
+      } catch (e) {}
+    }
+
+    function showToast(msg) {
+      const t = document.getElementById('toast');
+      t.textContent = msg;
+      t.classList.remove('hidden');
+      setTimeout(() => t.classList.add('hidden'), 2400);
+    }
+
+    function copyText(text) {
+      if (navigator.clipboard && navigator.clipboard.writeText) {
+        navigator.clipboard.writeText(text).then(() => showToast('카톡 공유용 인문 브리핑을 복사했습니다.')).catch(() => fallbackCopy(text));
+      } else {
+        fallbackCopy(text);
+      }
+    }
+
+    function fallbackCopy(text) {
+      const ta = document.createElement('textarea');
+      ta.value = text;
+      ta.style.position = 'fixed';
+      ta.style.opacity = '0';
+      document.body.appendChild(ta);
+      ta.select();
+      try {
+        document.execCommand('copy');
+        showToast('카톡 공유용 인문 브리핑을 복사했습니다.');
+      } catch (e) {
+        showToast('복사가 제한된 환경입니다. 브라우저에서 다시 시도해 주세요.');
+      }
+      document.body.removeChild(ta);
+    }
+
+    function searchQuery(stop) {
+      return stop.name.split(' (')[0] + ' ' + stop.address.split(' (')[0];
+    }
+
+    function naverMapUrl(stop) {
+      return 'https://map.naver.com/p/search/' + encodeURIComponent(searchQuery(stop));
+    }
+
+    function kakaoMapUrl(stop) {
+      return 'https://map.kakao.com/link/search/' + encodeURIComponent(searchQuery(stop));
+    }
+
+    function googleMapUrl(stop) {
+      return 'https://www.google.com/maps/search/?api=1&query=' + encodeURIComponent(searchQuery(stop));
+    }
+
+    function updateProgress() {
+      const count = STOPS.filter(s => state.done[s.id]).length;
+      document.getElementById('progress-text').textContent = count + ' / ' + STOPS.length + '곳 완료';
+    }
+
+    function renderSpotlight() {
+      const box = document.getElementById('meal-spotlight');
+      if (state.day === 'day2' || state.meal === 'both') {
+        box.classList.add('hidden');
+        box.innerHTML = '';
+        return;
+      }
+      const stop = STOPS.find(s => s.mealGroup === state.meal);
+      if (!stop) return;
+
+      box.classList.remove('hidden');
+      box.innerHTML = '';
+
+      const head = document.createElement('div');
+      head.className = 'spotlight-head';
+
+      const title = document.createElement('span');
+      title.className = 'spotlight-title';
+      title.textContent = stop.name;
+
+      const meta = document.createElement('span');
+      meta.className = 'spotlight-meta';
+      meta.textContent = stop.move + ' · ' + stop.hours;
+
+      head.appendChild(title);
+      head.appendChild(meta);
+      box.appendChild(head);
+
+      const desc = document.createElement('p');
+      desc.className = 'spotlight-desc';
+      desc.textContent = (stop.menu ? '대표 메뉴: ' + stop.menu + ' — ' : '') + stop.note;
+      box.appendChild(desc);
+
+      const actions = document.createElement('div');
+      actions.className = 'spotlight-actions';
+
+      const jumpBtn = document.createElement('button');
+      jumpBtn.type = 'button';
+      jumpBtn.className = 'link-btn ginkgo';
+      jumpBtn.textContent = '일정 카드로 이동';
+      jumpBtn.addEventListener('click', () => {
+        state.selectedId = stop.id;
+        render();
+        const target = document.getElementById('card-' + stop.id);
+        if (target) target.scrollIntoView({ behavior: 'smooth', block: 'center' });
+      });
+      actions.appendChild(jumpBtn);
+
+      const naverBtn = document.createElement('a');
+      naverBtn.className = 'link-btn';
+      naverBtn.href = naverMapUrl(stop);
+      naverBtn.target = '_blank';
+      naverBtn.rel = 'noopener noreferrer';
+      naverBtn.textContent = '네이버 지도';
+      actions.appendChild(naverBtn);
+
+      const kakaoBtn = document.createElement('a');
+      kakaoBtn.className = 'link-btn secondary';
+      kakaoBtn.href = kakaoMapUrl(stop);
+      kakaoBtn.target = '_blank';
+      kakaoBtn.rel = 'noopener noreferrer';
+      kakaoBtn.textContent = '카카오맵';
+      actions.appendChild(kakaoBtn);
+
+      const googleBtn = document.createElement('a');
+      googleBtn.className = 'link-btn secondary';
+      googleBtn.href = googleMapUrl(stop);
+      googleBtn.target = '_blank';
+      googleBtn.rel = 'noopener noreferrer';
+      googleBtn.textContent = '구글 지도';
+      actions.appendChild(googleBtn);
+
+      if (stop.officialUrl) {
+        const offBtn = document.createElement('a');
+        offBtn.className = 'link-btn secondary';
+        offBtn.href = stop.officialUrl;
+        offBtn.target = '_blank';
+        offBtn.rel = 'noopener noreferrer';
+        offBtn.textContent = stop.officialLabel;
+        actions.appendChild(offBtn);
+      }
+
+      box.appendChild(actions);
+    }
+
+    function renderFlow() {
+      const container = document.getElementById('flow-pills');
+      container.innerHTML = '';
+      const visible = STOPS.filter(s => state.day === 'all' || s.day === state.day);
+
+      visible.forEach((stop, idx) => {
+        if (idx > 0) {
+          const arr = document.createElement('span');
+          arr.className = 'flow-arrow';
+          arr.textContent = '→';
+          container.appendChild(arr);
+        }
+        const btn = document.createElement('button');
+        btn.type = 'button';
+        let cls = 'flow-pill';
+        if (stop.day === 'day2') cls += ' day2';
+        if (stop.kind === 'meal') cls += ' meal-opt';
+        if (state.selectedId === stop.id) cls += ' selected';
+        btn.className = cls;
+        btn.textContent = stop.badge + '. ' + stop.name
+          .replace(' (평점 4.4)', '')
+          .replace(' (구 파라스파라 서울)', '')
+          .replace(' (사적 제362호)', '')
+          .replace(' (Woody Plate)', '');
+        btn.addEventListener('click', () => {
+          state.selectedId = stop.id;
+          render();
+          const target = document.getElementById('card-' + stop.id);
+          if (target) target.scrollIntoView({ behavior: 'smooth', block: 'center' });
+        });
+        container.appendChild(btn);
+      });
+    }
+
+    function createStopCard(stop) {
+      const card = document.createElement('article');
+      card.id = 'card-' + stop.id;
+      let cls = 'stop-card';
+      if (state.selectedId === stop.id) cls += ' is-active';
+      if (state.done[stop.id]) cls += ' is-done';
+      if (stop.day === 'day1' && state.meal !== 'both' && stop.kind === 'meal' && stop.mealGroup !== state.meal) {
+        cls += ' is-dim';
+      }
+      card.className = cls;
+
+      const top = document.createElement('div');
+      top.className = 'stop-top';
+
+      const left = document.createElement('div');
+      left.className = 'stop-left';
+      left.style.cursor = 'pointer';
+      left.addEventListener('click', () => {
+        state.selectedId = stop.id;
+        render();
+      });
+
+      const badge = document.createElement('span');
+      badge.className = 'num-badge ' + stop.kind;
+      badge.textContent = stop.badge;
+
+      const titleWrap = document.createElement('div');
+      titleWrap.className = 'stop-title-wrap';
+
+      const timeEl = document.createElement('div');
+      timeEl.className = 'stop-time ' + stop.kind;
+      timeEl.textContent = stop.time;
+
+      const nameEl = document.createElement('h3');
+      nameEl.className = 'stop-name';
+      nameEl.textContent = stop.name;
+
+      const moveEl = document.createElement('div');
+      moveEl.className = 'stop-move';
+      moveEl.textContent = stop.move;
+
+      titleWrap.appendChild(timeEl);
+      titleWrap.appendChild(nameEl);
+      titleWrap.appendChild(moveEl);
+      left.appendChild(badge);
+      left.appendChild(titleWrap);
+
+      const checkLabel = document.createElement('label');
+      checkLabel.className = 'check-wrap';
+      const cb = document.createElement('input');
+      cb.type = 'checkbox';
+      cb.checked = !!state.done[stop.id];
+      cb.addEventListener('change', () => {
+        state.done[stop.id] = cb.checked;
+        saveDone();
+        updateProgress();
+        render();
+      });
+      const cbText = document.createElement('span');
+      cbText.textContent = '방문';
+      checkLabel.appendChild(cb);
+      checkLabel.appendChild(cbText);
+
+      top.appendChild(left);
+      top.appendChild(checkLabel);
+      card.appendChild(top);
+
+      const chips = document.createElement('div');
+      chips.className = 'meta-chips';
+
+      const c1 = document.createElement('span');
+      c1.className = 'chip';
+      c1.textContent = '주소: ' + stop.address;
+      chips.appendChild(c1);
+
+      const c2 = document.createElement('span');
+      c2.className = stop.hours.includes('휴무') || stop.hours.includes('휴관') ? 'chip warn' : 'chip';
+      c2.textContent = '안내: ' + stop.hours;
+      chips.appendChild(c2);
+
+      const c3 = document.createElement('span');
+      c3.className = 'chip';
+      c3.textContent = '주차: ' + stop.parking;
+      chips.appendChild(c3);
+
+      card.appendChild(chips);
+
+      const body = document.createElement('div');
+      body.className = 'stop-body';
+
+      if (stop.menu) {
+        const menuP = document.createElement('p');
+        menuP.style.fontWeight = '600';
+        menuP.style.color = '#855609';
+        menuP.textContent = '대표 메뉴: ' + stop.menu;
+        body.appendChild(menuP);
+      }
+
+      if (stop.note) {
+        const p = document.createElement('p');
+        p.textContent = stop.note;
+        body.appendChild(p);
+      }
+
+      if (stop.bg || stop.feel) {
+        const box = document.createElement('div');
+        box.className = 'insight-box ' + (stop.day === 'day2' ? 'day2' : '');
+        if (stop.bg) {
+          const r1 = document.createElement('div');
+          r1.className = 'insight-row';
+          const l1 = document.createElement('span');
+          l1.className = 'insight-label';
+          l1.textContent = '알아야 할 배경 ·';
+          r1.appendChild(l1);
+          r1.appendChild(document.createTextNode(stop.bg));
+          box.appendChild(r1);
+        }
+        if (stop.feel) {
+          const r2 = document.createElement('div');
+          r2.className = 'insight-row';
+          const l2 = document.createElement('span');
+          l2.className = 'insight-label';
+          l2.textContent = '보고 느낄 것 ·';
+          r2.appendChild(l2);
+          r2.appendChild(document.createTextNode(stop.feel));
+          box.appendChild(r2);
+        }
+        body.appendChild(box);
+      }
+
+      const links = document.createElement('div');
+      links.className = 'stop-links';
+
+      const naverLink = document.createElement('a');
+      naverLink.className = 'link-btn';
+      naverLink.href = naverMapUrl(stop);
+      naverLink.target = '_blank';
+      naverLink.rel = 'noopener noreferrer';
+      naverLink.textContent = '네이버 지도';
+      links.appendChild(naverLink);
+
+      const kakaoLink = document.createElement('a');
+      kakaoLink.className = 'link-btn secondary';
+      kakaoLink.href = kakaoMapUrl(stop);
+      kakaoLink.target = '_blank';
+      kakaoLink.rel = 'noopener noreferrer';
+      kakaoLink.textContent = '카카오맵';
+      links.appendChild(kakaoLink);
+
+      const googleLink = document.createElement('a');
+      googleLink.className = 'link-btn secondary';
+      googleLink.href = googleMapUrl(stop);
+      googleLink.target = '_blank';
+      googleLink.rel = 'noopener noreferrer';
+      googleLink.textContent = '구글 지도';
+      links.appendChild(googleLink);
+
+      if (stop.officialUrl) {
+        const offLink = document.createElement('a');
+        offLink.className = 'link-btn secondary';
+        offLink.href = stop.officialUrl;
+        offLink.target = '_blank';
+        offLink.rel = 'noopener noreferrer';
+        offLink.textContent = stop.officialLabel;
+        links.appendChild(offLink);
+      }
+
+      body.appendChild(links);
+      card.appendChild(body);
+      return card;
+    }
+
+    function renderList() {
+      const root = document.getElementById('itinerary-root');
+      root.innerHTML = '';
+
+      if (state.day === 'all' || state.day === 'day1') {
+        const h1 = document.createElement('div');
+        h1.className = 'day-heading';
+        h1.innerHTML = '<span>1일차 · 11월 19일(목) 우이동 도보</span><span class="day-sub">안토 주차 후 도보 순환 · A/B/C 식당 선택</span>';
+        root.appendChild(h1);
+
+        const list1 = document.createElement('div');
+        list1.className = 'stop-list';
+        STOPS.filter(s => s.day === 'day1').forEach(s => list1.appendChild(createStopCard(s)));
+        root.appendChild(list1);
+      }
+
+      if (state.day === 'all' || state.day === 'day2') {
+        const h2 = document.createElement('div');
+        h2.className = 'day-heading day2';
+        h2.innerHTML = '<span>2일차 · 11월 20일(금) 수유 · 방학동</span><span class="day-sub">시래기 식사 → 더숲 커피 → 방학동 4대 문화유산</span>';
+        root.appendChild(h2);
+
+        const list2 = document.createElement('div');
+        list2.className = 'stop-list';
+        STOPS.filter(s => s.day === 'day2').forEach(s => list2.appendChild(createStopCard(s)));
+        root.appendChild(list2);
+      }
+    }
+
+    function render() {
+      document.getElementById('meal-controls').classList.toggle('hidden', state.day === 'day2');
+      updateProgress();
+      renderSpotlight();
+      renderFlow();
+      renderList();
+    }
+
+    document.getElementById('copy-briefing-btn').addEventListener('click', () => {
+      copyText(KAKAO_BRIEFING);
+    });
+
+    document.querySelectorAll('[data-day]').forEach(btn => {
+      btn.addEventListener('click', () => {
+        document.querySelectorAll('[data-day]').forEach(b => b.classList.remove('active'));
+        btn.classList.add('active');
+        state.day = btn.dataset.day;
+        render();
+      });
+    });
+
+    document.querySelectorAll('[data-meal]').forEach(btn => {
+      btn.addEventListener('click', () => {
+        document.querySelectorAll('[data-meal]').forEach(b => b.classList.remove('active'));
+        btn.classList.add('active');
+        state.meal = btn.dataset.meal;
+        if (state.meal !== 'both') {
+          const picked = STOPS.find(s => s.mealGroup === state.meal);
+          if (picked) state.selectedId = picked.id;
+        }
+        render();
+      });
+    });
+
+    render();
+  </script>
+</body>
+</html>
