@@ -1921,7 +1921,7 @@
           `교육 일정에 따라 출입이 제한될 수 있어 평일이 안전합니다.`
         ],
         nextLeg: `삼청로를 따라 올라가며 12시 50분 무렵 삼청로 일대에서 점심을 먹고, 이어 뮤지엄한미로 갑니다.`,
-        nextTime: `점심 포함 도보·식사 55분 (바로 갈 때 도보 4분)`,
+        nextTime: `점심 포함 55분 · 바로 갈 때 도보 4분`,
         lat: 37.5860605,
         lng: 126.9826773,
         elev: 70,
@@ -2843,10 +2843,11 @@
 
     // ═══ ROUTE STEPS & GRAPHIC BUILD ═══
     function buildStopLinks(s) {
+      const coords = { lat: s.lat, lng: s.lng };
       return [
-        `<a class="btn btn-sm btn-walk" href="${buildExternalLink(`google-walk`, s.mapQuery)}" target="_blank" rel="noopener noreferrer">${iconSvg(`navigation`, 14)}<span>도보 길찾기</span></a>`,
+        `<a class="btn btn-sm btn-walk" href="${buildExternalLink(`google-walk`, s.mapQuery, coords)}" target="_blank" rel="noopener noreferrer">${iconSvg(`navigation`, 14)}<span>도보 길찾기</span></a>`,
         `<a class="btn btn-sm btn-map" href="${buildExternalLink(`naver-search`, s.mapQuery)}" target="_blank" rel="noopener noreferrer">${iconSvg(`mapPin`, 14)}<span>네이버 지도</span></a>`,
-        `<a class="btn btn-sm btn-map" href="${buildExternalLink(`kakao-search`, s.mapQuery)}" target="_blank" rel="noopener noreferrer">${iconSvg(`mapPin`, 14)}<span>카카오맵</span></a>`
+        `<a class="btn btn-sm btn-map" href="${buildExternalLink(`kakao-search`, s.mapQuery, coords)}" target="_blank" rel="noopener noreferrer">${iconSvg(`mapPin`, 14)}<span>카카오맵</span></a>`
       ].join(``);
     }
 
@@ -2856,7 +2857,8 @@
 
       stepsEl.innerHTML = STOPS.map((s, i) => {
         const nextDest = i < STOPS.length - 1 ? STOPS[i + 1].mapQuery : START_NODE.mapQuery;
-        const legWalkUrl = buildExternalLink(`google-walk`, nextDest, null, { origin: s.mapQuery });
+        const nextStop = i < STOPS.length - 1 ? STOPS[i + 1] : START_NODE;
+        const legWalkUrl = buildExternalLink(`google-walk`, nextDest, { lat: nextStop.lat, lng: nextStop.lng }, { origin: `${s.lat},${s.lng}` });
         const legLabel = i < STOPS.length - 1 ? `이 구간 길찾기` : `안국역으로 하산`;
 
         return `
