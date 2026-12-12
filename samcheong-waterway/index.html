@@ -1,969 +1,3351 @@
-<!DOCTYPE html>
-<html lang="ko">
-<head>
-<meta charset="UTF-8">
-<meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
-<title>삼청동 물길 11곳 도보 투어 · 서울 도보 투어</title>
-<meta name="description" content="안국역에서 출발해 감고당길·정독도서관·소격서 터·팔판길·삼청동문·돌계단길·번사창·옥호정 터·뮤지엄한미·삼청동천 개울가·칠보사·삼청공원까지 걷는 11곳 도보 코스. 1장 동선 지도, 시간표, 장소별 해설과 방문 체크.">
-<meta name="theme-color" content="#FAF7F2" media="(prefers-color-scheme: light)">
-<meta name="theme-color" content="#141619" media="(prefers-color-scheme: dark)">
-<meta property="og:type" content="article">
-<meta property="og:title" content="삼청동 물길 11곳 도보 투어">
-<meta property="og:description" content="안국역에서 삼청공원까지, 삼청동천 물길을 따라 걷는 11곳.">
-<link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><rect width='100' height='100' rx='22' fill='%232E6B5E'/><text x='50' y='70' font-size='56' text-anchor='middle' fill='%23fff' font-family='sans-serif'>💧</text></svg>">
-<style>
-  :root {
-    --bg: #FAF7F2;
-    --surface: #FFFFFF;
-    --surface-2: #F3EDE3;
-    --ink: #1E242B;
-    --muted: #626973;
-    --line: #E4DCCF;
-    --accent: #C85A32;
-    --accent-soft: #FBECE6;
-    --sage: #2E6B5E;
-    --sage-soft: #E7F2EF;
-    --water: #2F7F9E;
-    --water-soft: #E6F1F5;
-    --amber: #A66A1F;
-    --amber-soft: #FBF1E1;
-    --shadow: 0 4px 18px rgba(30, 36, 43, 0.06);
-  }
-  @media (prefers-color-scheme: dark) {
+<!DOCTYPE html><html lang="ko"><head>
+  <meta charset="UTF-8"/>
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover"/>
+  <meta name="theme-color" content="#f4f1ea"/>
+  <meta name="format-detection" content="telephone=no"/>
+  <meta name="artifact-type" content="narrative"/>
+  <meta name="design-style" content="kiln"/>
+  <meta name="application-name" content="삼청동 물길 11곳"/>
+  <meta name="app-id" content="samcheong-waterway"/>
+  <meta property="og:type" content="website"/>
+  <meta property="og:title" content="삼청동 물길 11곳 — 답사 해설"/>
+  <meta property="og:description" content="안국역에서 감고당길·정독도서관·소격서 터·팔판길·삼청동문·돌계단길·번사창·뮤지엄한미·삼청동천 개울가·칠보사·삼청공원까지 약 4.3km 도보 답사 루트·요일별 개관 시뮬레이터·길찾기 웹앱"/>
+  <meta name="description" content="안국역에서 삼청공원까지 삼청동천 물길을 따라 걷는 11곳 도보 투어. 날짜·출발 시각별 맞춤 시간표, 노선도, 지점별 해설과 길찾기."/>
+  <title>삼청동 물길 11곳 — 답사 해설</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com"/>
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin=""/>
+  <link href="https://fonts.googleapis.com/css2?family=Geist+Mono:wght@400;500&amp;family=Noto+Sans+KR:wght@400;500;600;700&amp;family=Noto+Serif+KR:wght@400;500;600;700&amp;family=Plus+Jakarta+Sans:wght@400;500;600&amp;family=Shippori+Mincho:wght@400;500;600;700&amp;display=swap" rel="stylesheet" media="print" onload="this.media=&#39;all&#39;"/>
+  <noscript><link href="https://fonts.googleapis.com/css2?family=Noto+Sans+KR:wght@400;500;600;700&family=Noto+Serif+KR:wght@400;500;600;700&display=swap" rel="stylesheet"></noscript>
+  <style>
     :root {
-      --bg: #141619;
-      --surface: #1E2126;
-      --surface-2: #262A31;
-      --ink: #F2EFE9;
-      --muted: #A3AAB4;
-      --line: #323741;
-      --accent: #E27750;
-      --accent-soft: rgba(226, 119, 80, 0.16);
-      --sage: #67B8A5;
-      --sage-soft: rgba(103, 184, 165, 0.16);
-      --water: #6FB6CE;
-      --water-soft: rgba(111, 182, 206, 0.16);
-      --amber: #E4A853;
-      --amber-soft: rgba(228, 168, 83, 0.16);
-      --shadow: 0 6px 20px rgba(0, 0, 0, 0.35);
+      color-scheme: light;
+
+      /* 1. Kiln style palette */
+      --background: #f4f1ea;
+      --surface-container-low: #ebe6db;
+      --surface-container: #e3ddd0;
+      --surface-container-high: #d9d1c2;
+      --surface-paper: #faf8f3;
+
+      --on-surface: #1c1b18;
+      --on-surface-variant: #5e5a51;
+
+      --outline: #1c1b18;
+      --outline-variant: #d2cbbd;
+
+      --primary: #1c1b18;
+      --on-primary: #f4f1ea;
+      --primary-container: #ebe6db;
+      --on-primary-container: #1c1b18;
+      --secondary: #4a5d46;
+      --tertiary: #9e3b2b;
+      --error: #9e2a22;
+      --on-error: #f4f1ea;
+
+      --data-1: #4a5d46;
+      --data-2: #9e3b2b;
+      --data-3: #1c1b18;
+      --data-4: #8a6f48;
+      --data-context: #c7bfb0;
+
+      /* Fonts (Korean first for non-Latin coverage + instant offline system fallbacks) */
+      --font-headline: 'Noto Serif KR', 'Shippori Mincho', 'NanumMyeongjo', 'Batang', serif;
+      --font-body: 'Noto Sans KR', 'Plus Jakarta Sans', 'Apple SD Gothic Neo', 'Malgun Gothic', 'NanumGothic', sans-serif;
+      --font-label: 'Geist Mono', 'Noto Sans KR', 'Apple SD Gothic Neo', 'Malgun Gothic', monospace;
+
+      /* Shape */
+      --rounded: 0.125rem;
+      --rounded-lg: 0.125rem;
+      --rounded-full: 0.125rem;
+
+      /* Kiln rules */
+      --rule-sumi-left: 2px solid var(--outline);
+      --rule-moss-left: 2px solid var(--secondary);
+      --rule-cinnabar-left: 2px solid var(--tertiary);
+      --rule-sumi: 1px solid var(--outline);
+      --rule-linen: 1px solid var(--outline-variant);
+      --label-tracking: 0.14em;
+
+      /* 2. Shared semantic & focus tokens */
+      --positive: #3b593f;
+      --positive-container: #dde5dc;
+      --warning: #8a5a19;
+      --warning-container: #f0e3cc;
+      --error-container: #f2deda;
+      --focus: #1c1b18;
+
+      /* Type scale (Narrative) */
+      --display-size: clamp(2.15rem, 1.4rem + 3vw, 3.6rem);
+      --headline-size: clamp(1.5rem, 1.15rem + 1.4vw, 2.1rem);
+      --subhead-size: clamp(1.125rem, 1.02rem + 0.45vw, 1.35rem);
+      --body-size: clamp(1rem, 0.96rem + 0.2vw, 1.08rem);
+      --label-size: clamp(0.75rem, 0.72rem + 0.1vw, 0.8125rem);
+
+      /* Spacing scale (4pt base) */
+      --space-xs: 0.25rem;
+      --space-sm: 0.5rem;
+      --space-md: 1rem;
+      --space-lg: 1.5rem;
+      --space-xl: 2.5rem;
+      --space-2xl: 4rem;
+      --space-3xl: 5.5rem;
+
+      /* Motion */
+      --ease-out: cubic-bezier(0.16, 1, 0.3, 1);
+      --ease-in-out: cubic-bezier(0.65, 0, 0.35, 1);
+      --dur-micro: 120ms;
+      --dur-short: 220ms;
+      --dur-long: 420ms;
     }
-  }
-  * { box-sizing: border-box; }
-  html, body {
-    margin: 0;
-    padding: 0;
-    background: var(--bg);
-    color: var(--ink);
-    font-family: 'Pretendard', -apple-system, BlinkMacSystemFont, 'Malgun Gothic', 'Apple SD Gothic Neo', sans-serif;
-    line-height: 1.6;
-    -webkit-font-smoothing: antialiased;
-    -webkit-text-size-adjust: 100%;
-  }
-  a { color: var(--accent); }
-  .wrap {
-    max-width: 1080px;
-    margin: 0 auto;
-    padding: 16px 16px calc(36px + env(safe-area-inset-bottom));
-  }
-  .topnav {
-    display: flex;
-    align-items: center;
-    gap: 8px;
-    font-size: 13px;
-    font-weight: 600;
-    padding: 2px 0 10px;
-  }
-  .topnav a { text-decoration: none; }
-  .topnav span { color: var(--muted); font-weight: 500; }
-  header {
-    padding: 8px 4px 16px;
-    border-bottom: 1px solid var(--line);
-    margin-bottom: 16px;
-  }
-  .eyebrow {
-    font-size: 12px;
-    font-weight: 700;
-    letter-spacing: 0.06em;
-    color: var(--water);
-  }
-  h1 {
-    font-family: 'Hahmlet', Georgia, serif;
-    font-size: 24px;
-    line-height: 1.3;
-    margin: 4px 0 6px;
-  }
-  .sub {
-    font-size: 14px;
-    color: var(--muted);
-    margin: 0;
-  }
-  .facts {
-    display: flex;
-    flex-wrap: wrap;
-    gap: 6px;
-    margin-top: 10px;
-  }
-  .fact {
-    font-size: 11.5px;
-    font-weight: 700;
-    color: var(--sage);
-    background: var(--sage-soft);
-    padding: 4px 9px;
-    border-radius: 7px;
-  }
-  .fact.water { color: var(--water); background: var(--water-soft); }
-  .progress-bar {
-    display: flex;
-    align-items: center;
-    gap: 10px;
-    margin-top: 12px;
-    font-size: 13px;
-    color: var(--muted);
-  }
-  .track {
-    flex: 1;
-    height: 6px;
-    background: var(--line);
-    border-radius: 999px;
-    overflow: hidden;
-  }
-  .fill {
-    height: 100%;
-    width: 0%;
-    background: var(--sage);
-    transition: width 0.25s ease;
-  }
-  .layout {
-    display: grid;
-    grid-template-columns: 1fr;
-    gap: 16px;
-  }
-  @media (min-width: 860px) {
-    .layout {
-      grid-template-columns: 1.05fr 1fr;
+
+    *, *::before, *::after { box-sizing: border-box; }
+    html, body {
+      overflow-x: clip;
+      margin: 0;
+      padding: 0;
+      background: var(--background);
+      color: var(--on-surface);
+      font-family: var(--font-body);
+      font-size: var(--body-size);
+      line-height: 1.65;
+      word-break: keep-all;
+      overflow-wrap: break-word;
+      scroll-behavior: smooth;
+    }
+    header { position: static !important; }
+    button, input, select, textarea { font-family: inherit; }
+
+    :focus-visible {
+      outline: 2px solid var(--focus);
+      outline-offset: 2px;
+    }
+
+    .wrap {
+      max-width: 1200px;
+      margin: 0 auto;
+      padding: 0 var(--space-lg);
+    }
+    .wrap * { min-width: 0; }
+    .icon-inline {
+      display: inline-block;
+      vertical-align: middle;
+      flex-shrink: 0;
+    }
+
+    /* Typography helpers */
+    .kicker {
+      font-family: var(--font-label);
+      font-size: var(--label-size);
+      font-weight: 500;
+      color: var(--secondary);
+      display: inline-flex;
+      align-items: center;
+      gap: var(--space-sm);
+    }
+    .code-label {
+      font-family: var(--font-label);
+      font-size: var(--label-size);
+      font-weight: 500;
+      letter-spacing: var(--label-tracking);
+      text-transform: uppercase;
+      color: var(--on-surface-variant);
+    }
+    .ko-label {
+      font-family: var(--font-label);
+      font-size: var(--label-size);
+      font-weight: 500;
+      letter-spacing: 0;
+      text-transform: none;
+      color: var(--on-surface-variant);
+    }
+
+    h1, h2, h3, h4 {
+      font-family: var(--font-headline);
+      font-weight: 600;
+      color: var(--on-surface);
+      margin: 0;
+      line-height: 1.2;
+      letter-spacing: -0.015em;
+    }
+
+    /* Hero Masthead */
+    .hero-dossier {
+      padding: var(--space-2xl) 0 var(--space-xl);
+      border-bottom: var(--rule-sumi);
+    }
+    .hero-top {
+      display: flex;
+      justify-content: space-between;
+      align-items: flex-start;
+      gap: var(--space-lg);
+    }
+    .hero-title-group {
+      max-width: 44rem;
+    }
+    .hero-title {
+      font-size: var(--display-size);
+      font-weight: 600;
+      line-height: 1.12;
+      margin-top: var(--space-sm);
+    }
+    .subhead-moss {
+      font-family: var(--font-headline);
+      font-size: var(--subhead-size);
+      font-weight: 500;
+      color: var(--secondary);
+      margin-top: var(--space-sm);
+      line-height: 1.45;
+    }
+    .hero-lede {
+      margin-top: var(--space-md);
+      max-width: 62ch;
+      color: var(--on-surface);
+    }
+    .seal-stamp {
+      border: 1px solid var(--tertiary);
+      color: var(--tertiary);
+      font-family: var(--font-label);
+      font-size: max(12px, 0.72rem);
+      letter-spacing: 0.14em;
+      padding: 0.45rem 0.35rem;
+      writing-mode: vertical-rl;
+      text-transform: uppercase;
+      flex-shrink: 0;
+      user-select: none;
+      line-height: 1.4;
+    }
+
+    /* Washi cards */
+    .metrics-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(min(210px, 100%), 1fr));
+      gap: var(--space-md);
+      margin-top: var(--space-xl);
+    }
+    .washi-card {
+      background: var(--surface-container-low);
+      border-left: var(--rule-sumi-left);
+      border-radius: var(--rounded);
+      padding: var(--space-md) var(--space-lg);
+    }
+    .washi-card .value {
+      font-family: var(--font-headline);
+      font-weight: 600;
+      font-size: clamp(1.35rem, 1.1rem + 0.8vw, 1.75rem);
+      color: var(--on-surface);
+      font-variant-numeric: lining-nums tabular-nums;
+      margin-top: var(--space-xs);
+    }
+    .washi-card .note {
+      color: var(--secondary);
+      font-size: 0.85rem;
+      font-weight: 500;
+      margin-top: var(--space-xs);
+    }
+
+    .hero-nav-strip {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: var(--space-md);
+      margin-top: var(--space-lg);
+      padding-top: var(--space-md);
+      border-top: var(--rule-linen);
+    }
+    .quick-links {
+      display: flex;
+      flex-wrap: wrap;
+      gap: var(--space-sm);
+    }
+
+    /* Buttons */
+    .btn {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 0.4rem;
+      min-height: 44px;
+      padding: 0.5rem 0.95rem;
+      border-radius: var(--rounded);
+      font-family: var(--font-label);
+      font-size: 0.8125rem;
+      font-weight: 500;
+      cursor: pointer;
+      transition: background-color var(--dur-short) var(--ease-out), color var(--dur-short) var(--ease-out), box-shadow var(--dur-short) var(--ease-out);
+      text-decoration: none;
+      border: 1px solid var(--outline);
+    }
+    .btn-primary {
+      background: var(--primary);
+      color: var(--on-primary);
+    }
+    .btn-primary:hover {
+      background: var(--secondary);
+      border-color: var(--secondary);
+    }
+    .btn-secondary {
+      background: var(--surface-container-low);
+      color: var(--on-surface);
+    }
+    .btn-secondary:hover {
+      background: var(--surface-container-high);
+    }
+    .btn-ghost {
+      background: transparent;
+      border-color: var(--outline-variant);
+      color: var(--on-surface-variant);
+    }
+    .btn-ghost:hover {
+      background: var(--surface-container-low);
+      color: var(--on-surface);
+    }
+    .btn-sm {
+      min-height: 36px;
+      padding: 0.35rem 0.7rem;
+      font-size: 0.78rem;
+    }
+    .btn[aria-pressed="true"], .btn.is-selected {
+      background: var(--primary);
+      color: var(--on-primary);
+      border-color: var(--primary);
+    }
+
+    /* Section framing */
+    .section-block {
+      padding: var(--space-2xl) 0;
+      border-bottom: var(--rule-linen);
+    }
+    .section-header {
+      margin-bottom: var(--space-xl);
+      max-width: 48rem;
+    }
+    .section-header h2 {
+      font-size: var(--headline-size);
+      margin-top: var(--space-xs);
+    }
+    .section-header p {
+      color: var(--on-surface-variant);
+      margin-top: var(--space-sm);
+    }
+
+    /* Planner Grid */
+    .planner-grid {
+      display: grid;
+      grid-template-columns: minmax(0, 1.15fr) minmax(0, 0.85fr);
+      gap: var(--space-xl);
       align-items: start;
     }
-    .sticky-col { position: sticky; top: 16px; }
-  }
-  .card {
-    background: var(--surface);
-    border: 1px solid var(--line);
-    border-radius: 16px;
-    box-shadow: var(--shadow);
-    overflow: hidden;
-  }
-  .map-head {
-    padding: 14px 16px 10px;
-    display: flex;
-    justify-content: space-between;
-    align-items: baseline;
-    gap: 10px;
-    border-bottom: 1px solid var(--line);
-  }
-  .map-head h2 {
-    font-family: 'Hahmlet', serif;
-    font-size: 16px;
-    margin: 0;
-  }
-  .map-head span {
-    font-size: 12px;
-    color: var(--muted);
-    text-align: right;
-  }
-  .svg-box {
-    background: var(--surface-2);
-    padding: 10px;
-  }
-  svg#routeMap {
-    width: 100%;
-    height: auto;
-    display: block;
-    border-radius: 10px;
-    background: var(--surface);
-    border: 1px solid var(--line);
-  }
-  .pin-group { cursor: pointer; }
-  .pin-circle { transition: fill 0.15s ease; }
-  .open-box {
-    border-top: 1px solid var(--line);
-    padding: 12px 14px 14px;
-  }
-  .open-head {
-    display: flex;
-    justify-content: space-between;
-    align-items: baseline;
-    gap: 8px;
-  }
-  .open-head strong { font-size: 14px; }
-  .open-head span { font-size: 12px; color: var(--muted); white-space: nowrap; }
-  .open-addr {
-    margin: 2px 0 10px;
-    font-size: 12px;
-    color: var(--muted);
-  }
-  .open-btns {
-    display: grid;
-    grid-template-columns: repeat(3, 1fr);
-    gap: 8px;
-  }
-  .btn-link {
-    display: inline-flex;
-    align-items: center;
-    justify-content: center;
-    gap: 4px;
-    min-height: 38px;
-    font-size: 12.5px;
-    font-weight: 700;
-    color: var(--accent);
-    background: var(--accent-soft);
-    border: 1px solid transparent;
-    padding: 8px 6px;
-    border-radius: 10px;
-    text-decoration: none;
-    text-align: center;
-    line-height: 1.2;
-  }
-  .btn-link.naver { color: #03A94D; background: var(--sage-soft); }
-  .btn-link.kakao { color: #3A2E1F; background: #FAE100; }
-  @media (prefers-color-scheme: dark) {
-    .btn-link.kakao { color: #241C10; }
-  }
-  .btn-link:active { opacity: 0.75; }
-  .route-btn {
-    display: flex;
-    align-items: center;
-    justify-content: center;
-    gap: 6px;
-    margin: 0 14px 12px;
-    min-height: 40px;
-    font-size: 13px;
-    font-weight: 700;
-    color: var(--ink);
-    background: var(--surface-2);
-    border: 1px solid var(--line);
-    border-radius: 10px;
-    text-decoration: none;
-  }
-  .chips {
-    display: flex;
-    gap: 6px;
-    overflow-x: auto;
-    padding: 10px 14px;
-    border-bottom: 1px solid var(--line);
-    scrollbar-width: none;
-    -webkit-overflow-scrolling: touch;
-  }
-  .chips::-webkit-scrollbar { display: none; }
-  .chip {
-    flex: 0 0 auto;
-    border: 1px solid var(--line);
-    background: var(--surface-2);
-    color: var(--ink);
-    border-radius: 999px;
-    padding: 5px 11px;
-    font-size: 12px;
-    font-weight: 600;
-    cursor: pointer;
-    font-family: inherit;
-  }
-  .chip.active {
-    background: var(--water);
-    color: #fff;
-    border-color: var(--water);
-  }
-  .detail-body { padding: 16px; }
-  .badge {
-    display: inline-block;
-    font-size: 11px;
-    font-weight: 700;
-    padding: 3px 8px;
-    border-radius: 6px;
-    margin-bottom: 8px;
-  }
-  .badge.open { background: var(--sage-soft); color: var(--sage); }
-  .badge.warn { background: var(--amber-soft); color: var(--amber); }
-  .detail-title {
-    font-family: 'Hahmlet', serif;
-    font-size: 20px;
-    margin: 0 0 4px;
-    line-height: 1.35;
-  }
-  .detail-meta {
-    font-size: 13px;
-    color: var(--muted);
-    margin: 0 0 12px;
-  }
-  .detail-sec { margin-bottom: 12px; }
-  .detail-sec h3 {
-    font-size: 12px;
-    font-weight: 700;
-    color: var(--water);
-    margin: 0 0 4px;
-    letter-spacing: 0.03em;
-  }
-  .detail-sec p { margin: 0; font-size: 14px; }
-  .detail-sec.src p { font-size: 12px; color: var(--muted); }
-  .detail-sec.src a { color: var(--muted); }
-  .check-row {
-    display: flex;
-    align-items: center;
-    gap: 10px;
-    padding: 12px 14px;
-    background: var(--surface-2);
-    border-radius: 10px;
-    cursor: pointer;
-    margin-top: 12px;
-    user-select: none;
-  }
-  .check-row input { width: 18px; height: 18px; accent-color: var(--sage); }
-  .note-card {
-    margin-top: 16px;
-    padding: 14px 16px;
-    font-size: 13px;
-    color: var(--muted);
-    background: var(--water-soft);
-    border: 1px solid var(--line);
-    border-radius: 14px;
-  }
-  .note-card strong { color: var(--ink); display: block; margin-bottom: 4px; font-size: 13.5px; }
-  .list-card { margin-top: 16px; }
-  .stop-item {
-    display: flex;
-    align-items: flex-start;
-    gap: 12px;
-    padding: 12px 16px;
-    border-bottom: 1px solid var(--line);
-    cursor: pointer;
-  }
-  .stop-item:last-child { border-bottom: none; }
-  .stop-item.active { background: var(--water-soft); }
-  .stop-num {
-    flex: 0 0 26px;
-    height: 26px;
-    border-radius: 50%;
-    background: var(--water);
-    color: #fff;
-    font-size: 12px;
-    font-weight: 700;
-    display: flex;
-    align-items: center;
-    justify-content: center;
-    margin-top: 2px;
-  }
-  .stop-item.done .stop-num { background: var(--sage); }
-  .stop-info { flex: 1; min-width: 0; }
-  .stop-info strong { display: block; font-size: 15px; line-height: 1.4; }
-  .stop-info span { display: block; font-size: 12px; color: var(--muted); }
-  .stop-check {
-    width: 20px;
-    height: 20px;
-    margin-top: 4px;
-    accent-color: var(--sage);
-  }
-  footer {
-    margin-top: 24px;
-    padding-top: 14px;
-    border-top: 1px solid var(--line);
-    font-size: 12px;
-    color: var(--muted);
-  }
-  footer p { margin: 0 0 4px; }
-  @media (max-width: 380px) {
-    h1 { font-size: 21px; }
-    .open-btns { grid-template-columns: 1fr; }
-  }
-</style>
+    .panel-box {
+      background: var(--surface-paper);
+      border: var(--rule-linen);
+      border-radius: var(--rounded);
+      padding: var(--space-lg);
+    }
+    .panel-box + .panel-box {
+      margin-top: var(--space-lg);
+    }
+
+    .control-group {
+      margin-bottom: var(--space-md);
+    }
+    .control-label {
+      display: block;
+      font-family: var(--font-label);
+      font-size: var(--label-size);
+      font-weight: 500;
+      color: var(--on-surface-variant);
+      margin-bottom: var(--space-xs);
+    }
+    .planner-inputs-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(min(155px, 100%), 1fr));
+      gap: var(--space-sm) var(--space-md);
+      margin-bottom: var(--space-md);
+    }
+    .field-input, .field-select {
+      width: 100%;
+      min-height: 44px;
+      padding: 0.45rem 0.7rem;
+      border: 1px solid var(--outline-variant);
+      border-radius: var(--rounded);
+      background: var(--surface-container-low);
+      color: var(--on-surface);
+      font-family: var(--font-label);
+      font-size: 0.9rem;
+      font-weight: 500;
+    }
+    .field-input:focus, .field-select:focus {
+      border-color: var(--outline);
+      background: var(--surface-paper);
+    }
+    .date-meta-strip {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      gap: 0.4rem;
+      margin-bottom: var(--space-md);
+      font-size: 0.84rem;
+    }
+    .toggle-row {
+      display: flex;
+      flex-wrap: wrap;
+      gap: var(--space-sm);
+      margin-top: var(--space-sm);
+    }
+    .toggle-pill {
+      display: inline-flex;
+      align-items: center;
+      gap: var(--space-sm);
+      min-height: 44px;
+      padding: 0.35rem 0.75rem;
+      background: var(--surface-container-low);
+      border: 1px solid var(--outline-variant);
+      border-radius: var(--rounded);
+      cursor: pointer;
+      font-size: 0.85rem;
+      user-select: none;
+    }
+    .toggle-pill input {
+      accent-color: var(--secondary);
+      width: 16px;
+      height: 16px;
+      margin: 0;
+    }
+
+    /* Collapsible details drawer */
+    .details-drawer {
+      border: var(--rule-linen);
+      border-radius: var(--rounded);
+      background: var(--background);
+      margin-top: var(--space-md);
+    }
+    .details-drawer > summary {
+      list-style: none;
+      cursor: pointer;
+      min-height: 44px;
+      padding: 0.6rem 0.85rem;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: var(--space-sm);
+      font-family: var(--font-label);
+      font-size: 0.84rem;
+      font-weight: 600;
+      color: var(--on-surface);
+      user-select: none;
+    }
+    .details-drawer > summary::-webkit-details-marker {
+      display: none;
+    }
+    .details-drawer > summary::after {
+      content: "▾";
+      font-size: 0.9rem;
+      color: var(--secondary);
+      transition: transform var(--dur-micro) var(--ease-out);
+      flex-shrink: 0;
+    }
+    .details-drawer[open] > summary {
+      border-bottom: var(--rule-linen);
+      background: var(--surface-container-low);
+    }
+    .details-drawer[open] > summary::after {
+      transform: rotate(180deg);
+    }
+    .details-drawer-body {
+      padding: var(--space-sm);
+    }
+    .timeline-badge {
+      display: inline-block;
+      margin-left: 0.35rem;
+      padding: 0.1rem 0.4rem;
+      border-radius: var(--rounded);
+      font-family: var(--font-label);
+      font-size: max(12px, 0.72rem);
+      font-weight: 500;
+      vertical-align: middle;
+    }
+    .timeline-badge.is-ok {
+      background: var(--positive-container);
+      color: var(--positive);
+    }
+    .timeline-badge.is-warn {
+      background: var(--warning-container);
+      color: var(--warning);
+    }
+    .timeline-badge.is-closed {
+      background: var(--error-container);
+      color: var(--error);
+    }
+    .timeline-note {
+      font-size: 0.81rem;
+      color: var(--on-surface-variant);
+      margin-top: 2px;
+    }
+
+    .advisory-banner {
+      padding: var(--space-md);
+      border-radius: var(--rounded);
+      margin-bottom: var(--space-md);
+      border-left: 3px solid var(--secondary);
+      background: var(--surface-container-low);
+      font-size: 0.9375rem;
+    }
+    .advisory-banner.is-best {
+      background: var(--positive-container);
+      border-left-color: var(--positive);
+    }
+    .advisory-banner.is-warn {
+      background: var(--warning-container);
+      border-left-color: var(--warning);
+    }
+    .advisory-banner.is-closed {
+      background: var(--error-container);
+      border-left-color: var(--error);
+    }
+
+    .status-list {
+      display: grid;
+      gap: var(--space-sm);
+    }
+    .status-row {
+      display: grid;
+      grid-template-columns: minmax(0, 1fr) auto;
+      gap: var(--space-sm);
+      align-items: center;
+      padding: 0.65rem 0.85rem;
+      background: var(--background);
+      border: var(--rule-linen);
+      border-radius: var(--rounded);
+    }
+    .status-row-title {
+      font-weight: 600;
+      font-size: 0.95rem;
+    }
+    .status-row-sub {
+      font-size: 0.82rem;
+      color: var(--on-surface-variant);
+      margin-top: 2px;
+    }
+    .badge {
+      display: inline-flex;
+      align-items: center;
+      gap: 0.25rem;
+      padding: 0.2rem 0.5rem;
+      border-radius: var(--rounded);
+      font-family: var(--font-label);
+      font-size: 0.75rem;
+      font-weight: 500;
+      white-space: nowrap;
+      border: 1px solid var(--outline-variant);
+      background: var(--surface-container-low);
+      color: var(--secondary);
+    }
+    .badge-open {
+      background: var(--positive-container);
+      color: var(--positive);
+      border-color: var(--positive);
+    }
+    .badge-warn {
+      background: var(--warning-container);
+      color: var(--warning);
+      border-color: var(--warning);
+    }
+    .badge-closed {
+      background: var(--error-container);
+      color: var(--error);
+      border-color: var(--error);
+    }
+    .badge-seal {
+      background: var(--surface-paper);
+      color: var(--tertiary);
+      border-color: var(--tertiary);
+    }
+
+    /* Timeline & Checklist */
+    .course-tabs {
+      display: flex;
+      flex-wrap: wrap;
+      gap: var(--space-xs);
+      margin-bottom: var(--space-md);
+    }
+    .timeline-list {
+      list-style: none;
+      margin: 0;
+      padding: 0;
+      border-left: 2px solid var(--outline-variant);
+      margin-left: 0.45rem;
+      padding-left: var(--space-md);
+      display: grid;
+      gap: var(--space-sm);
+    }
+    .timeline-item {
+      position: relative;
+      font-size: 0.9rem;
+    }
+    .timeline-item::before {
+      content: "";
+      position: absolute;
+      left: calc(-1 * var(--space-md) - 5px);
+      top: 0.48rem;
+      width: 8px;
+      height: 8px;
+      background: var(--secondary);
+      border-radius: 50%;
+    }
+    .timeline-time {
+      font-family: var(--font-label);
+      font-size: 0.78rem;
+      color: var(--tertiary);
+      font-weight: 500;
+    }
+
+    .checklist-items {
+      display: grid;
+      gap: var(--space-xs);
+    }
+    .check-item {
+      display: flex;
+      align-items: flex-start;
+      gap: var(--space-sm);
+      padding: 0.55rem 0.65rem;
+      border-radius: var(--rounded);
+      cursor: pointer;
+      transition: background-color var(--dur-micro) var(--ease-out);
+      min-height: 44px;
+    }
+    .check-item:hover {
+      background: var(--surface-container-low);
+    }
+    .check-item input {
+      margin-top: 0.25rem;
+      accent-color: var(--secondary);
+      width: 17px;
+      height: 17px;
+      flex-shrink: 0;
+    }
+    .check-item.is-done span {
+      text-decoration: line-through;
+      color: var(--on-surface-variant);
+    }
+
+    /* ══ PIN CORE — sticky scrollytelling (no overflow ancestor!) ══ */
+    .scrolly-section {
+      padding: var(--space-2xl) 0 var(--space-xl);
+      border-bottom: var(--rule-sumi);
+    }
+    .scrolly {
+      display: grid;
+      grid-template-columns: minmax(0, 1.02fr) minmax(0, 1fr);
+      gap: var(--space-xl);
+      align-items: start;
+    }
+    .scrolly-graphic {
+      position: sticky;
+      top: 0;
+      height: 100vh;
+      display: grid;
+      align-content: center;
+      margin: 0;
+      padding: var(--space-md) 0;
+    }
+    .steps {
+      padding: 6vh 0 20vh;
+      display: grid;
+      gap: var(--space-2xl);
+    }
+    .step {
+      min-height: 76vh;
+      display: grid;
+      align-content: start;
+      scroll-margin-top: var(--sticky-offset, 16px);
+    }
+
+    /* Map Dossier Card inside sticky graphic */
+    .map-dossier {
+      background: var(--surface-paper);
+      border: var(--rule-sumi);
+      border-radius: var(--rounded);
+      padding: var(--space-md);
+      display: grid;
+      gap: var(--space-sm);
+    }
+    .map-dossier-head {
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: space-between;
+      align-items: center;
+      gap: var(--space-sm);
+      padding-bottom: var(--space-sm);
+      border-bottom: var(--rule-linen);
+    }
+    .map-head-controls {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      gap: 6px;
+    }
+    .map-toggle-btn {
+      display: none;
+    }
+    .map-collapsible {
+      display: grid;
+      gap: var(--space-sm);
+    }
+    .map-stop-jump {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 4px;
+    }
+    .jump-dot {
+      min-width: 32px;
+      min-height: 32px;
+      padding: 0 0.45rem;
+      border: 1px solid var(--outline-variant);
+      background: var(--surface-container-low);
+      color: var(--on-surface);
+      font-family: var(--font-label);
+      font-size: 0.75rem;
+      font-weight: 500;
+      border-radius: var(--rounded);
+      cursor: pointer;
+      transition: background-color var(--dur-micro) var(--ease-out), color var(--dur-micro) var(--ease-out);
+    }
+    .jump-dot:hover {
+      background: var(--surface-container-high);
+    }
+    .jump-dot.is-active {
+      background: var(--tertiary);
+      color: var(--on-primary);
+      border-color: var(--tertiary);
+    }
+    .jump-dot.is-visited {
+      border-color: var(--secondary);
+      color: var(--secondary);
+    }
+    .jump-dot.is-active.is-visited {
+      color: var(--on-primary);
+    }
+
+    .map-canvas-wrap {
+      background: var(--background);
+      border: var(--rule-linen);
+      border-radius: var(--rounded);
+      min-height: 290px;
+      position: relative;
+    }
+    .route-svg {
+      display: block;
+      width: 100%;
+      height: auto;
+    }
+    .svg-node {
+      pointer-events: none;
+    }
+
+    .elevation-wrap {
+      background: var(--surface-container-low);
+      border-left: var(--rule-moss-left);
+      padding: var(--space-sm) var(--space-md);
+      border-radius: var(--rounded);
+    }
+    .elevation-head {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: var(--space-sm);
+      margin-bottom: 4px;
+    }
+    .elevation-svg {
+      display: block;
+      width: 100%;
+      height: 56px;
+    }
+
+    .pinned-photo-cue {
+      background: var(--surface-container-low);
+      border-left: var(--rule-cinnabar-left);
+      padding: 0.7rem 0.9rem;
+      border-radius: var(--rounded);
+      font-size: 0.875rem;
+    }
+    .pinned-photo-cue strong {
+      color: var(--tertiary);
+      font-size: 0.8125rem;
+      display: flex;
+      align-items: center;
+      gap: 0.35rem;
+      margin-bottom: 2px;
+    }
+
+    /* Step Cards */
+    .step-card {
+      background: var(--surface-paper);
+      border: var(--rule-linen);
+      border-left: var(--rule-sumi-left);
+      border-radius: var(--rounded);
+      padding: var(--space-lg);
+      opacity: 0.68;
+      transition: opacity var(--dur-long) var(--ease-out), border-color var(--dur-long) var(--ease-out), background-color var(--dur-long) var(--ease-out);
+    }
+    .step.is-active .step-card {
+      opacity: 1;
+      border-color: var(--outline);
+      border-left: 3px solid var(--tertiary);
+    }
+    .step-meta-bar {
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: space-between;
+      align-items: center;
+      gap: var(--space-sm);
+      padding-bottom: var(--space-sm);
+      border-bottom: var(--rule-linen);
+      margin-bottom: var(--space-md);
+    }
+    .step-title {
+      font-size: clamp(1.35rem, 1.1rem + 0.9vw, 1.75rem);
+      margin-bottom: var(--space-xs);
+    }
+    .step-subtitle {
+      font-size: 0.9rem;
+      color: var(--secondary);
+      font-weight: 500;
+      margin-bottom: var(--space-md);
+    }
+    .info-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(min(175px, 100%), 1fr));
+      gap: var(--space-xs) var(--space-md);
+      background: var(--surface-container-low);
+      padding: var(--space-sm) var(--space-md);
+      border-radius: var(--rounded);
+      margin-bottom: var(--space-md);
+      font-size: 0.85rem;
+    }
+    .info-cell span {
+      display: block;
+      font-family: var(--font-label);
+      font-size: max(12px, 0.72rem);
+      color: var(--on-surface-variant);
+    }
+    .info-cell strong {
+      font-weight: 600;
+      color: var(--on-surface);
+      overflow-wrap: anywhere;
+    }
+
+    /* Navigation & external deep-link bar */
+    .nav-actions-bar {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      gap: 0.45rem;
+      margin-bottom: var(--space-md);
+    }
+    .btn-map {
+      background: var(--surface-paper);
+      border: 1px solid var(--secondary);
+      color: var(--secondary);
+      font-weight: 600;
+    }
+    .btn-map:hover {
+      background: var(--secondary);
+      color: var(--on-primary);
+    }
+    .btn-walk {
+      background: var(--secondary);
+      border-color: var(--secondary);
+      color: var(--on-primary);
+      font-weight: 600;
+    }
+    .btn-walk:hover {
+      background: var(--primary);
+      border-color: var(--primary);
+    }
+
+    .intro-quote {
+      background: var(--surface-container-low);
+      border-left: 3px solid var(--secondary);
+      padding: var(--space-md);
+      margin: 0 0 var(--space-lg);
+      font-family: var(--font-headline);
+      font-size: 1.02rem;
+      line-height: 1.65;
+      color: var(--on-surface);
+    }
+
+    .points-list {
+      display: grid;
+      gap: var(--space-md);
+      margin-bottom: var(--space-lg);
+    }
+    .point-item h4 {
+      font-family: var(--font-body);
+      font-weight: 700;
+      font-size: 0.98rem;
+      color: var(--on-surface);
+      margin-bottom: 0.25rem;
+    }
+    .point-item p {
+      margin: 0;
+      font-size: 0.95rem;
+      color: var(--on-surface);
+      line-height: 1.7;
+    }
+
+    .field-boxes {
+      display: grid;
+      gap: var(--space-sm);
+      margin-bottom: var(--space-md);
+    }
+    .photo-box {
+      background: var(--surface-container-low);
+      border-left: var(--rule-moss-left);
+      padding: var(--space-sm) var(--space-md);
+      border-radius: var(--rounded);
+      font-size: 0.9rem;
+    }
+    .photo-box-title {
+      display: flex;
+      align-items: center;
+      gap: 0.35rem;
+      font-weight: 700;
+      color: var(--secondary);
+      margin-bottom: 0.3rem;
+      font-size: 0.875rem;
+    }
+    .caution-box {
+      background: var(--warning-container);
+      border-left: 2px solid var(--warning);
+      padding: var(--space-sm) var(--space-md);
+      border-radius: var(--rounded);
+      font-size: 0.88rem;
+    }
+    .caution-box-title {
+      display: flex;
+      align-items: center;
+      gap: 0.35rem;
+      font-weight: 700;
+      color: var(--warning);
+      margin-bottom: 0.3rem;
+      font-size: 0.86rem;
+    }
+    .field-boxes ul {
+      margin: 0;
+      padding-left: 1.15rem;
+      display: grid;
+      gap: 0.25rem;
+    }
+    .waypoint-box {
+      background: var(--surface-container-low);
+      border-left: var(--rule-sumi-left);
+      padding: var(--space-sm) var(--space-md);
+      border-radius: var(--rounded);
+      font-size: 0.9rem;
+      margin-top: var(--space-md);
+    }
+    .waypoint-box ul {
+      margin: 0;
+      padding-left: 1.15rem;
+      display: grid;
+      gap: 0.4rem;
+    }
+    .waypoint-box li strong {
+      color: var(--on-surface);
+    }
+
+    .next-leg-bar {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: var(--space-sm);
+      padding-top: var(--space-md);
+      margin-top: var(--space-md);
+      border-top: var(--rule-linen);
+      font-size: 0.88rem;
+    }
+    .next-leg-text {
+      color: var(--on-surface-variant);
+      flex: 1 1 240px;
+    }
+    .next-leg-text strong {
+      color: var(--on-surface);
+    }
+
+    /* Summary Table & Etiquette */
+    .table-scroll {
+      overflow-x: auto;
+      border-top: var(--rule-sumi);
+      border-bottom: var(--rule-sumi);
+      background: var(--surface-paper);
+    }
+    table {
+      width: 100%;
+      border-collapse: collapse;
+      font-size: 0.9rem;
+      text-align: left;
+    }
+    th {
+      font-family: var(--font-label);
+      font-size: 0.78rem;
+      font-weight: 600;
+      color: var(--secondary);
+      padding: 0.8rem 0.75rem;
+      border-bottom: var(--rule-sumi);
+      white-space: nowrap;
+    }
+    td {
+      padding: 0.8rem 0.75rem;
+      border-bottom: var(--rule-linen);
+      vertical-align: top;
+    }
+    tr:last-child td {
+      border-bottom: none;
+    }
+
+    .card-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(min(260px, 100%), 1fr));
+      gap: var(--space-md);
+    }
+    .etiquette-card {
+      background: var(--surface-container-low);
+      border-left: var(--rule-sumi-left);
+      padding: var(--space-md);
+      border-radius: var(--rounded);
+    }
+    .etiquette-card h3 {
+      font-size: 1.05rem;
+      margin-bottom: 0.35rem;
+    }
+    .etiquette-card p {
+      margin: 0;
+      font-size: 0.9rem;
+      color: var(--on-surface-variant);
+    }
+
+    .sources-footer {
+      padding: var(--space-xl) 0 var(--space-2xl);
+      font-size: 0.86rem;
+      color: var(--on-surface-variant);
+    }
+    .sources-list {
+      columns: 2;
+      column-gap: var(--space-xl);
+      padding-left: 1.1rem;
+      margin: var(--space-md) 0 0;
+    }
+    .sources-list li {
+      margin-bottom: 0.35rem;
+      break-inside: avoid;
+    }
+
+    .inline-feedback {
+      font-family: var(--font-label);
+      font-size: 0.8rem;
+      color: var(--secondary);
+      margin-top: var(--space-xs);
+      min-height: 1.2em;
+    }
+
+    /* Responsive rules */
+    @media (max-width: 900px) {
+      .planner-grid {
+        grid-template-columns: 1fr;
+      }
+    }
+    @media (max-width: 820px) {
+      .btn, .btn-sm {
+        min-height: 44px;
+        padding: 0.5rem 0.85rem;
+      }
+      .jump-dot {
+        min-width: 44px;
+        min-height: 44px;
+        padding: 0 0.5rem;
+        font-size: 0.8125rem;
+      }
+      .scrolly {
+        grid-template-columns: 1fr;
+        gap: var(--space-md);
+      }
+      .scrolly-graphic {
+        position: sticky;
+        top: 0;
+        height: auto;
+        background: var(--background);
+        z-index: 20;
+        padding: var(--space-xs) 0;
+        border-bottom: var(--rule-linen);
+      }
+      .map-dossier {
+        padding: var(--space-sm);
+        gap: var(--space-xs);
+      }
+      .map-dossier-head {
+        padding-bottom: var(--space-xs);
+      }
+      .map-toggle-btn {
+        display: inline-flex;
+      }
+      .scrolly-graphic.is-collapsed .map-collapsible {
+        display: none;
+      }
+      .scrolly-graphic.is-collapsed .map-dossier-head {
+        border-bottom: none;
+        padding-bottom: 0;
+      }
+      .map-canvas-wrap {
+        min-height: 150px;
+      }
+      .route-svg {
+        max-height: 175px;
+      }
+      .elevation-wrap {
+        display: none;
+      }
+      .pinned-photo-cue {
+        padding: 0.5rem 0.7rem;
+        font-size: 0.82rem;
+      }
+      .steps {
+        padding: var(--space-md) 0 var(--space-2xl);
+        gap: var(--space-xl);
+      }
+      .step {
+        min-height: auto;
+      }
+      .step-card {
+        padding: var(--space-md);
+      }
+      .sources-list {
+        columns: 1;
+      }
+    }
+    @media (max-width: 640px) {
+      .wrap {
+        padding: 0 var(--space-md);
+      }
+      .hero-dossier {
+        padding: var(--space-xl) 0 var(--space-lg);
+      }
+      .metrics-grid {
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+        gap: var(--space-sm);
+        margin-top: var(--space-md);
+      }
+      .washi-card {
+        padding: var(--space-sm) var(--space-md);
+      }
+      .washi-card .value {
+        font-size: 1.15rem;
+      }
+      .washi-card .note {
+        font-size: 0.78rem;
+      }
+      .seal-stamp {
+        display: none;
+      }
+      .panel-box {
+        padding: var(--space-md);
+      }
+      .status-row {
+        grid-template-columns: 1fr;
+        align-items: start;
+      }
+      .status-row .badge {
+        justify-self: start;
+        white-space: normal;
+      }
+      .table-scroll {
+        border-top: none;
+        border-bottom: none;
+        background: transparent;
+        overflow-x: visible;
+      }
+      table, thead, tbody, tr, td {
+        display: block;
+        width: 100%;
+      }
+      thead {
+        display: none;
+      }
+      tbody {
+        display: grid;
+        gap: var(--space-sm);
+      }
+      tr {
+        background: var(--surface-paper);
+        border: var(--rule-linen);
+        border-left: var(--rule-sumi-left);
+        border-radius: var(--rounded);
+        padding: 0.65rem 0.85rem;
+      }
+      td {
+        display: grid;
+        grid-template-columns: 6.2rem minmax(0, 1fr);
+        gap: 0.5rem;
+        padding: 0.3rem 0;
+        border-bottom: 1px dashed var(--outline-variant);
+        font-size: 0.86rem;
+      }
+      td:last-child {
+        border-bottom: none;
+      }
+      td::before {
+        content: attr(data-label);
+        font-family: var(--font-label);
+        font-size: max(12px, 0.74rem);
+        font-weight: 600;
+        color: var(--secondary);
+      }
+      .nav-actions-bar .btn {
+        flex: 1 1 calc(50% - 0.25rem);
+      }
+      .next-leg-bar {
+        flex-direction: column;
+        align-items: stretch;
+      }
+    }
+    @media (prefers-reduced-motion: reduce) {
+      *, *::before, *::after {
+        animation-duration: 0.01ms !important;
+        transition-duration: 0.01ms !important;
+        scroll-behavior: auto !important;
+      }
+    }
+  
+    /* ══ Closing note (sources are not shown on tour pages) ══ */
+    .closing-footer {
+      padding: var(--space-xl) 0 var(--space-3xl);
+      border-top: var(--rule-sumi);
+      font-size: 0.86rem;
+      color: var(--on-surface-variant);
+    }
+    .closing-footer p {
+      margin: var(--space-xs) 0 0;
+      max-width: 62ch;
+    }
+  
+  </style>
 </head>
 <body>
-<div class="wrap">
-  <nav class="topnav"><a href="../">← 서울 도보 투어</a> <span>/ 삼청동 물길 11곳</span></nav>
-
-  <header>
-    <div class="eyebrow">안국역 10:00 출발 · 11곳 도보 코스 · 화·목·금·토·일 추천</div>
-    <h1>💧 삼청동 물길 11곳 도보 투어</h1>
-    <p class="sub">안국역 → 감고당길·정독도서관 → 팔판·삼청동문 → 번사창·옥호정 → 뮤지엄한미 → 삼청동천 개울가 → 칠보사 → 삼청공원</p>
-    <div class="facts">
-      <span class="fact">11곳</span>
-      <span class="fact water">4.3km · 도보 77분</span>
-      <span class="fact">관람 포함 6시간 20분</span>
-      <span class="fact">점심 45분 포함</span>
-    </div>
-    <div class="progress-bar">
-      <div class="track"><div class="fill" id="progressFill"></div></div>
-      <span id="progressText">0 / 11 완료</span>
-    </div>
-  </header>
-
-  <div class="layout">
-    <div class="sticky-col">
-      <div class="card">
-        <div class="map-head">
-          <h2>🗺️ 1장짜리 전체 동선 지도</h2>
-          <span>핀을 누르면 상세가 바뀝니다</span>
+  <div class="wrap">
+    <!-- ═══ HERO MASTHEAD ═══ -->
+    <header class="hero-dossier">
+      <div class="hero-top">
+        <div class="hero-title-group">
+          <span class="kicker">
+            <svg class="icon-inline" width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="10"></circle><polygon points="16.24 7.76 14.12 14.12 7.76 16.24 9.88 9.88 16.24 7.76"></polygon></svg>
+            <span>서울 종로구 · 안국동·화동·소격동·팔판동·삼청동 도보 답사 해설</span>
+          </span>
+          <h1 class="hero-title">삼청동 물길 11곳</h1>
+          <p class="subhead-moss">안국역에서 감고당길과 팔판길을 지나, 복개되지 않은 삼청동천 상류 개울가와 삼청공원까지 걷는 4.3킬로미터의 길</p>
+          <p class="hero-lede">
+            안국역을 나서 감고당길의 완만한 오르막을 오르면 1938년 붉은 벽돌 교사가 도서관이 된 정독도서관과
+            조선의 도교 제단 소격서 터가 차례로 나옵니다. 판서 여덟 명이 살았다는 팔판길을 지나 삼청동문 각자와
+            국무총리 서울공관 앞을 지나면 바위를 깎아 만든 돌계단길이 이어지고, 1884년 기기국의 무기고 번사창과
+            옥호정 터를 지나 사진미술관 뮤지엄한미에 닿습니다. 그 너머에는 1957년 복개된 삼청동천 가운데
+            유일하게 남은 상류 200미터 실개천이 있고, 칠보사와 성제우물을 지나 삼청공원 숲속도서관에서 답사를 마칩니다.
+          </p>
         </div>
-        <div class="svg-box">
-          <svg id="routeMap" viewBox="0 0 420 600" role="img" aria-label="삼청동 물길 11곳 도보 동선 지도"></svg>
+        <div class="seal-stamp" aria-hidden="true">SEOUL WALK · 4.3KM</div>
+      </div>
+
+      <div class="metrics-grid">
+        <div class="washi-card">
+          <div class="ko-label">답사 지점</div>
+          <div class="value">11곳</div>
+          <div class="note">안국역 → 삼청공원 → 하산</div>
         </div>
-        <a class="route-btn" id="routeLink" href="#" target="_blank" rel="noopener">🧭 11곳 전체 동선을 구글 지도로 열기 ↗</a>
-        <div class="open-box">
-          <div class="open-head">
-            <strong id="gmapLabel">1. 감고당길 &amp; 감고당 터</strong>
-            <span id="gmapTime">10:09~10:25</span>
-          </div>
-          <p class="open-addr" id="gmapAddr">종로구 율곡로3길(감고당길)</p>
-          <div class="open-btns">
-            <a id="naverLink" class="btn-link naver" href="#" target="_blank" rel="noopener">네이버 지도</a>
-            <a id="kakaoLink" class="btn-link kakao" href="#" target="_blank" rel="noopener">카카오맵</a>
-            <a id="googleLink" class="btn-link" href="#" target="_blank" rel="noopener">구글 지도</a>
-          </div>
+        <div class="washi-card">
+          <div class="ko-label">총 도보 거리</div>
+          <div class="value">약 4.3 km</div>
+          <div class="note">도보 77분 · 골목과 오르막</div>
+        </div>
+        <div class="washi-card">
+          <div class="ko-label">기본 소요 시간</div>
+          <div class="value">6시간 20분</div>
+          <div class="note">점심 45분 포함 (10:00 출발 기준)</div>
+        </div>
+        <div class="washi-card">
+          <div class="ko-label">가장 좋은 요일</div>
+          <div class="value">화·목·금·토·일</div>
+          <div class="note">월요일은 뮤지엄한미·숲속도서관 휴관</div>
         </div>
       </div>
 
-      <div class="note-card">
-        <strong>🗓️ 언제 걷나</strong>
-        월요일은 뮤지엄한미와 숲속도서관이 모두 닫습니다. 정독도서관·서울교육박물관은 매월 첫째·셋째 수요일과 법정공휴일이 휴관입니다. 그래서 <b>화·목·금·토·일</b>이 가장 안전합니다.
-        <br><br>12:50~13:45는 삼청로 일대에서 <b>점심 45분</b>을 넣은 시간입니다. 미술관·점심을 빼면 약 4시간 30분 코스가 됩니다.
+      <div class="hero-nav-strip">
+        <div class="quick-links">
+          <a class="btn btn-primary btn-sm" href="#planner-section">날짜·시간 맞춤 일정</a>
+          <a class="btn btn-secondary btn-sm" href="#scrolly-route">11개 지점 바로 시작</a>
+          <a class="btn btn-ghost btn-sm" href="#overview-table">요약표·주의사항</a>
+          <a class="btn btn-ghost btn-sm" href="../">← 서울 도보 투어</a>
+        </div>
+        <div class="ko-label" id="progress-summary">현장 답사 진행: 0 / 11곳 완료</div>
       </div>
-    </div>
+    </header>
 
-    <div>
-      <div class="card">
-        <div class="chips" id="chipBar"></div>
-        <div class="detail-body">
-          <span class="badge open" id="dBadge">상시 개방</span>
-          <h2 class="detail-title" id="dTitle"></h2>
-          <p class="detail-meta" id="dMeta"></p>
-          <div class="detail-sec">
-            <h3>역사적 의미</h3>
-            <p id="dHistory"></p>
+    <!-- ═══ SECTION 1: 날짜·시간 기반 맞춤 설계 ═══ -->
+    <section class="section-block" id="planner-section">
+      <div class="section-header">
+        <span class="kicker">01 · 출발 전 맞춤 설계</span>
+        <h2>날짜와 출발 시각을 고르면 필요한 안내만 뜹니다</h2>
+        <p>
+          방문 날짜와 출발 시각, 코스를 고르면 그날 열려 있는 곳과 마감 시간, 꼭 챙겨야 할 준비물만 추려서 보여줍니다.
+        </p>
+      </div>
+
+      <div class="planner-grid">
+        <!-- Left: Date, Time, Course &amp; Pace Controls -->
+        <div class="panel-box">
+          <div class="control-group">
+            <div class="planner-inputs-grid">
+              <div>
+                <label class="control-label" for="inp-date">방문 날짜</label>
+                <input type="date" id="inp-date" class="field-input" onchange="setPlannerDate(this.value)"/>
+              </div>
+              <div>
+                <label class="control-label" for="inp-start-time">출발 시각</label>
+                <select id="inp-start-time" class="field-select" onchange="setStartTime(this.value)">
+                  <option value="09:00">09:00</option>
+                  <option value="09:30">09:30</option>
+                  <option value="10:00" selected="">10:00 (추천)</option>
+                  <option value="10:30">10:30</option>
+                  <option value="11:00">11:00</option>
+                  <option value="11:30">11:30</option>
+                  <option value="12:00">12:00</option>
+                  <option value="12:30">12:30</option>
+                  <option value="13:00">13:00</option>
+                  <option value="13:30">13:30</option>
+                  <option value="14:00">14:00</option>
+                  <option value="14:30">14:30</option>
+                  <option value="15:00">15:00</option>
+                </select>
+              </div>
+              <div>
+                <label class="control-label" for="inp-pace">관람 속도</label>
+                <select id="inp-pace" class="field-select" onchange="setPlannerPace(this.value)">
+                  <option value="relaxed">여유 있게 (×1.25)</option>
+                  <option value="normal" selected="">보통 속도 (×1.0)</option>
+                  <option value="fast">빠르게 (×0.8)</option>
+                </select>
+              </div>
+            </div>
+
+            <div class="date-meta-strip" id="date-meta-strip" aria-live="polite"></div>
+
+            <span class="control-label">코스 선택 (선택한 지점만 계산)</span>
+            <div class="course-tabs" role="group" aria-label="추천 코스 선택">
+              <button type="button" class="btn btn-sm btn-secondary" id="tab-full" onclick="setCourseMode(&#39;full&#39;)">전체 11곳 · 점심 포함</button>
+              <button type="button" class="btn btn-sm btn-secondary" id="tab-nolit" onclick="setCourseMode(&#39;nolit&#39;)">전체 11곳 · 점심 없이</button>
+              <button type="button" class="btn btn-sm btn-secondary" id="tab-light" onclick="setCourseMode(&#39;light&#39;)">미술관·점심 제외 (4시간 반)</button>
+            </div>
+
+            <div class="toggle-row">
+              <label class="toggle-pill">
+                <input type="checkbox" id="chk-lunch" onchange="toggleLunch(this.checked)"/>
+                <span>삼청로 일대 점심 45분 포함</span>
+              </label>
+              <label class="toggle-pill">
+                <input type="checkbox" id="chk-holiday" onchange="toggleHoliday(this.checked)"/>
+                <span>설·추석·대체공휴일·선거일 포함</span>
+              </label>
+            </div>
           </div>
-          <div class="detail-sec">
-            <h3>현장 뷰포인트</h3>
-            <p id="dView"></p>
+
+          <details class="details-drawer" id="status-drawer">
+            <summary id="status-drawer-summary">선택 코스 개관 상태 요약 보기</summary>
+            <div class="details-drawer-body">
+              <div class="status-list" id="day-status-list"></div>
+            </div>
+          </details>
+        </div>
+
+        <!-- Right: Filtered Advisory + Computed Timeline + Conditional Checklist -->
+        <div>
+          <div class="panel-box">
+            <div class="advisory-banner" id="day-advisory" aria-live="polite"></div>
+            <div style="display:flex; justify-content:space-between; align-items:center; gap:var(--space-sm); margin-bottom:var(--space-sm);">
+              <span class="control-label" style="margin:0;">내 조건 맞춤 예상 시간표</span>
+              <span class="ko-label" id="course-total-duration"></span>
+            </div>
+            <p id="course-desc" style="font-size:0.86rem; color:var(--on-surface-variant); margin:0 0 var(--space-md);"></p>
+            <ol class="timeline-list" id="course-timeline"></ol>
+
+            <details class="details-drawer" id="checklist-drawer">
+              <summary>
+                <span>오늘 꼭 확인할 준비사항</span>
+                <span class="ko-label" id="checklist-count">0 / 0 확인</span>
+              </summary>
+              <div class="details-drawer-body">
+                <div class="checklist-items" id="checklist-container"></div>
+              </div>
+            </details>
+
+            <div style="display:flex; flex-wrap:wrap; gap:var(--space-sm); margin-top:var(--space-md);">
+              <button type="button" class="btn btn-secondary btn-sm" onclick="exportTourPlan()">
+                <svg class="icon-inline" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"></path><polyline points="7 10 12 15 17 10"></polyline><line x1="12" y1="15" x2="12" y2="3"></line></svg>
+                <span>맞춤 일정 저장 (.txt)</span>
+              </button>
+              <button type="button" class="btn btn-secondary btn-sm" onclick="copyTourPlan()">
+                <svg class="icon-inline" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="9" y="9" width="13" height="13" rx="2" ry="2"></rect><path d="M5 15H4a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2h9a2 2 0 0 1 2 2v1"></path></svg>
+                <span>일정 복사</span>
+              </button>
+              <button type="button" class="btn btn-ghost btn-sm" id="btn-reset-state" onclick="handleResetState(this)">
+                <span>초기화</span>
+              </button>
+            </div>
+            <div class="inline-feedback" id="action-feedback" aria-live="polite"></div>
           </div>
-          <div class="detail-sec">
-            <h3>방문 유의</h3>
-            <p id="dWarn"></p>
+        </div>
+      </div>
+    </section>
+
+    <!-- ═══ SECTION 2: STICKY SCROLLYTELLING ROUTE &amp; DETAIL ═══ -->
+    <section class="scrolly-section" id="scrolly-route">
+      <div class="section-header">
+        <span class="kicker">02 · 단계별 도보 루트 &amp; 현장 해설</span>
+        <h2>물길을 따라 북악산 자락으로 오르는 11개의 정류장</h2>
+        <p>
+          왼쪽(모바일에서는 상단)의 노선도와 고도 흐름도가 스크롤에 맞춰 이동합니다.
+          지도 위 01–11 번호 버튼을 누르거나 아래 카드를 따라 걸으며 역사·건축 해설과 사진 포인트를 확인하세요.
+        </p>
+      </div>
+
+      <div class="scrolly">
+        <!-- Sticky Graphic -->
+        <figure class="scrolly-graphic" id="scrolly-graphic">
+          <div class="map-dossier">
+            <div class="map-dossier-head">
+              <div>
+                <div class="code-label" id="pinned-index-label">STOP 01 / 11</div>
+                <div style="font-family:var(--font-headline); font-weight:600; font-size:1.1rem;" id="pinned-stop-title">감고당길 &amp; 감고당 터</div>
+              </div>
+              <div class="map-head-controls">
+                <div class="map-stop-jump" id="map-jump-buttons" aria-label="지점 빠른 이동"></div>
+                <button type="button" class="btn btn-sm btn-ghost map-toggle-btn" id="map-toggle-btn" onclick="toggleMobileMap()" aria-expanded="true" aria-controls="map-collapsible">지도 접기</button>
+              </div>
+            </div>
+
+            <div class="map-collapsible" id="map-collapsible">
+              <!-- 개략 도보 노선도: 실제 좌표의 상대 위치 + 옛 삼청동천 물길 -->
+              <div class="map-canvas-wrap">
+                <svg id="route-svg" class="route-svg" viewBox="0 0 560 350" role="img" aria-label="안국역에서 삼청공원까지 11개 지점 도보 노선과 옛 삼청동천 물길 개략도">
+                  <g id="svg-grid"></g>
+                  <g id="svg-context"></g>
+                  <g id="svg-paths"></g>
+                  <g id="svg-nodes"></g>
+                </svg>
+              </div>
+
+              <!-- 지형 경사 리듬 -->
+              <div class="elevation-wrap">
+                <div class="elevation-head">
+                  <span class="ko-label" style="color:var(--secondary);">지형 경사 리듬 (개략)</span>
+                  <span class="ko-label" id="pinned-leg-note">출발지 · 평지~완만</span>
+                </div>
+                <svg id="elevation-svg" class="elevation-svg" viewBox="0 0 560 56" aria-hidden="true"></svg>
+              </div>
+
+              <!-- Pinned Photo &amp; Observation Cue -->
+              <div class="pinned-photo-cue">
+                <strong>
+                  <svg class="icon-inline" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M14.5 4h-5L7 7H4a2 2 0 0 0-2 2v9a2 2 0 0 0 2 2h16a2 2 0 0 0 2-2V9a2 2 0 0 0-2-2h-3l-2.5-3z"></path><circle cx="12" cy="13" r="3"></circle></svg>
+                  <span>현장 시선 · 사진 포인트</span>
+                </strong>
+                <span id="pinned-photo-text">덕성여고 정문 앞 감고당 터 표지석에서 시작해, 여중·여고 사이 오르막을 올려다봅니다.</span>
+              </div>
+            </div>
           </div>
-          <div class="detail-sec src">
-            <h3>근거 자료</h3>
-            <p id="dSrc"></p>
-          </div>
-          <label class="check-row">
-            <input type="checkbox" id="dCheck">
-            <span>이 장소 답사 완료 표시</span>
-          </label>
+        </figure>
+
+        <!-- Scrollable Steps -->
+        <div class="steps" id="steps"></div>
+      </div>
+    </section>
+
+    <!-- ═══ SECTION 3: SUMMARY TABLE, ETIQUETTE &amp; EXTENSIONS ═══ -->
+    <section class="section-block" id="overview-table">
+      <div class="section-header">
+        <span class="kicker">03 · 한눈에 보기 &amp; 현장 수칙</span>
+        <h2>전체 지점 요약표와 걸으면서 지킬 것</h2>
+        <p>동선 이동 시간, 실내 입장 방식, 계절·안전 유의사항을 한곳에 모았습니다.</p>
+      </div>
+
+      <div class="table-scroll" style="margin-bottom:var(--space-2xl);">
+        <table>
+          <thead>
+            <tr>
+              <th>순서</th>
+              <th>지점</th>
+              <th>주소</th>
+              <th>관람 시간</th>
+              <th>앞 지점에서 이동</th>
+              <th>운영 및 이용 핵심</th>
+            </tr>
+          </thead>
+          <tbody id="summary-table-body"></tbody>
+        </table>
+      </div>
+
+      <h3 style="font-size:1.3rem; margin-bottom:var(--space-md);">옛 삼청동천 물길, 지도 위 파란 점선</h3>
+      <div class="card-grid" style="margin-bottom:var(--space-2xl);">
+        <div class="washi-card">
+          <div class="ko-label">1957년 · 복개</div>
+          <div style="font-weight:700; margin-top:4px;">북악산에서 청계천으로</div>
+          <div class="note">삼청동천은 북악산 남쪽에서 발원해 청계광장 부근에서 청계천으로 합류하던 물길로, 1957년 도시정비로 복개되었습니다.</div>
+        </div>
+        <div class="washi-card">
+          <div class="ko-label">2013–2015 · 되살린 물길</div>
+          <div style="font-weight:700; margin-top:4px;">상류 200미터</div>
+          <div class="note">삼청동 산2-49 일대 상류 약 200m는 복개되지 않고 남아, 종로구가 폭을 넓히고 징검다리와 수양버들을 놓아 실개천으로 되살렸습니다.</div>
+        </div>
+        <div class="washi-card">
+          <div class="ko-label">지도 읽기</div>
+          <div style="font-weight:700; margin-top:4px;">물길은 9번 지점에서</div>
+          <div class="note">노선도에서 파란 점선이 옛 물길, 붉은 실선이 오늘 걷는 동선입니다. 물길은 번사창 앞을 지나 9번 개울가에서 동선과 만납니다.</div>
+        </div>
+        <div class="washi-card">
+          <div class="ko-label">이야기의 끝</div>
+          <div style="font-weight:700; margin-top:4px;">청와대 앞 복원은 중단</div>
+          <div class="note">서울시는 청와대 주변 옛 물길 복원을 추진했지만 2026년 3월 사업이 중단된 것으로 보도되었습니다.</div>
         </div>
       </div>
 
-      <div class="card list-card" id="stopList"></div>
-    </div>
+      <h3 style="font-size:1.3rem; margin-bottom:var(--space-md);">걸으면서 지킬 다섯 가지 수칙</h3>
+      <div class="card-grid" style="margin-bottom:var(--space-2xl);">
+        <div class="etiquette-card">
+          <h3>주거지 골목 에티켓</h3>
+          <p>팔판길·돌계단길·삼청동천 개울가·감고당길은 지금도 주민이 사는 골목이고 학교 앞입니다. 집 안쪽과 차량 번호판은 찍지 말고, 작은 목소리로 해설하며 길과 담장만 촬영하세요.</p>
+        </div>
+        <div class="etiquette-card">
+          <h3>공관과 학교 앞</h3>
+          <p>국무총리 서울공관은 경호 시설입니다. 담장 밖 인도에서만 보고 촬영 금지 안내를 따릅니다. 덕성여중·여고 앞은 등하교 시간에 조용히 지나갑니다.</p>
+        </div>
+        <div class="etiquette-card">
+          <h3>사찰 예절</h3>
+          <p>칠보사는 일주문 없이 문짝 달린 대문이 그 역할을 하는 작은 절입니다. 예불 시간에는 조용히 하고, 불상 촬영은 허락을 먼저 묻습니다.</p>
+        </div>
+        <div class="etiquette-card">
+          <h3>교육시설 출입</h3>
+          <p>번사창은 한국금융연수원 경내입니다. 경비실에 ‘번사창 관람’이라고 말하고 들어가며 내부 관람은 되지 않습니다. 교육 일정에 따라 출입이 제한될 수 있어 평일이 안전합니다.</p>
+        </div>
+        <div class="etiquette-card">
+          <h3>계단과 어두워지는 시간</h3>
+          <p>돌계단길은 커다란 암반을 깎아 만든 계단이라 눈·비 오는 날 미끄럽습니다. 12월은 17시 전후로 어두워지니 하산 시간을 미리 정하고, 삼청공원 안 취사·야영은 하지 않습니다.</p>
+        </div>
+      </div>
+
+      <h3 style="font-size:1.3rem; margin-bottom:var(--space-md);">가는 길에 놓치기 쉬운 곳</h3>
+      <div class="card-grid">
+        <div class="washi-card">
+          <div class="ko-label">01 감고당길 · 덕성여고 정문</div>
+          <div style="font-weight:700; margin-top:4px;">감고당 터 표지석</div>
+          <div class="note">건물은 여주 명성황후 생가 옆으로 옮겨 복원되었고, 서울에는 안국동 37-1의 표지석만 남았습니다.</div>
+        </div>
+        <div class="washi-card">
+          <div class="ko-label">04 팔판길</div>
+          <div style="font-weight:700; margin-top:4px;">팔판정육점</div>
+          <div class="note">1940년부터 이 길에 자리한 가게로 지금도 3대째 문을 열고 있습니다. 문 앞 1~2인용 벤치와 화단도 골목의 표정입니다.</div>
+        </div>
+        <div class="washi-card">
+          <div class="ko-label">05 총리공관 담장 너머</div>
+          <div style="font-weight:700; margin-top:4px;">등나무와 측백나무</div>
+          <div class="note">공관 경내에 천연기념물 제254호 등나무와 제255호 측백나무가 있습니다. 담장 밖에서만 봅니다.</div>
+        </div>
+        <div class="washi-card">
+          <div class="ko-label">07 번사창 길 건너</div>
+          <div style="font-weight:700; margin-top:4px;">옥호정 터와 일관석</div>
+          <div class="note">순조의 장인 김조순의 별서 자리입니다. 1815년 모습이 〈옥호정도〉에 남았고, 그림 속 ‘일관석’ 각자 바위가 북악 동쪽 산 중턱에 있습니다.</div>
+        </div>
+        <div class="washi-card">
+          <div class="ko-label">08 뮤지엄한미</div>
+          <div style="font-weight:700; margin-top:4px;">별관 골목</div>
+          <div class="note">본관과 별관은 통합권입니다. 별관은 기존 건물을 전시 공간으로 고쳐 쓰는 곳이라 골목에서 파사드를 함께 봅니다.</div>
+        </div>
+        <div class="washi-card">
+          <div class="ko-label">10 칠보사에서 약 60m 위</div>
+          <div style="font-weight:700; margin-top:4px;">성제우물과 ‘운룡천’ 각자</div>
+          <div class="note">북두칠성에 제사 지낼 때 쓰던 물로, 정조 때 수라상에 진상했다는 기록이 남아 있습니다. 우물 옆 바위에 각자가 있습니다.</div>
+        </div>
+        <div class="washi-card">
+          <div class="ko-label">11 삼청공원</div>
+          <div style="font-weight:700; margin-top:4px;">약수터와 정몽주 시조비</div>
+          <div class="note">계곡 산책로를 따라 약수터와 정몽주와 어머니의 시조비가 있고, 봄이면 오래된 벚꽃이 핍니다.</div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ═══ CLOSING NOTE ═══ -->
+    <footer class="closing-footer">
+      <div class="code-label">현장 안내</div>
+      <p style="margin-top:var(--space-xs);">
+        운영 시간·휴관일·관람료는 기관 사정에 따라 바뀔 수 있으니 출발 전에 한 번 더 확인하세요.
+        2026년 12월에 확인한 운영 조건을 기준으로 정리했습니다.
+      </p>
+      <p>방문 체크는 이 브라우저에만 저장됩니다(다른 기기와 공유되지 않음).</p>
+      <p>거주 골목과 사찰은 조용히, 공관·연수원은 안내에 따라 외부 위주로 봅니다.</p>
+    </footer>
   </div>
 
-  <footer>
-    <p>체크 표시는 이 브라우저에만 저장됩니다(다른 기기와 공유되지 않음).</p>
-    <p>운영시간·휴관일은 바뀔 수 있으니 방문 전에 한 번 더 확인하세요. 2026년 12월 기준 각 기관 공식 안내를 확인해 정리했습니다.</p>
-    <p>거주 골목과 사찰은 조용히, 공관·연수원은 안내에 따라 외부 위주로 봅니다.</p>
-  </footer>
-</div>
+  <script>
+    // ═══ DATA: 안국역 출발 · 11 STOPS ═══
+    const START_NODE = { name: `안국역 2번 출구`, lat: 37.5764, lng: 126.9855, elev: 26, walkToFirst: 9, mapQuery: `안국역 2번 출구` };
 
-<script>
-const STOPS = [
-  {
-    "id": 1,
-    "short": "감고당길",
-    "name": "1. 감고당길 & 감고당 터",
-    "time": "10:09~10:25",
-    "status": "상시 개방 · 무료 (길·표지석)",
-    "statusType": "open",
-    "addr": "종로구 율곡로3길(감고당길) · 표지석은 덕성여고 정문 앞(안국동 37-1)",
-    "lat": 37.5779443,
-    "lng": 126.9831366,
-    "history": "숙종의 계비 인현왕후 민씨가 1689년 기사환국으로 폐위된 뒤 이 집에 머물렀고, 1694년 복위되어 궁으로 돌아갔습니다. 1761년(영조 37) 영조가 이 집을 찾아 인현왕후가 지내던 방에 ‘옛일을 생각한다(感古)’는 뜻으로 감고당이라 이름 붙이고 친필 편액을 걸게 했습니다. 이후 여흥 민씨 집안이 대대로 살았고, 명성황후도 8세 때 한양에 와 1866년 왕비로 책봉되기까지 이 집에서 지냈습니다. 건물은 지금 여주 명성황후 생가 옆으로 옮겨 복원되었고, 서울공예박물관에서 정독도서관까지 440m 길이 명예도로명 ‘감고당길’로 남았습니다.",
-    "view": "① 덕성여고 정문 앞 감고당 터 표지석 ② 덕성여중·여고 사이로 난 완만한 오르막 ③ ‘WE ARE YOUNG’ 벽화와 길가의 작은 가게들.",
-    "warn": "학교 정문 앞이라 등하교 시간에는 조용히 지나갑니다. 감고당 건물 자체는 서울에 남아 있지 않습니다.",
-    "src": [
-      [
-        "종로구 역사문화관광 「감고당터」",
-        "https://tour.jongno.go.kr/tour/tour/indvdlz/view.do?dongCode=1111014100&nttId=26799&setCategory=47&viewType=BODY"
-      ],
-      [
-        "서울시 「서울사랑」 2022.11 신병주, 조선의 두 왕비와 감고당길",
-        "https://mediahub.seoul.go.kr/archives/2004593"
-      ]
-    ]
-  },
-  {
-    "id": 2,
-    "short": "정독도서관",
-    "name": "2. 정독도서관 & 서울교육박물관",
-    "time": "10:33~11:15",
-    "status": "평일 09:00~20:00 · 주말 09:00~17:00 · 무료 / 휴관 1·3주 수요일·공휴일",
-    "statusType": "warn",
-    "addr": "종로구 북촌로5길 48 (화동 2)",
-    "lat": 37.5807856,
-    "lng": 126.9831611,
-    "history": "1938년 경기공립중학교 신교사로 지은 붉은 벽돌 건물입니다. 1976년 2월 경기고가 강남으로 이전하자 건물과 교정을 지키는 조건으로 1977년 1월 4일 정독도서관이 문을 열었습니다. 1·2동과 식당, 사료관 4동은 2002년 국가등록문화유산 제2호가 되었습니다. 정문 옆 서울교육박물관(1995년 개관)에는 서당부터 근대 학교까지 교과서·교구와 옛 교실 하나가 그대로 남아 있습니다.",
-    "view": "① 정문에서 올려다보는 붉은 벽돌 교사와 계단식 정원 ② 운동장 쪽 느티나무·은행나무 가로수 ③ 서울교육박물관의 옛 교실 재현 ④ 2동 앞에서 내려다보는 북촌 기와지붕.",
-    "warn": "자료실은 평일 20:00, 주말 17:00에 닫고 매월 첫째·셋째 수요일과 법정공휴일은 휴관합니다. 박물관은 평일 18:00, 주말 17:00까지입니다.",
-    "src": [
-      [
-        "정독도서관 이용시간 및 휴관일",
-        "https://jdlib.sen.go.kr/jdlib/html.do?menu_idx=93"
-      ],
-      [
-        "서울교육박물관 관람안내",
-        "https://edumuseum.sen.go.kr/edumuseum/html.do?menu_idx=5"
-      ],
-      [
-        "국가유산 디지털 서비스 「서울 구 경기고등학교」",
-        "https://digital.khs.go.kr/heri/heriDetail.do?ctptNo=4411100020000&ctptUid=13898859679511301169"
-      ]
-    ]
-  },
-  {
-    "id": 3,
-    "short": "소격서 터",
-    "name": "3. 소격서(昭格署) 터 표석",
-    "time": "11:22~11:28",
-    "status": "상시 (길가 표석)",
-    "statusType": "open",
-    "addr": "종로구 삼청로 66 (소격동 1-1) · 삼청파출소 왼쪽 보도",
-    "lat": 37.581451,
-    "lng": 126.981158,
-    "history": "1396년(태조 5) 도교의 재초(齋醮)를 지내려고 세운 소격전이 이 자리에 있었습니다. 1466년(세조 12) 규모를 줄이며 소격서로 이름을 바꿨고, 하늘 제사는 천자만 지낼 수 있다는 성리학자들의 반대로 연산군·중종 때 폐지와 부활을 되풀이하다 임진왜란 뒤 완전히 없어졌습니다. 1518년 조광조 등이 혁파를 청해 이듬해 없어졌다는 기록이 남아 있습니다. 소격동이라는 동명과 2001년 세운 표석만 남았습니다.",
-    "view": "① 삼청파출소 담장 옆 표석 앞면의 문안 ② 표석 너머로 곧게 뻗은 삼청로 ③ 소격동과 삼청동을 가르는 골목 어귀.",
-    "warn": "파출소 앞 보도라 차량 통행이 잦습니다. 표석은 짧게 보고 팔판길로 넘어갑니다.",
-    "src": [
-      [
-        "서울시 역사문화유적 기념표석 「소격서 터」 (삼청로 66)",
-        "https://www.hisgeo.info/wiki/%ED%91%9C%EC%84%9D_%EC%86%8C%EA%B2%A9%EC%84%9C"
-      ],
-      [
-        "한국민족문화대백과사전 「소격서」",
-        "https://encykorea.aks.ac.kr/"
-      ]
-    ]
-  },
-  {
-    "id": 4,
-    "short": "팔판길",
-    "name": "4. 팔판동 팔판길",
-    "time": "11:32~11:45",
-    "status": "상시 개방 (주거·상가 골목)",
-    "statusType": "open",
-    "addr": "종로구 팔판길 일대 (삼청로 북측 골목)",
-    "lat": 37.5829525,
-    "lng": 126.9809839,
-    "history": "1914년 동명을 정할 때부터 ‘판서 여덟 명이 살았다’는 이야기로 팔판동(八判洞)이 되었습니다. 일제강점기 팔판정(八判町)을 거쳐 1946년 지금 이름으로 돌아왔습니다. 1940년부터 이 길에 자리한 팔판정육점은 지금도 3대째 문을 열고 있고, 골목 끝에는 옛 국무총리 공관이 있습니다. 청와대가 가까워 건물을 높이 올릴 수 없어 단층·저층 집과 갤러리·카페가 섞인 골목이 남았습니다.",
-    "view": "① 1940년부터 같은 자리에 있는 팔판정육점 ② 집집마다 문 앞에 내놓은 1~2인용 벤치와 화단 ③ 벽화가 남은 담장과 1980~90년대 풍경.",
-    "warn": "주민이 사는 골목입니다. 저녁 8시면 대부분 가게가 닫고, 일부 구간은 청와대 경비 안내를 따릅니다.",
-    "src": [
-      [
-        "종로문화플랫폼 「동명유래 – 팔판동」",
-        "https://culture.jongno.go.kr/"
-      ],
-      [
-        "비짓서울 「삼청동 팔판길」",
-        "https://korean.visitseoul.net/tours/%EC%82%BC%EC%B2%AD%EB%8F%99-%ED%8C%94%ED%8C%90%EA%B8%B8/KON000585"
-      ]
-    ]
-  },
-  {
-    "id": 5,
-    "short": "삼청동문·총리공관",
-    "name": "5. 삼청동문 암각서 & 국무총리 서울공관 앞",
-    "time": "11:51~12:10",
-    "status": "상시 (바위 각자 · 공관은 외부 조망)",
-    "statusType": "open",
-    "addr": "삼청동 63-1 (총리공관 정문 맞은편) · 공관은 삼청로 115-13",
-    "lat": 37.5837541,
-    "lng": 126.9822294,
-    "history": "삼청동 입구 병풍바위에 ‘三淸洞門’ 네 글자와 ‘壬戌四月刻’이 새겨져 있습니다. 조선시대 문집과 고지도에 나오는 삼청동 입구를 알려주는 표지이자, 한석봉 이후 현판 대자의 전형을 보여주는 글씨로 2014년 서울시 문화유산자료(제58호)가 되었습니다. 쓴 사람은 김경문이 가장 유력하고 이상겸이라는 설도 있습니다. 바로 맞은편 국무총리 서울공관 자리는 조선시대 태화궁 터로, 1961년부터 공관으로 쓰여 2013년 서울미래유산이 되었습니다. 경내에는 천연기념물 제254호 등나무와 제255호 측백나무가 있습니다.",
-    "view": "① 길에서 올려다보는 병풍바위와 ‘三淸洞門’ 각자 ② 공관 담장 너머 등나무·측백나무 ③ 공관 앞에서 바라보는 삼청동 돌계단과 북악산 줄기.",
-    "warn": "공관은 경호 시설입니다. 담장 밖 인도에서만 보고 촬영 금지 안내를 따릅니다.",
-    "src": [
-      [
-        "국가유산포털 「삼청동문」",
-        "https://www.heritage.go.kr/heri/cul/culSelectDetail.do?VdkVgwKey=31%2C00580000%2C11&pageNo=1_1_1_1"
-      ],
-      [
-        "서울미래유산 「국무총리공관」",
-        "https://opengov.seoul.go.kr/public/20350818"
-      ]
-    ]
-  },
-  {
-    "id": 6,
-    "short": "돌계단길",
-    "name": "6. 삼청동 돌계단길 (북촌 8경)",
-    "time": "12:14~12:24",
-    "status": "상시 (야외 계단 · 주거지)",
-    "statusType": "warn",
-    "addr": "북촌로5나길에서 삼청로로 내려오는 계단 (삼청동수제비 건너편)",
-    "lat": 37.5845117,
-    "lng": 126.9824639,
-    "history": "서울시가 2008년 북촌의 특징이 가장 잘 드러나는 8곳을 ‘북촌 8경’으로 정했고, 그 마지막 8경이 이 돌계단길입니다. 커다란 암반 하나를 통째로 깎아 만든 계단이라 디딤돌마다 모양이 다릅니다. 계단 위에서 내려다보면 삼청동 저층 지붕과 북악산, 인왕산 줄기가 한 화면에 겹칩니다.",
-    "view": "① 바위를 쪼아 만든 울퉁불퉁한 디딤돌 ② 중간에서 뒤돌아보는 북악산 능선 ③ 계단 아래로 이어지는 삼청동 지붕과 담장.",
-    "warn": "경사가 급하고 눈·비 오는 날 미끄럽습니다. 주민 집 바로 옆이니 조용히 오르내립니다.",
-    "src": [
-      [
-        "서울시 「내 손안에 서울」 북촌 8경",
-        "https://mediahub.seoul.go.kr/archives/1504554"
-      ],
-      [
-        "서울한옥포털 북촌산책",
-        "https://hanok.seoul.go.kr/front/index.do"
-      ]
-    ]
-  },
-  {
-    "id": 7,
-    "short": "번사창·옥호정",
-    "name": "7. 금융연수원(번사창·북창 터) & 옥호정 터",
-    "time": "12:28~12:50",
-    "status": "번사창 무료 · 경비실에 관람 목적 말하고 출입 / 옥호정 표석 상시",
-    "statusType": "warn",
-    "addr": "번사창 삼청로 118(한국금융연수원 내) · 옥호정 터 삼청로 131-1",
-    "lat": 37.5860605,
-    "lng": 126.9826773,
-    "history": "번사창은 1884년(고종 21) 기기국이 지은 무기고로, 회색 벽돌 벽에 붉은 벽돌 띠를 두르고 한식 기와지붕을 얹은 절충식 건물입니다. 이 일대가 ‘북창’이라 불린 데서 연수원 앞 옛 다리 이름도 북창교였습니다. 일제강점기에는 세균실험실, 광복 뒤에는 중앙방역연구소로 쓰였고 1970년 한국은행이 사들였으며, 1982년 서울시 유형문화유산이 되었습니다. 길 건너 옥호정 터는 순조의 장인 김조순(1765~1832)의 별서 자리로, 1815년 모습이 〈옥호정도〉에 남아 있고 그림 속 ‘일관석’ 각자 바위가 북악 동쪽 산 중턱에 있습니다.",
-    "view": "① 번사창 아치형 정문과 붉은 벽돌 띠 ② 맞배지붕 처마 아래 왕대공 지붕틀 ③ 길 건너 옥호정 터 표석과 그 너머 숲.",
-    "warn": "연수원은 교육 시설입니다. 경비실에 ‘번사창 관람’이라고 말하고 들어가며 내부 관람은 안 됩니다. 교육 일정에 따라 출입이 제한될 수 있습니다.",
-    "src": [
-      [
-        "국가유산포털 「기기국 번사창」",
-        "https://www.heritage.go.kr/heri/cul/culSelectDetail.do?ccbaAsno=00510000&ccbaBcode=03&ccbaCpno=2111100510000&ccbaCtcd=11&ccbaGcode=CA&ccbaKdcd=21&ccbaMcode=01&culPageNo=10&header=div&pageNo=1_1_3_0"
-      ],
-      [
-        "서울시 표석 「옥호정 터」 (삼청로 131-1)",
-        "https://www.hisgeo.info/wiki/%ED%91%9C%EC%84%9D_%EC%98%A5%ED%98%B8%EC%A0%95"
-      ],
-      [
-        "서울시 「서울사랑」 2023.4 신병주, 겸재 정선의 그림 청풍계는 서울 어디일까",
-        "https://mediahub.seoul.go.kr/archives/2007584"
-      ]
-    ]
-  },
-  {
-    "id": 8,
-    "short": "뮤지엄한미",
-    "name": "8. 뮤지엄한미 삼청 (본관·별관)",
-    "time": "13:45~14:45",
-    "status": "화~일 10:00~18:00 · 월 휴관 · 성인 15,000원(경로·종로구민 7,500원)",
-    "statusType": "warn",
-    "addr": "본관 삼청로9길 45 · 별관 삼청로11길 11",
-    "lat": 37.5882527,
-    "lng": 126.9804717,
-    "history": "2003년 국내 첫 사진 전문 미술관으로 출발한 한미사진미술관이 2022년 12월 21일 삼청동에 본관을 새로 짓고 ‘뮤지엄한미’로 이름을 바꿔 문을 열었습니다. 민현식 건축가가 설계한 본관은 가운데 ‘물의 정원’을 두고 세 동이 교차하는 구조이고, 국내 처음으로 저온·냉장 수장고를 함께 갖췄습니다. 옆 골목의 별관은 기존 건물을 전시 공간으로 고쳐 씁니다.",
-    "view": "① 가운데 물의 정원을 감싼 세 동의 매스 ② 지하 7m 전시벽과 멀티홀 ③ 별관 골목에서 보이는 본관 파사드.",
-    "warn": "월요일과 설·추석 연휴, 성탄절, 1월 1일은 휴관합니다. 본관·별관 통합권이라 두 곳을 모두 봅니다. 사전 예약 없이 당일 관람이 됩니다.",
-    "src": [
-      [
-        "뮤지엄한미 관람안내(관람시간·요금)",
-        "https://museumhanmi.or.kr/guide/"
-      ],
-      [
-        "연합뉴스 2022.12.16 뮤지엄한미 삼청본관 개관",
-        "https://www.fnnews.com/news/202212161647347843"
-      ]
-    ]
-  },
-  {
-    "id": 9,
-    "short": "삼청동천",
-    "name": "9. 삼청동천 개울가 (‘삼청동 베니스’ 물길)",
-    "time": "14:47~15:00",
-    "status": "상시 (마을 골목 물길)",
-    "statusType": "open",
-    "addr": "삼청로11길 19 ~ 삼청동 산2-49 일대 (운룡마을)",
-    "lat": 37.5889656,
-    "lng": 126.9805566,
-    "history": "삼청동천은 북악산 남쪽에서 발원해 청계광장 부근에서 청계천으로 합류하던 물길로, 1957년 도시정비로 복개되었습니다. 그중 삼청동 산2-49 일대 상류 약 200m는 복개되지 않고 남아, 종로구가 2013년 10월부터 2015년 12월까지 ‘삼청동 맑은 물길 조성사업’으로 폭을 넓히고 징검다리와 수양버들을 놓아 지금의 실개천이 되었습니다. 서울시는 청와대 주변 옛 물길 복원을 추진했지만 2026년 3월 사업이 중단된 것으로 보도되었습니다.",
-    "view": "① 집과 집 사이로 흐르는 맑은 물과 징검다리 ② 물길을 따라 선 수양버들과 화단 ③ 골목 어귀에서 올려다보는 북악산 능선.",
-    "warn": "주민이 사는 마을 한복판입니다. 큰 소리와 촬영은 삼가고, 비 온 뒤에는 물이 넘칠 수 있습니다.",
-    "src": [
-      [
-        "채널A 2015.12.11 중학천(삼청동천) 맑은 물길 조성",
-        "https://ichannela.com/news/detail/75305488-2.do"
-      ],
-      [
-        "서울신문 2018.12.27 서울미래유산 그랜드투어 삼청동천 물길",
-        "https://www.seoul.co.kr/news/plan/seoulgrand/2018/12/27/20181227020010"
-      ],
-      [
-        "헤럴드경제 2026.3.17 청와대 주변 옛 물길 복원 무산",
-        "https://biz.heraldcorp.com/article/10696034"
-      ]
-    ]
-  },
-  {
-    "id": 10,
-    "short": "칠보사·성제우물",
-    "name": "10. 칠보사 & 성제우물",
-    "time": "15:02~15:25",
-    "status": "상시 (사찰·우물) · 예불 시간엔 조용히",
-    "statusType": "open",
-    "addr": "칠보사 삼청로9길 51 · 성제우물 삼청로9길 62 (칠보사에서 약 60m 위)",
-    "lat": 37.588421,
-    "lng": 126.980524,
-    "history": "칠보사는 일주문 없이 문짝 달린 대문이 그 역할을 하는 작은 절입니다. 큰법당은 경복궁 경농재 부속 건물 대유헌을 옮겨 지었다는 이야기가 1939년 3월 7일자 동아일보 보도로 전합니다. 절 위 60m 지점의 성제우물(성제정)은 북두칠성에 제사 지낼 때 쓰던 물로, 정조 때 수라상에 진상했다는 기록이 1924년 동아일보에 나옵니다. 우물 옆 바위에는 ‘운룡천’ 각자가 남아 있습니다.",
-    "view": "① 큰법당 옆 500년 넘었다고 전하는 고목 ② 한글 현판 ‘큰법당’과 주련 ③ 돌로 된 우물터와 ‘운룡천’ 각자 ④ 우물에서 내려다보는 삼청동 지붕들.",
-    "warn": "사찰입니다. 예불 시간에는 조용히 하고 불상 촬영은 허락을 묻습니다. 고목의 수종과 수령은 자료마다 달라 확정된 값이 아닙니다.",
-    "src": [
-      [
-        "불교저널 2014.1.9 「칠보사」 (동아일보 1939.3.7 인용)",
-        "https://www.buddhismjournal.com/"
-      ],
-      [
-        "동아일보 1924.6.30 삼청동 성제우물",
-        "https://www.dt.co.kr/article/11590259"
-      ],
-      [
-        "채널A 2014.5.22 서울의 우물 (성제정·복정우물)",
-        "https://ichannela.com/news/detail/63661554-2.do"
-      ]
-    ]
-  },
-  {
-    "id": 11,
-    "short": "삼청공원",
-    "name": "11. 삼청공원 & 숲속도서관",
-    "time": "15:35~16:20",
-    "status": "공원 상시 개방 · 무료 / 숲속도서관 화~일 10:00~19:00 (월 휴관)",
-    "statusType": "open",
-    "addr": "삼청공원 북촌로 134-1 · 숲속도서관 북촌로 134-3",
-    "lat": 37.5903931,
-    "lng": 126.9859125,
-    "history": "삼청공원은 1940년 3월 12일 도시계획공원 140곳 가운데 제1호로 지정된 공원입니다. 면적 38만 735㎡에 계곡 산책로와 약수터, 정몽주와 어머니의 시조비가 있고 봄이면 오래된 벚꽃이 핍니다. 공원 입구 산책로를 따라 오르면 통창으로 숲을 보는 삼청공원 숲속도서관이 나옵니다.",
-    "view": "① 입구에서 이어지는 계곡 물소리와 산책로 ② 숲속도서관 통창 앞 좌식 열람석 ③ 약수터와 정몽주 시조비 ④ 내려오며 보는 삼청동 골목의 불빛.",
-    "warn": "12월은 17시 전후로 어두워집니다. 도서관은 월요일과 1월 1일, 설·추석 연휴에 닫고, 공원 안 취사·야영은 금지입니다.",
-    "src": [
-      [
-        "서울시 공원포털 「삼청근린공원」",
-        "https://parks.seoul.go.kr/park/detailView.do?pIdx=109"
-      ],
-      [
-        "종로구립도서관 「삼청공원 숲속도서관」",
-        "https://lib.jongno.go.kr/menu/subpage/subpage_01/sub02_1_2.php"
-      ]
-    ]
-  }
-];
+    // 옛 삼청동천 물길 (1957년 복개 · 상류 200m 실개천) — 개략 좌표
+    const STREAM = [
+      [37.5917, 126.9802],
+      [37.5889, 126.9804],
+      [37.5884, 126.9806],
+      [37.5871, 126.9813],
+      [37.5861, 126.9826],
+      [37.5848, 126.9818]
+    ];
+    const LANDMARK_NORTH = { name: `북악산`, lat: 37.5916, lng: 126.9849 };
 
-let selectedId = 1;
+    const STOPS = [
+      {
+        id: 1,
+        num: `01`,
+        name: `감고당길 & 감고당 터`,
+        short: `감고당길`,
+        badge: `상시 개방 · 무료`,
+        subtitle: `인현왕후와 명성황후가 머문 집 자리, 이름이 440미터 길로 남은 곳`,
+        address: `종로구 율곡로3길(감고당길) · 표지석은 덕성여고 정문 앞(안국동 37-1)`,
+        hours: `상시 (길과 표지석)`,
+        closed: `없음`,
+        fee: `무료`,
+        duration: `16분`,
+        transit: `안국역 2번 출구에서 도보 9분`,
+        quote: `여기가 감고당길입니다. 이 길 이름은 숙종의 계비 인현왕후가 폐위된 뒤 머물던 집, 그리고 명성황후가 여덟 살에 한양에 와 왕비가 되기까지 지낸 집에서 나왔습니다. 건물은 여주로 옮겨 갔고, 이름만 440미터 길로 남았습니다.`,
+        points: [
+          {
+            title: `① 두 왕비가 머문 집`,
+            body: `숙종의 계비 인현왕후 민씨가 1689년 기사환국으로 폐위된 뒤 이 집에 머물렀고, 1694년 복위되어 궁으로 돌아갔습니다.`
+          },
+          {
+            title: `② 영조가 붙인 이름, 감고당`,
+            body: `1761년(영조 37) 영조가 이 집을 찾아 인현왕후가 지내던 방에 ‘옛일을 생각한다(感古)’는 뜻으로 감고당이라 이름 붙이고 친필 편액을 걸게 했습니다.`
+          },
+          {
+            title: `③ 명성황후와 440미터 길`,
+            body: `이후 여흥 민씨 집안이 대대로 살았고, 명성황후도 8세 때 한양에 와 1866년 왕비로 책봉되기까지 이 집에서 지냈습니다. 건물은 지금 여주 명성황후 생가 옆으로 옮겨 복원되었고, 서울공예박물관에서 정독도서관까지 440m 길이 명예도로명 ‘감고당길’로 남았습니다.`
+          }
+        ],
+        photoPoints: [
+          `덕성여고 정문 앞 감고당 터 표지석에서 길 이름이 시작된 자리를 확인합니다.`,
+          `덕성여중·여고 사이로 난 완만한 오르막을 올려다봅니다.`,
+          `‘WE ARE YOUNG’ 벽화와 길가의 작은 가게들이 이어지는 골목의 표정을 담아 보세요.`
+        ],
+        cautions: [
+          `학교 정문 앞이라 등하교 시간에는 조용히 지나갑니다.`,
+          `감고당 건물 자체는 서울에 남아 있지 않습니다. 표지석과 길 이름으로만 확인합니다.`
+        ],
+        nextLeg: `덕성여중·여고 사이 완만한 오르막을 지나 북촌로5길 정독도서관 정문으로 이어집니다.`,
+        nextTime: `도보 8분 · 완만한 오르막`,
+        lat: 37.5779443,
+        lng: 126.9831366,
+        elev: 34,
+        stay: 16,
+        walk: 8,
+        legShort: `안국역에서 도보 9분`,
+        keyOps: `상시·무료 · 학교 정문 앞`,
+        label: [16, 5, `start`],
+        mapQuery: `감고당길 서울 종로구 율곡로3길`
+      },
+      {
+        id: 2,
+        num: `02`,
+        name: `정독도서관 & 서울교육박물관`,
+        short: `정독도서관`,
+        badge: `국가등록문화유산 제2호`,
+        subtitle: `1938년 붉은 벽돌 교사, 학교가 강남으로 간 뒤 도서관이 되다`,
+        address: `종로구 북촌로5길 48 (화동 2)`,
+        hours: `자료실 평일 09:00–20:00 · 주말 09:00–17:00 / 서울교육박물관 평일 ~18:00 · 주말 ~17:00`,
+        closed: `매월 첫째·셋째 수요일, 법정공휴일`,
+        fee: `무료`,
+        duration: `42분`,
+        transit: `감고당길에서 북촌로5길 도보 8분`,
+        quote: `1938년에 지은 경기공립중학교 교사입니다. 경기고가 강남으로 옮길 때 건물과 교정을 지키는 조건으로 1977년 정독도서관이 문을 열었습니다. 붉은 벽돌 교사와 계단식 정원이 그대로 남았고, 정문 옆에는 옛 교실을 그대로 둔 서울교육박물관이 있습니다.`,
+        points: [
+          {
+            title: `① 1938년 경기공립중학교 신교사`,
+            body: `1938년 경기공립중학교 신교사로 지은 붉은 벽돌 건물입니다.`
+          },
+          {
+            title: `② 학교가 강남으로 간 뒤 도서관이 되다`,
+            body: `1976년 2월 경기고가 강남으로 이전하자 건물과 교정을 지키는 조건으로 1977년 1월 4일 정독도서관이 문을 열었습니다. 1·2동과 식당, 사료관 4동은 2002년 국가등록문화유산 제2호가 되었습니다.`
+          },
+          {
+            title: `③ 정문 옆 서울교육박물관`,
+            body: `정문 옆 서울교육박물관(1995년 개관)에는 서당부터 근대 학교까지 교과서·교구와 옛 교실 하나가 그대로 남아 있습니다.`
+          }
+        ],
+        photoPoints: [
+          `정문에서 올려다보는 붉은 벽돌 교사와 계단식 정원.`,
+          `운동장 쪽 느티나무·은행나무 가로수.`,
+          `서울교육박물관의 옛 교실 재현, 2동 앞에서 내려다보는 북촌 기와지붕.`
+        ],
+        cautions: [
+          `자료실은 평일 20:00, 주말 17:00에 닫고 매월 첫째·셋째 수요일과 법정공휴일은 휴관합니다.`,
+          `서울교육박물관은 평일 18:00, 주말 17:00까지입니다.`
+        ],
+        nextLeg: `정문을 나와 삼청로 쪽으로 내려가면 삼청파출소 왼쪽 보도에 소격서 터 표석이 있습니다.`,
+        nextTime: `도보 7분 · 내리막`,
+        lat: 37.5807856,
+        lng: 126.9831611,
+        elev: 38,
+        stay: 42,
+        walk: 7,
+        legShort: `도보 8분`,
+        keyOps: `무료 · 1·3주 수요일·공휴일 휴관`,
+        label: [16, 4, `start`],
+        mapQuery: `정독도서관 서울 종로구 북촌로5길 48`
+      },
+      {
+        id: 3,
+        num: `03`,
+        name: `소격서(昭格署) 터`,
+        short: `소격서 터`,
+        badge: `서울시 표석 · 삼청파출소 옆`,
+        subtitle: `도교의 제단 소격전이 있던 자리, 동명과 표석만 남다`,
+        address: `종로구 삼청로 66 (소격동 1-1) · 삼청파출소 왼쪽 보도`,
+        hours: `상시 (길가 표석)`,
+        closed: `없음`,
+        fee: `무료`,
+        duration: `6분`,
+        transit: `정독도서관에서 도보 7분`,
+        quote: `여기는 소격서 터입니다. 1396년 태조 때 도교의 재초를 지내려고 세운 소격전이 있던 자리입니다. 하늘 제사는 천자만 지낼 수 있다는 성리학자들의 반대로 폐지와 부활을 되풀이하다 임진왜란 뒤 완전히 없어졌고, 지금은 소격동이라는 동명과 표석만 남았습니다.`,
+        points: [
+          {
+            title: `① 1396년 세운 소격전`,
+            body: `1396년(태조 5) 도교의 재초(齋醮)를 지내려고 세운 소격전이 이 자리에 있었습니다.`
+          },
+          {
+            title: `② 폐지와 부활, 그리고 소멸`,
+            body: `1466년(세조 12) 규모를 줄이며 소격서로 이름을 바꿨고, 하늘 제사는 천자만 지낼 수 있다는 성리학자들의 반대로 연산군·중종 때 폐지와 부활을 되풀이하다 임진왜란 뒤 완전히 없어졌습니다. 1518년 조광조 등이 혁파를 청해 이듬해 없어졌다는 기록이 남아 있습니다. 소격동이라는 동명과 2001년 세운 표석만 남았습니다.`
+          }
+        ],
+        photoPoints: [
+          `삼청파출소 담장 옆 표석 앞면의 문안.`,
+          `표석 너머로 곧게 뻗은 삼청로, 소격동과 삼청동을 가르는 골목 어귀.`
+        ],
+        cautions: [
+          `파출소 앞 보도라 차량 통행이 잦습니다. 표석은 짧게 보고 팔판길로 넘어갑니다.`
+        ],
+        nextLeg: `삼청로를 건너 북측 골목으로 접어들면 팔판길이 시작됩니다.`,
+        nextTime: `도보 4분`,
+        lat: 37.581451,
+        lng: 126.981158,
+        elev: 44,
+        stay: 6,
+        walk: 4,
+        legShort: `도보 7분`,
+        keyOps: `상시 · 길가 표석`,
+        label: [-16, 4, `end`],
+        mapQuery: `소격서 터 서울 종로구 삼청로 66`
+      },
+      {
+        id: 4,
+        num: `04`,
+        name: `팔판동 팔판길`,
+        short: `팔판길`,
+        badge: `주거·상가 골목`,
+        subtitle: `판서 여덟 명이 살았다는 이름, 낮은 집과 갤러리가 남은 골목`,
+        address: `종로구 팔판길 일대 (삼청로 북측 골목)`,
+        hours: `상시 개방`,
+        closed: `없음 (주민이 사는 골목)`,
+        fee: `무료`,
+        duration: `13분`,
+        transit: `소격서 터에서 도보 4분`,
+        quote: `이 골목이 팔판길입니다. 1914년 동명을 정할 때부터 판서 여덟 명이 살았다는 이야기로 팔판동이 되었습니다. 청와대가 가까워 건물을 높이 올릴 수 없어서 단층과 저층 집, 갤러리와 카페가 섞인 골목이 남았습니다.`,
+        points: [
+          {
+            title: `① 판서 여덟 명이 살던 동네`,
+            body: `1914년 동명을 정할 때부터 ‘판서 여덟 명이 살았다’는 이야기로 팔판동(八判洞)이 되었습니다. 일제강점기 팔판정(八判町)을 거쳐 1946년 지금 이름으로 돌아왔습니다.`
+          },
+          {
+            title: `② 1940년부터 3대째, 그리고 낮은 집들`,
+            body: `1940년부터 이 길에 자리한 팔판정육점은 지금도 3대째 문을 열고 있고, 골목 끝에는 옛 국무총리 공관이 있습니다. 청와대가 가까워 건물을 높이 올릴 수 없어 단층·저층 집과 갤러리·카페가 섞인 골목이 남았습니다.`
+          }
+        ],
+        photoPoints: [
+          `1940년부터 같은 자리에 있는 팔판정육점.`,
+          `집집마다 문 앞에 내놓은 1~2인용 벤치와 화단.`,
+          `벽화가 남은 담장과 1980~90년대 풍경.`
+        ],
+        cautions: [
+          `주민이 사는 골목입니다. 저녁 8시면 대부분 가게가 닫습니다.`,
+          `일부 구간은 청와대 경비 안내를 따릅니다.`
+        ],
+        nextLeg: `골목을 빠져나와 삼청로로 나가면 병풍바위의 각자가 보입니다.`,
+        nextTime: `도보 6분`,
+        lat: 37.5829525,
+        lng: 126.9809839,
+        elev: 48,
+        stay: 13,
+        walk: 6,
+        legShort: `도보 4분`,
+        keyOps: `상시 · 주거 골목`,
+        label: [-16, 14, `end`],
+        mapQuery: `팔판길 서울 종로구 팔판길`
+      },
+      {
+        id: 5,
+        num: `05`,
+        name: `삼청동문 암각서 & 국무총리 서울공관 앞`,
+        short: `삼청동문`,
+        badge: `서울시 문화유산자료 제58호`,
+        subtitle: `병풍바위에 새긴 ‘三淸洞門’, 맞은편은 태화궁 터 총리공관`,
+        address: `삼청동 63-1 (총리공관 정문 맞은편) · 공관은 삼청로 115-13`,
+        hours: `상시 (바위 각자) · 공관은 외부 조망`,
+        closed: `없음 (공관 경내 출입 불가)`,
+        fee: `무료`,
+        duration: `19분`,
+        transit: `팔판길에서 삼청로로 나와 도보 6분`,
+        quote: `저 병풍바위에 三淸洞門, 삼청동문 네 글자가 새겨져 있습니다. 조선시대 문집과 고지도에 나오는 삼청동 입구를 알려주는 표지입니다. 바로 맞은편은 국무총리 서울공관인데, 그 자리가 조선시대 태화궁 터입니다.`,
+        points: [
+          {
+            title: `① 병풍바위에 새긴 三淸洞門`,
+            body: `삼청동 입구 병풍바위에 ‘三淸洞門’ 네 글자와 ‘壬戌四月刻’이 새겨져 있습니다. 조선시대 문집과 고지도에 나오는 삼청동 입구를 알려주는 표지이자, 한석봉 이후 현판 대자의 전형을 보여주는 글씨로 2014년 서울시 문화유산자료(제58호)가 되었습니다. 쓴 사람은 김경문이 가장 유력하고 이상겸이라는 설도 있습니다.`
+          },
+          {
+            title: `② 태화궁 터와 두 그루의 천연기념물`,
+            body: `바로 맞은편 국무총리 서울공관 자리는 조선시대 태화궁 터로, 1961년부터 공관으로 쓰여 2013년 서울미래유산이 되었습니다. 경내에는 천연기념물 제254호 등나무와 제255호 측백나무가 있습니다.`
+          }
+        ],
+        photoPoints: [
+          `길에서 올려다보는 병풍바위와 ‘三淸洞門’ 각자.`,
+          `공관 담장 너머 등나무·측백나무.`,
+          `공관 앞에서 바라보는 삼청동 돌계단과 북악산 줄기.`
+        ],
+        cautions: [
+          `공관은 경호 시설입니다. 담장 밖 인도에서만 보고 촬영 금지 안내를 따릅니다.`
+        ],
+        nextLeg: `삼청로를 따라 조금 더 올라가면 오른쪽 골목으로 돌계단길이 이어집니다.`,
+        nextTime: `도보 4분`,
+        lat: 37.5837541,
+        lng: 126.9822294,
+        elev: 54,
+        stay: 19,
+        walk: 4,
+        legShort: `도보 6분`,
+        keyOps: `상시 각자 · 공관은 외부만`,
+        label: [16, 16, `start`],
+        mapQuery: `삼청동문 서울 종로구 삼청동 63-1`
+      },
+      {
+        id: 6,
+        num: `06`,
+        name: `삼청동 돌계단길 (북촌 8경)`,
+        short: `돌계단길`,
+        badge: `북촌 8경`,
+        subtitle: `암반 하나를 깎아 만든 계단, 위에서 지붕과 능선이 겹치는 곳`,
+        address: `북촌로5나길에서 삼청로로 내려오는 계단 (삼청동수제비 건너편)`,
+        hours: `상시 (야외 계단)`,
+        closed: `없음 (주거지)`,
+        fee: `무료`,
+        duration: `10분`,
+        transit: `삼청동문에서 도보 4분`,
+        quote: `여기가 북촌 8경의 마지막, 돌계단길입니다. 커다란 암반 하나를 통째로 깎아 만든 계단이라 디딤돌마다 모양이 다릅니다. 계단 위에서 뒤돌아보면 삼청동 저층 지붕과 북악산, 인왕산 줄기가 한 화면에 겹칩니다.`,
+        points: [
+          {
+            title: `① 2008년 정한 북촌 8경의 마지막`,
+            body: `서울시가 2008년 북촌의 특징이 가장 잘 드러나는 8곳을 ‘북촌 8경’으로 정했고, 그 마지막 8경이 이 돌계단길입니다.`
+          },
+          {
+            title: `② 암반 하나를 깎은 계단`,
+            body: `커다란 암반 하나를 통째로 깎아 만든 계단이라 디딤돌마다 모양이 다릅니다. 계단 위에서 내려다보면 삼청동 저층 지붕과 북악산, 인왕산 줄기가 한 화면에 겹칩니다.`
+          }
+        ],
+        photoPoints: [
+          `바위를 쪼아 만든 울퉁불퉁한 디딤돌.`,
+          `중간에서 뒤돌아보는 북악산 능선.`,
+          `계단 아래로 이어지는 삼청동 지붕과 담장.`
+        ],
+        cautions: [
+          `경사가 급하고 눈·비 오는 날 미끄럽습니다.`,
+          `주민 집 바로 옆이니 조용히 오르내립니다.`
+        ],
+        nextLeg: `계단을 내려와 삼청로를 따라 올라가면 왼쪽에 번사창 아치형 정문이 있습니다.`,
+        nextTime: `도보 4분`,
+        lat: 37.5845117,
+        lng: 126.9824639,
+        elev: 64,
+        stay: 10,
+        walk: 4,
+        legShort: `도보 4분`,
+        keyOps: `상시 · 계단 미끄럼 주의`,
+        label: [16, 2, `start`],
+        mapQuery: `삼청동 돌계단길 서울 종로구`
+      },
+      {
+        id: 7,
+        num: `07`,
+        name: `금융연수원(번사창·북창 터) & 옥호정 터`,
+        short: `번사창`,
+        badge: `서울시 유형문화유산`,
+        subtitle: `1884년 기기국의 무기고, 그리고 길 건너 옥호정 터`,
+        address: `번사창 삼청로 118 (한국금융연수원 내) · 옥호정 터 삼청로 131-1`,
+        hours: `번사창 무료 · 경비실에 관람 목적 말하고 출입 / 옥호정 표석 상시`,
+        closed: `교육 일정에 따라 출입 제한 (내부 관람 불가)`,
+        fee: `무료`,
+        duration: `22분`,
+        transit: `돌계단길에서 도보 4분`,
+        quote: `이 건물이 번사창입니다. 1884년 기기국이 지은 무기고로, 회색 벽돌 벽에 붉은 벽돌 띠를 두르고 한식 기와지붕을 얹었습니다. 이 일대가 북창이라 불린 데서 연수원 앞 옛 다리 이름도 북창교였습니다. 길 건너는 순조의 장인 김조순의 별서 옥호정 터입니다.`,
+        points: [
+          {
+            title: `① 1884년 기기국의 무기고`,
+            body: `번사창은 1884년(고종 21) 기기국이 지은 무기고로, 회색 벽돌 벽에 붉은 벽돌 띠를 두르고 한식 기와지붕을 얹은 절충식 건물입니다. 이 일대가 ‘북창’이라 불린 데서 연수원 앞 옛 다리 이름도 북창교였습니다.`
+          },
+          {
+            title: `② 세균실험실에서 은행 연수원으로`,
+            body: `일제강점기에는 세균실험실, 광복 뒤에는 중앙방역연구소로 쓰였고 1970년 한국은행이 사들였으며, 1982년 서울시 유형문화유산이 되었습니다.`
+          },
+          {
+            title: `③ 길 건너 옥호정 터`,
+            body: `옥호정 터는 순조의 장인 김조순(1765~1832)의 별서 자리로, 1815년 모습이 〈옥호정도〉에 남아 있고 그림 속 ‘일관석’ 각자 바위가 북악 동쪽 산 중턱에 있습니다.`
+          }
+        ],
+        photoPoints: [
+          `번사창 아치형 정문과 붉은 벽돌 띠.`,
+          `맞배지붕 처마 아래 왕대공 지붕틀.`,
+          `길 건너 옥호정 터 표석과 그 너머 숲.`
+        ],
+        cautions: [
+          `연수원은 교육 시설입니다. 경비실에 ‘번사창 관람’이라고 말하고 들어가며 내부 관람은 안 됩니다.`,
+          `교육 일정에 따라 출입이 제한될 수 있어 평일이 안전합니다.`
+        ],
+        nextLeg: `삼청로를 따라 올라가며 12시 50분 무렵 삼청로 일대에서 점심을 먹고, 이어 뮤지엄한미로 갑니다.`,
+        nextTime: `점심 포함 도보·식사 55분 (바로 갈 때 도보 4분)`,
+        lat: 37.5860605,
+        lng: 126.9826773,
+        elev: 70,
+        stay: 22,
+        walk: 4,
+        legShort: `도보 4분 (점심 시 55분)`,
+        keyOps: `무료 · 경비실에 목적 말하고 출입`,
+        label: [16, 4, `start`],
+        mapQuery: `한국금융연수원 번사창 서울 종로구 삼청로 118`
+      },
+      {
+        id: 8,
+        num: `08`,
+        name: `뮤지엄한미 삼청 (본관·별관)`,
+        short: `뮤지엄한미`,
+        badge: `사진미술관 · 본관+별관 통합권`,
+        subtitle: `물의 정원을 감싼 세 동, 지하에 저온 수장고를 둔 사진미술관`,
+        address: `본관 삼청로9길 45 · 별관 삼청로11길 11`,
+        hours: `화–일 10:00–18:00`,
+        closed: `월요일, 설·추석 연휴, 성탄절, 1월 1일`,
+        fee: `성인 15,000원 (경로·종로구민 7,500원) · 본관·별관 통합권`,
+        duration: `60분`,
+        transit: `번사창에서 도보 4분 (점심 포함 시 삼청로 일대에서 55분)`,
+        quote: `뮤지엄한미 삼청입니다. 2003년 국내 첫 사진 전문 미술관으로 출발한 한미사진미술관이 2022년 12월 이 자리에 본관을 새로 짓고 이름을 바꿔 문을 열었습니다. 민현식 건축가가 설계한 본관은 가운데 물의 정원을 두고 세 동이 교차하는 구조입니다.`,
+        points: [
+          {
+            title: `① 2003년 한미사진미술관에서 뮤지엄한미로`,
+            body: `2003년 국내 첫 사진 전문 미술관으로 출발한 한미사진미술관이 2022년 12월 21일 삼청동에 본관을 새로 짓고 ‘뮤지엄한미’로 이름을 바꿔 문을 열었습니다.`
+          },
+          {
+            title: `② 물의 정원과 지하 수장고`,
+            body: `민현식 건축가가 설계한 본관은 가운데 ‘물의 정원’을 두고 세 동이 교차하는 구조이고, 국내 처음으로 저온·냉장 수장고를 함께 갖췄습니다. 옆 골목의 별관은 기존 건물을 전시 공간으로 고쳐 씁니다.`
+          }
+        ],
+        photoPoints: [
+          `가운데 물의 정원을 감싼 세 동의 매스.`,
+          `지하 7m 전시벽과 멀티홀.`,
+          `별관 골목에서 보이는 본관 파사드.`
+        ],
+        cautions: [
+          `월요일과 설·추석 연휴, 성탄절, 1월 1일은 휴관합니다.`,
+          `본관·별관 통합권이라 두 곳을 모두 봅니다. 사전 예약 없이 당일 관람이 됩니다.`,
+          `관람료가 부담되면 미술관을 빼고 4시간 30분 코스로 돌 수 있습니다.`
+        ],
+        nextLeg: `본관을 나와 삼청로11길로 접어들면 집 사이로 난 개울가가 나옵니다.`,
+        nextTime: `도보 2분`,
+        lat: 37.5882527,
+        lng: 126.9804717,
+        elev: 80,
+        stay: 60,
+        walk: 2,
+        legShort: `도보 4분`,
+        keyOps: `성인 15,000원 · 월 휴관 · 당일 관람`,
+        label: [14, 20, `start`],
+        mapQuery: `뮤지엄한미 삼청 서울 종로구 삼청로9길 45`
+      },
+      {
+        id: 9,
+        num: `09`,
+        name: `삼청동천 개울가 (‘삼청동 베니스’ 물길)`,
+        short: `삼청동천`,
+        badge: `복개되지 않은 상류 200m`,
+        subtitle: `집과 집 사이로 남은 실개천, 징검다리와 수양버들`,
+        address: `삼청로11길 19 ~ 삼청동 산2-49 일대 (운룡마을)`,
+        hours: `상시 (마을 골목 물길)`,
+        closed: `없음 (주민이 사는 마을)`,
+        fee: `무료`,
+        duration: `13분`,
+        transit: `뮤지엄한미에서 도보 2분`,
+        quote: `여기가 삼청동천입니다. 북악산 남쪽에서 발원해 청계광장 부근에서 청계천으로 합류하던 물길인데, 1957년 도시정비로 복개되었습니다. 그중 상류 약 200미터가 복개되지 않고 남아, 2013년부터 2015년까지 폭을 넓히고 징검다리와 수양버들을 놓아 지금의 실개천이 되었습니다.`,
+        points: [
+          {
+            title: `① 1957년 복개된 물길`,
+            body: `삼청동천은 북악산 남쪽에서 발원해 청계광장 부근에서 청계천으로 합류하던 물길로, 1957년 도시정비로 복개되었습니다.`
+          },
+          {
+            title: `② 상류 200미터, 되살린 물길`,
+            body: `그중 삼청동 산2-49 일대 상류 약 200m는 복개되지 않고 남아, 종로구가 2013년 10월부터 2015년 12월까지 ‘삼청동 맑은 물길 조성사업’으로 폭을 넓히고 징검다리와 수양버들을 놓아 지금의 실개천이 되었습니다.`
+          },
+          {
+            title: `③ 청와대 앞 복원은 중단`,
+            body: `서울시는 청와대 주변 옛 물길 복원을 추진했지만 2026년 3월 사업이 중단된 것으로 보도되었습니다.`
+          }
+        ],
+        photoPoints: [
+          `집과 집 사이로 흐르는 맑은 물과 징검다리.`,
+          `물길을 따라 선 수양버들과 화단.`,
+          `골목 어귀에서 올려다보는 북악산 능선.`
+        ],
+        cautions: [
+          `주민이 사는 마을 한복판입니다. 큰 소리와 촬영은 삼가세요.`,
+          `비 온 뒤에는 물이 넘칠 수 있습니다.`
+        ],
+        nextLeg: `물길을 따라 조금 더 올라가면 왼쪽에 칠보사의 문짝 달린 대문이 있습니다.`,
+        nextTime: `도보 2분`,
+        lat: 37.5889656,
+        lng: 126.9805566,
+        elev: 88,
+        stay: 13,
+        walk: 2,
+        legShort: `도보 2분`,
+        keyOps: `상시 · 마을 골목 물길`,
+        label: [14, -6, `start`],
+        mapQuery: `삼청동천 삼청로11길 19`
+      },
+      {
+        id: 10,
+        num: `10`,
+        name: `칠보사 & 성제우물`,
+        short: `칠보사`,
+        badge: `사찰 · 상시`,
+        subtitle: `문짝 달린 대문이 일주문을 대신하는 작은 절과 성제우물`,
+        address: `칠보사 삼청로9길 51 · 성제우물 삼청로9길 62 (칠보사에서 약 60m 위)`,
+        hours: `상시 (사찰·우물) · 예불 시간엔 조용히`,
+        closed: `없음`,
+        fee: `무료`,
+        duration: `23분`,
+        transit: `삼청동천에서 도보 2분`,
+        quote: `이 작은 절이 칠보사입니다. 일주문 없이 문짝 달린 대문이 그 역할을 합니다. 큰법당은 경복궁 경농재 부속 건물 대유헌을 옮겨 지었다는 이야기가 전합니다. 절 위 60미터에 성제우물이 있습니다.`,
+        points: [
+          {
+            title: `① 문짝 달린 대문이 일주문`,
+            body: `칠보사는 일주문 없이 문짝 달린 대문이 그 역할을 하는 작은 절입니다.`
+          },
+          {
+            title: `② 대유헌을 옮겨 지었다는 큰법당`,
+            body: `큰법당은 경복궁 경농재 부속 건물 대유헌을 옮겨 지었다는 이야기가 1939년 3월 보도로 전합니다.`
+          },
+          {
+            title: `③ 성제우물과 ‘운룡천’ 각자`,
+            body: `절 위 60m 지점의 성제우물(성제정)은 북두칠성에 제사 지낼 때 쓰던 물로, 정조 때 수라상에 진상했다는 기록이 1924년 기사에 나옵니다. 우물 옆 바위에는 ‘운룡천’ 각자가 남아 있습니다.`
+          }
+        ],
+        photoPoints: [
+          `큰법당 옆 500년 넘었다고 전하는 고목.`,
+          `한글 현판 ‘큰법당’과 주련.`,
+          `돌로 된 우물터와 ‘운룡천’ 각자, 우물에서 내려다보는 삼청동 지붕들.`
+        ],
+        cautions: [
+          `사찰입니다. 예불 시간에는 조용히 하고 불상 촬영은 허락을 묻습니다.`,
+          `고목의 수종과 수령은 자료마다 달라 확정된 값이 아닙니다.`
+        ],
+        nextLeg: `골목을 내려와 삼청공원 입구로 들어서면 계곡 산책로가 시작됩니다.`,
+        nextTime: `도보 10분`,
+        lat: 37.588421,
+        lng: 126.980524,
+        elev: 94,
+        stay: 23,
+        walk: 10,
+        legShort: `도보 2분`,
+        keyOps: `상시 · 예불 시간 정숙`,
+        label: [-14, -8, `end`],
+        mapQuery: `칠보사 서울 종로구 삼청로9길 51`
+      },
+      {
+        id: 11,
+        num: `11`,
+        name: `삼청공원 & 숲속도서관`,
+        short: `삼청공원`,
+        badge: `도시계획공원 제1호`,
+        subtitle: `1940년 지정된 서울 첫 도시계획공원과 숲을 보는 도서관`,
+        address: `삼청공원 북촌로 134-1 · 숲속도서관 북촌로 134-3`,
+        hours: `공원 상시 / 숲속도서관 화–일 10:00–19:00`,
+        closed: `숲속도서관: 월요일, 1월 1일, 설·추석 연휴`,
+        fee: `무료`,
+        duration: `45분`,
+        transit: `칠보사에서 도보 10분 · 공원 입구에서 계곡 산책로`,
+        quote: `마지막은 삼청공원입니다. 1940년 3월 도시계획공원 140곳 가운데 제1호로 지정된 공원입니다. 계곡 산책로를 따라 오르면 통창으로 숲을 보는 숲속도서관이 나옵니다.`,
+        points: [
+          {
+            title: `① 1940년 도시계획공원 제1호`,
+            body: `삼청공원은 1940년 3월 12일 도시계획공원 140곳 가운데 제1호로 지정된 공원입니다. 면적 38만 735㎡에 계곡 산책로와 약수터, 정몽주와 어머니의 시조비가 있고 봄이면 오래된 벚꽃이 핍니다.`
+          },
+          {
+            title: `② 숲을 보는 숲속도서관`,
+            body: `공원 입구 산책로를 따라 오르면 통창으로 숲을 보는 삼청공원 숲속도서관이 나옵니다.`
+          }
+        ],
+        photoPoints: [
+          `입구에서 이어지는 계곡 물소리와 산책로.`,
+          `숲속도서관 통창 앞 좌식 열람석.`,
+          `약수터와 정몽주 시조비, 내려오며 보는 삼청동 골목의 불빛.`
+        ],
+        cautions: [
+          `12월은 17시 전후로 어두워집니다. 하산 시간을 미리 정합니다.`,
+          `도서관은 월요일과 1월 1일, 설·추석 연휴에 닫고, 공원 안 취사·야영은 금지입니다.`
+        ],
+        nextLeg: `삼청공원에서 답사를 마칩니다. 내려오는 길에 칠보사 앞 골목을 따라 안국역 방향으로 하산합니다.`,
+        nextTime: `하산 · 안국역 방향`,
+        lat: 37.5903931,
+        lng: 126.9859125,
+        elev: 104,
+        stay: 45,
+        walk: 0,
+        legShort: `도보 10분`,
+        keyOps: `무료 · 숲속도서관 월 휴관`,
+        label: [-16, 4, `end`],
+        mapQuery: `삼청공원 서울 종로구 북촌로 134-1`
+      }
+    ];
 
-// 지도에서 가까이 붙은 지점(8·9·10)을 읽기 쉽게 조금씩 밀어 놓는다
-const NUDGE = {
-  5: [10, 6],
-  6: [14, -6],
-  7: [10, 0],
-  8: [-24, 26],
-  9: [-4, -18],
-  10: [26, 16]
-};
+    const SOLAR_HOLIDAYS = {
+      '01-01': `신정(1월 1일)`,
+      '03-01': `삼일절`,
+      '05-05': `어린이날`,
+      '06-06': `현충일`,
+      '08-15': `광복절`,
+      '10-03': `개천절`,
+      '10-09': `한글날`,
+      '12-25': `성탄절`
+    };
 
-const store = {
-  get(k) { try { return localStorage.getItem(k); } catch (e) { return null; } },
-  set(k, v) { try { localStorage.setItem(k, v); } catch (e) {} }
-};
-function getSaved(id) { return store.get('sc11_visited_' + id) === '1'; }
-function setSaved(id, val) { store.set('sc11_visited_' + id, val ? '1' : '0'); }
+    // 각 지점 개관 규칙 (분 단위 · baseStay = 기본 관람, walkNext = 다음 지점까지 도보)
+    const STOP_RULES = [
+      { openMin: 0, closeMin: 1440, baseStay: 16, walkNext: 8, legText: `덕성여중·여고 사이 오르막` },
+      { openMin: 540, closeMin: 1200, weekendCloseMin: 1020, baseStay: 42, walkNext: 7, legText: `삼청로 내리막` },
+      { openMin: 0, closeMin: 1440, baseStay: 6, walkNext: 4, legText: `삼청로 건너 팔판길` },
+      { openMin: 0, closeMin: 1440, baseStay: 13, walkNext: 6, legText: `삼청로로 나와 병풍바위` },
+      { openMin: 0, closeMin: 1440, baseStay: 19, walkNext: 4, legText: `삼청로 따라 돌계단길` },
+      { openMin: 0, closeMin: 1440, baseStay: 10, walkNext: 4, legText: `삼청로 올라가 번사창` },
+      { openMin: 0, closeMin: 1440, baseStay: 22, walkNext: 4, legText: `삼청로 일대 점심 · 뮤지엄한미` },
+      { openMin: 600, closeMin: 1080, baseStay: 60, walkNext: 2, legText: `삼청로11길 개울가` },
+      { openMin: 0, closeMin: 1440, baseStay: 13, walkNext: 2, legText: `물길 따라 칠보사` },
+      { openMin: 0, closeMin: 1440, baseStay: 23, walkNext: 10, legText: `골목 내려와 삼청공원` },
+      { openMin: 0, closeMin: 1440, baseStay: 45, walkNext: 0, legText: `삼청공원에서 답사 마무리` }
+    ];
 
-function renderSVG() {
-  const svg = document.getElementById('routeMap');
-  const lats = STOPS.map(s => s.lat);
-  const lngs = STOPS.map(s => s.lng);
-  const minLat = Math.min(...lats) - 0.0015;
-  const maxLat = Math.max(...lats) + 0.0015;
-  const minLng = Math.min(...lngs) - 0.0015;
-  const maxLng = Math.max(...lngs) + 0.0015;
+    const COURSE_CONFIG = {
+      full: {
+        name: `전체 11곳 · 점심 포함 (표준)`,
+        stopIndices: [0, 1, 2, 3, 4, 5, 6, 7, 8, 9, 10],
+        lunch: true,
+        desc: `안국역에서 삼청공원까지 11곳을 순서대로 잇고, 12시 50분 무렵 삼청로 일대에서 점심 45분을 넣는 표준 동선입니다.`
+      },
+      nolit: {
+        name: `전체 11곳 · 점심 없이`,
+        stopIndices: [0, 1, 2, 3, 4, 5, 6, 7, 8, 9, 10],
+        lunch: false,
+        desc: `점심 시간 없이 11곳을 이어 걷는 동선입니다. 다섯 시간 반쯤 걸리니 물과 간식을 챙기세요.`
+      },
+      light: {
+        name: `미술관·점심 제외 (4시간 반)`,
+        stopIndices: [0, 1, 2, 3, 4, 5, 6, 8, 9, 10],
+        lunch: false,
+        walkOverrides: { 6: 7 },
+        desc: `뮤지엄한미(성인 15,000원, 약 1시간)와 점심을 빼고 걷는 압축 동선입니다. 미술관을 빼면 7번 번사창에서 9번 삼청동천으로 곧장 올라갑니다.`
+      }
+    };
 
-  const W = 420, H = 600, PAD = 40;
-  function proj(lat, lng) {
-    const x = PAD + ((lng - minLng) / (maxLng - minLng)) * (W - PAD * 2);
-    const y = PAD + ((maxLat - lat) / (maxLat - minLat)) * (H - PAD * 2);
-    return { x, y };
-  }
+    const CHECKLIST_ITEMS = [
+      { id: `jd`, label: `정독도서관 휴관일 확인 (매월 첫째·셋째 수요일, 법정공휴일 · 자료실 주말 17:00까지)` },
+      { id: `museum`, label: `뮤지엄한미 개관·요금 확인 (월요일·설·추석 연휴·성탄절·1월 1일 휴관 · 성인 15,000원·본관+별관 통합권)` },
+      { id: `bunsa`, label: `번사창 출입 확인 (경비실에 ‘번사창 관람’이라고 말하고 출입 · 평일이 안전)` },
+      { id: `library`, label: `삼청공원 숲속도서관 개관 확인 (화–일 10:00–19:00 · 월요일·1월 1일·설·추석 휴관)` },
+      { id: `lunch`, label: `점심 시간·장소 정하기 (삼청로 일대 · 12시 50분 무렵 45분)` },
+      { id: `shoes`, label: `미끄럽지 않은 편한 운동화 (돌계단길·삼청로 오르막)` },
+      { id: `water`, label: `물과 간식 (다섯 시간 넘게 걷는 날 · 공원 안 취사 금지)` }
+    ];
 
-  const pts = STOPS.map(s => {
-    const p = proj(s.lat, s.lng);
-    const n = NUDGE[s.id] || [0, 0];
-    return { ...s, x: p.x + n[0], y: p.y + n[1] };
-  });
-  const pathD = pts.map((p, i) => (i === 0 ? `M ${p.x.toFixed(1)} ${p.y.toFixed(1)}` : `L ${p.x.toFixed(1)} ${p.y.toFixed(1)}`)).join(' ');
+    function toLocalDateISO(dt) {
+      const y = dt.getFullYear();
+      const m = String(dt.getMonth() + 1).padStart(2, `0`);
+      const d = String(dt.getDate()).padStart(2, `0`);
+      return `${y}-${m}-${d}`;
+    }
 
-  // 옛 삼청동천 물길 (개략)
-  const streamPts = [
-    { lat: 37.5917, lng: 126.9802 },
-    { lat: 37.5889, lng: 126.9804 },
-    { lat: 37.5884, lng: 126.9806 },
-    { lat: 37.5871, lng: 126.9813 },
-    { lat: 37.5861, lng: 126.9826 },
-    { lat: 37.5848, lng: 126.9818 }
-  ].map(p => ({ ...p, ...proj(p.lat, p.lng) }));
-  const streamD = streamPts.map((p, i) => (i === 0 ? `M ${p.x.toFixed(1)} ${p.y.toFixed(1)}` : `L ${p.x.toFixed(1)} ${p.y.toFixed(1)}`)).join(' ');
+    function parseDateISO(str) {
+      if (typeof str !== `string` || !/^\d{4}-\d{2}-\d{2}$/.test(str)) return new Date();
+      const [y, m, d] = str.split(`-`).map(Number);
+      const dt = new Date(y, m - 1, d);
+      return Number.isNaN(dt.getTime()) ? new Date() : dt;
+    }
 
-  const landmarks = [
-    { name: '안국역', lat: 37.5764, lng: 126.9855 },
-    { name: '북악산', lat: 37.5916, lng: 126.9849 }
-  ].map(l => ({ ...l, ...proj(l.lat, l.lng) }));
+    function formatClock(totalMins) {
+      const clamped = Math.max(0, Math.round(totalMins));
+      const h = Math.floor(clamped / 60) % 24;
+      const m = clamped % 60;
+      return `${String(h).padStart(2, `0`)}:${String(m).padStart(2, `0`)}`;
+    }
 
-  let html = `
-    <defs>
-      <marker id="arrow" viewBox="0 0 10 10" refX="7" refY="5" markerWidth="5" markerHeight="5" orient="auto-start-reverse">
-        <path d="M 0 1 L 10 5 L 0 9 z" fill="var(--accent)" opacity="0.55"/>
-      </marker>
-    </defs>
-    <text x="16" y="22" font-size="11" font-weight="700" fill="var(--muted)">N ↑  안국역(남) → 삼청공원(북)</text>
-    <text x="16" y="40" font-size="10" fill="var(--water)">∼ 옛 삼청동천 물길(1957 복개, 상류 200m 실개천)</text>
-  `;
+    function parseClock(str) {
+      if (typeof str !== `string` || !/^\d{2}:\d{2}$/.test(str)) return 600;
+      const [h, m] = str.split(`:`).map(Number);
+      return h * 60 + m;
+    }
 
-  landmarks.forEach(l => {
-    html += `<g opacity="0.75">
-      <rect x="${l.x - 22}" y="${l.y - 9}" width="44" height="18" rx="4" fill="var(--surface-2)" stroke="var(--line)"/>
-      <text x="${l.x}" y="${l.y + 4}" text-anchor="middle" font-size="9.5" font-weight="600" fill="var(--muted)">${l.name}</text>
-    </g>`;
-  });
+    // ═══ INLINE ICONS & EXTERNAL DEEP-LINK HELPER ═══
+    const ICON_SVGS = {
+      check: `<polyline points="20 6 9 17 4 12"/>`,
+      camera: `<path d="M14.5 4h-5L7 7H4a2 2 0 0 0-2 2v9a2 2 0 0 0 2 2h16a2 2 0 0 0 2-2V9a2 2 0 0 0-2-2h-3l-2.5-3z"/><circle cx="12" cy="13" r="3"/>`,
+      alertTriangle: `<path d="m21.73 18-8-14a2 2 0 0 0-3.48 0l-8 14A2 2 0 0 0 4 21h16a2 2 0 0 0 1.73-3Z"/><line x1="12" y1="9" x2="12" y2="13"/><line x1="12" y1="17" x2="12.01" y2="17"/>`,
+      arrowDown: `<line x1="12" y1="5" x2="12" y2="19"/><polyline points="19 12 12 19 5 12"/>`,
+      navigation: `<polygon points="3 11 22 2 13 21 11 13 3 11"/>`,
+      mapPin: `<path d="M20 10c0 6-8 12-8 12s-8-6-8-12a8 8 0 0 1 16 0Z"/><circle cx="12" cy="10" r="3"/>`,
+      phone: `<path d="M22 16.92v3a2 2 0 0 1-2.18 2 19.79 19.79 0 0 1-8.63-3.07 19.5 19.5 0 0 1-6-6 19.79 19.79 0 0 1-3.07-8.67A2 2 0 0 1 4.11 2h3a2 2 0 0 1 2 1.72 12.84 12.84 0 0 0 .7 2.81 2 2 0 0 1-.45 2.11L8.09 9.91a16 16 0 0 0 6 6l1.27-1.27a2 2 0 0 1 2.11-.45 12.84 12.84 0 0 0 2.81.7A2 2 0 0 1 22 16.92z"/>`,
+      externalLink: `<path d="M18 13v6a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V8a2 2 0 0 1 2-2h6"/><polyline points="15 3 21 3 21 9"/><line x1="10" y1="14" x2="21" y2="3"/>`,
+      droplet: `<path d="M12 22a7 7 0 0 0 7-7c0-2-1-3.9-3-5.5s-3.5-4-4-6.5c-.5 2.5-2 4.9-4 6.5S5 13 5 15a7 7 0 0 0 7 7z"/>`
+    };
 
-  // 물길 먼저, 동선 나중
-  html += `<path d="${streamD}" fill="none" stroke="var(--water)" stroke-width="7" stroke-linecap="round" opacity="0.16"/>`;
-  html += `<path d="${streamD}" fill="none" stroke="var(--water)" stroke-width="1.6" stroke-dasharray="3 4" opacity="0.8"/>`;
-  html += `<path d="${pathD}" fill="none" stroke="var(--accent)" stroke-width="2.5" stroke-dasharray="6 4" opacity="0.7"/>`;
+    function iconSvg(name, size = 14) {
+      const body = ICON_SVGS[name] || ``;
+      return `<svg class="icon-inline" width="${size}" height="${size}" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">${body}</svg>`;
+    }
 
-  const offsets = {
-    1: [14, 4, 'start'],
-    2: [14, -4, 'start'],
-    3: [-14, 4, 'end'],
-    4: [-14, -8, 'end'],
-    5: [14, 16, 'start'],
-    6: [14, 2, 'start'],
-    7: [14, 4, 'start'],
-    8: [-2, 22, 'middle'],
-    9: [0, -20, 'middle'],
-    10: [16, 14, 'start'],
-    11: [-16, 4, 'end']
-  };
+    /**
+     * Build verified external map/direction deep links with encodeURIComponent.
+     */
+    function buildExternalLink(platform, keyword, coords, options = {}) {
+      const q = String(keyword || ``).trim();
+      const encoded = encodeURIComponent(q);
+      if (platform === `naver-search`) {
+        return `https://map.naver.com/p/search/${encoded}`;
+      }
+      if (platform === `kakao-search`) {
+        if (coords && Number.isFinite(coords.lat) && Number.isFinite(coords.lng)) {
+          return `https://map.kakao.com/link/to/${encoded},${coords.lat},${coords.lng}`;
+        }
+        return `https://map.kakao.com/link/search/${encoded}`;
+      }
+      if (platform === `google-walk`) {
+        const dest = coords && Number.isFinite(coords.lat) && Number.isFinite(coords.lng)
+          ? `${coords.lat},${coords.lng}`
+          : encoded;
+        const originPart = options.origin
+          ? `&origin=${encodeURIComponent(String(options.origin).trim())}`
+          : ``;
+        return `https://www.google.com/maps/dir/?api=1${originPart}&destination=${dest}&travelmode=walking`;
+      }
+      return `https://map.naver.com/p/search/${encoded}`;
+    }
 
-  pts.forEach(p => {
-    const isSel = p.id === selectedId;
-    const isDone = getSaved(p.id);
-    const fill = isSel ? '#2F7F9E' : (isDone ? '#2E6B5E' : '#3A434D');
-    const r = isSel ? 15 : 12;
-    const [dx, dy, anchor] = offsets[p.id] || [14, 4, 'start'];
-    html += `
-      <g class="pin-group" onclick="selectStop(${p.id})" role="button" tabindex="0" aria-label="${p.name}">
-        ${isSel ? `<circle cx="${p.x}" cy="${p.y}" r="21" fill="#2F7F9E" opacity="0.18"/>` : ''}
-        <circle class="pin-circle" cx="${p.x}" cy="${p.y}" r="${r}" fill="${fill}" stroke="#fff" stroke-width="2"/>
-        <text x="${p.x}" y="${p.y + 4}" text-anchor="middle" font-size="11" font-weight="700" fill="#fff">${p.id}</text>
-        <text x="${p.x + dx}" y="${p.y + dy}" text-anchor="${anchor}" font-size="11" font-weight="${isSel ? '700' : '600'}" fill="${isSel ? 'var(--water)' : 'var(--ink)'}">${p.short}</text>
-      </g>
-    `;
-  });
+    // ═══ STATE MANAGEMENT (SSOT + safe localStorage fallback) ═══
+    const STORAGE_KEY = `samcheong_waterway_v1_state`;
+    const DEFAULT_STATE = {
+      planner: {
+        date: toLocalDateISO(new Date()),
+        startTime: `10:00`,
+        courseMode: `full`,
+        pace: `normal`,
+        includeLunch: true,
+        isHoliday: false
+      },
+      visitedStops: [],
+      checklist: {},
+      mobileMapCollapsed: false
+    };
+    let appState = JSON.parse(JSON.stringify(DEFAULT_STATE));
+    let activeStepIndex = 0;
+    let resetTimerId = null;
 
-  svg.innerHTML = html;
-}
+    function applySavedState(saved) {
+      if (!saved || typeof saved !== `object`) return;
+      if (saved.planner && typeof saved.planner === `object`) {
+        const validCourses = [`full`, `nolit`, `light`];
+        const validPaces = [`relaxed`, `normal`, `fast`];
+        const validDate = typeof saved.planner.date === `string` && /^\d{4}-\d{2}-\d{2}$/.test(saved.planner.date);
+        const validTime = typeof saved.planner.startTime === `string` && /^\d{2}:\d{2}$/.test(saved.planner.startTime);
+        appState.planner = {
+          date: validDate ? saved.planner.date : DEFAULT_STATE.planner.date,
+          startTime: validTime ? saved.planner.startTime : DEFAULT_STATE.planner.startTime,
+          courseMode: validCourses.includes(saved.planner.courseMode) ? saved.planner.courseMode : DEFAULT_STATE.planner.courseMode,
+          pace: validPaces.includes(saved.planner.pace) ? saved.planner.pace : DEFAULT_STATE.planner.pace,
+          includeLunch: typeof saved.planner.includeLunch === `boolean` ? saved.planner.includeLunch : DEFAULT_STATE.planner.includeLunch,
+          isHoliday: Boolean(saved.planner.isHoliday)
+        };
+      }
+      if (Array.isArray(saved.visitedStops)) {
+        appState.visitedStops = [...new Set(saved.visitedStops.filter(n => Number.isInteger(n) && n >= 0 && n < STOPS.length))];
+      }
+      if (saved.checklist && typeof saved.checklist === `object`) {
+        appState.checklist = Object.assign({}, saved.checklist);
+      }
+      if (typeof saved.mobileMapCollapsed === `boolean`) {
+        appState.mobileMapCollapsed = saved.mobileMapCollapsed;
+      }
+    }
 
-function renderChips() {
-  const bar = document.getElementById('chipBar');
-  bar.innerHTML = STOPS.map(s => `
-    <button class="chip ${s.id === selectedId ? 'active' : ''}" onclick="selectStop(${s.id})">${s.id}. ${s.short}</button>
-  `).join('');
-}
+    function safeStorageGet() {
+      try {
+        if (typeof window.localStorage === `undefined`) return null;
+        const raw = window.localStorage.getItem(STORAGE_KEY);
+        return raw ? JSON.parse(raw) : null;
+      } catch (e) {
+        return null;
+      }
+    }
 
-function renderDetail() {
-  const s = STOPS.find(x => x.id === selectedId);
-  const badge = document.getElementById('dBadge');
-  badge.textContent = s.status;
-  badge.className = 'badge ' + s.statusType;
-  document.getElementById('dTitle').textContent = s.name;
-  document.getElementById('dMeta').textContent = `${s.time} · ${s.addr}`;
-  document.getElementById('dHistory').textContent = s.history;
-  document.getElementById('dView').textContent = s.view;
-  document.getElementById('dWarn').textContent = s.warn;
-  document.getElementById('dSrc').innerHTML = s.src.map(x =>
-    `<a href="${x[1]}" target="_blank" rel="noopener">${x[0]}</a>`
-  ).join(' · ');
-  document.getElementById('dCheck').checked = getSaved(s.id);
+    function safeStorageSet(stateObj) {
+      try {
+        if (typeof window.localStorage === `undefined`) return;
+        window.localStorage.setItem(STORAGE_KEY, JSON.stringify(stateObj));
+      } catch (e) {
+        // Ignore QuotaExceededError or SecurityError in restricted WebViews
+      }
+    }
 
-  const latStr = s.lat.toFixed(6);
-  const lngStr = s.lng.toFixed(6);
-  const plainName = s.name.replace(/^\d+\.\s*/, '');
+    async function persistState() {
+      safeStorageSet(appState);
+      if (window.notebookAppApi && typeof window.notebookAppApi.setAppState === `function`) {
+        try {
+          await window.notebookAppApi.setAppState(appState);
+        } catch (e) {
+          // Ignore transient host persistence errors silently
+        }
+      }
+    }
 
-  document.getElementById('gmapLabel').textContent = s.name;
-  document.getElementById('gmapTime').textContent = s.time;
-  document.getElementById('gmapAddr').textContent = s.addr;
+    function updateProgressSummary() {
+      const el = document.getElementById(`progress-summary`);
+      if (!el) return;
+      el.textContent = `현장 답사 진행: ${appState.visitedStops.length} / ${STOPS.length}곳 완료`;
+    }
 
-  document.getElementById('googleLink').href =
-    `https://www.google.com/maps/search/?api=1&query=${latStr},${lngStr}`;
-  document.getElementById('naverLink').href =
-    `https://map.naver.com/p/?c=${lngStr},${latStr},17`;
-  document.getElementById('kakaoLink').href =
-    `https://map.kakao.com/link/map/${encodeURIComponent(plainName.slice(0, 40))},${latStr},${lngStr}`;
-}
+    // ═══ PLANNER & DYNAMIC SCHEDULE ENGINE ═══
+    function setPlannerDate(val) {
+      if (typeof val === `string` && /^\d{4}-\d{2}-\d{2}$/.test(val)) {
+        appState.planner.date = val;
+        renderPlanner();
+        persistState();
+      }
+    }
 
-function renderRouteLink() {
-  const first = STOPS[0];
-  const last = STOPS[STOPS.length - 1];
-  const mid = STOPS.slice(1, -1)
-    .map(s => `${s.lat.toFixed(6)},${s.lng.toFixed(6)}`)
-    .join('|');
-  document.getElementById('routeLink').href =
-    `https://www.google.com/maps/dir/?api=1&origin=${first.lat},${first.lng}` +
-    `&destination=${last.lat},${last.lng}&waypoints=${encodeURIComponent(mid)}&travelmode=walking`;
-}
+    function setStartTime(val) {
+      if (typeof val === `string` && /^\d{2}:\d{2}$/.test(val)) {
+        appState.planner.startTime = val;
+        renderPlanner();
+        persistState();
+      }
+    }
 
-function renderList() {
-  const list = document.getElementById('stopList');
-  list.innerHTML = STOPS.map(s => {
-    const done = getSaved(s.id);
-    return `
-      <div class="stop-item ${s.id === selectedId ? 'active' : ''} ${done ? 'done' : ''}" onclick="selectStop(${s.id})">
-        <div class="stop-num">${done ? '✓' : s.id}</div>
-        <div class="stop-info">
-          <strong>${s.name.replace(/^\d+\.\s*/, '')}</strong>
-          <span>${s.time} · ${s.status}</span>
-        </div>
-        <input class="stop-check" type="checkbox" ${done ? 'checked' : ''} onclick="event.stopPropagation(); toggleDone(${s.id}, this.checked)" aria-label="${s.short} 완료 표시">
-      </div>
-    `;
-  }).join('');
-}
+    function setPlannerPace(val) {
+      if ([`relaxed`, `normal`, `fast`].includes(val)) {
+        appState.planner.pace = val;
+        renderPlanner();
+        persistState();
+      }
+    }
 
-function updateProgress() {
-  const count = STOPS.filter(s => getSaved(s.id)).length;
-  document.getElementById('progressText').textContent = `${count} / ${STOPS.length} 완료`;
-  document.getElementById('progressFill').style.width = `${(count / STOPS.length) * 100}%`;
-}
+    function toggleLunch(checked) {
+      appState.planner.includeLunch = Boolean(checked);
+      renderPlanner();
+      persistState();
+    }
 
-function selectStop(id) {
-  selectedId = id;
-  renderSVG();
-  renderChips();
-  renderDetail();
-  renderList();
-}
+    function toggleHoliday(checked) {
+      appState.planner.isHoliday = Boolean(checked);
+      renderPlanner();
+      persistState();
+    }
 
-function toggleDone(id, val) {
-  setSaved(id, val);
-  if (id === selectedId) {
-    document.getElementById('dCheck').checked = val;
-  }
-  renderSVG();
-  renderList();
-  updateProgress();
-}
+    function setCourseMode(mode) {
+      if (!COURSE_CONFIG[mode]) return;
+      appState.planner.courseMode = mode;
+      appState.planner.includeLunch = Boolean(COURSE_CONFIG[mode].lunch);
+      renderPlanner();
+      persistState();
+    }
 
-document.getElementById('dCheck').addEventListener('change', function () {
-  toggleDone(selectedId, this.checked);
-});
+    function getDateContext() {
+      const dt = parseDateISO(appState.planner.date);
+      const dayNames = [`일`, `월`, `화`, `수`, `목`, `금`, `토`];
+      const day = dayNames[dt.getDay()];
+      const month = dt.getMonth() + 1;
+      const dateNum = dt.getDate();
+      const mmdd = `${String(month).padStart(2, `0`)}-${String(dateNum).padStart(2, `0`)}`;
+      const solarHolidayName = SOLAR_HOLIDAYS[mmdd] || ``;
+      const specialHoliday = Boolean(appState.planner.isHoliday);
+      const isWed = day === `수`;
+      return {
+        dateStr: toLocalDateISO(dt),
+        day,
+        month,
+        dateNum,
+        isMon: day === `월`,
+        isWed,
+        isWeekend: day === `토` || day === `일`,
+        isWinter: month >= 11 || month <= 3,
+        isJan1: mmdd === `01-01`,
+        isDec25: mmdd === `12-25`,
+        isFirstThirdWed: isWed && (dateNum <= 7 || (dateNum >= 15 && dateNum <= 21)),
+        solarHolidayName,
+        specialHoliday,
+        isHoliday: Boolean(solarHolidayName) || specialHoliday
+      };
+    }
 
-renderSVG();
-renderChips();
-renderDetail();
-renderRouteLink();
-renderList();
-updateProgress();
-</script>
-</body>
-</html>
+    function evaluateAllSites(ctx) {
+      const alwaysOpen = (badge, note) => ({ open: true, badge, cls: `badge-open`, note });
+
+      const gandang = alwaysOpen(`상시 · 무료`, `길과 표지석 · 덕성여고 정문 앞`);
+
+      let jeongdok;
+      if (ctx.isFirstThirdWed) {
+        jeongdok = { open: false, badge: `1·3주 수요일 휴관`, cls: `badge-closed`, note: `매월 첫째·셋째 수요일 휴관 · 외관과 정원만 봅니다.` };
+      } else if (ctx.isHoliday) {
+        jeongdok = { open: false, badge: `공휴일 휴관`, cls: `badge-closed`, note: `법정공휴일 휴관 · 외관만 봅니다.` };
+      } else if (ctx.isWeekend) {
+        jeongdok = { open: true, badge: `개관 09:00–17:00`, cls: `badge-open`, note: `주말 09:00–17:00 · 서울교육박물관 17:00까지` };
+      } else {
+        jeongdok = { open: true, badge: `개관 09:00–20:00`, cls: `badge-open`, note: `평일 09:00–20:00 · 서울교육박물관 18:00까지` };
+      }
+
+      const sogyeok = alwaysOpen(`상시`, `길가 표석 · 짧게 보고 지나갑니다.`);
+      const palpan = alwaysOpen(`상시 개방`, `주민이 사는 골목 · 조용히 걷습니다.`);
+      const samcheongmun = alwaysOpen(`상시 (각자)`, `병풍바위 각자 · 공관은 담장 밖에서만`);
+      const stairs = { open: true, badge: `상시 (야외 계단)`, cls: `badge-warn`, note: `눈·비 오는 날 미끄럼 주의 · 주민 집 옆` };
+
+      let bunsa;
+      if (ctx.isWeekend) {
+        bunsa = { open: true, badge: `주말 출입 불확실`, cls: `badge-warn`, note: `경비실에 관람 목적을 말하고 출입 · 주말은 교육 일정에 따라 제한될 수 있어 평일이 안전합니다.` };
+      } else {
+        bunsa = { open: true, badge: `출입 확인`, cls: `badge-warn`, note: `경비실에 ‘번사창 관람’이라고 말하고 출입 · 내부 관람 불가` };
+      }
+
+      let museum;
+      if (ctx.isMon) {
+        museum = { open: false, badge: `월요일 휴관`, cls: `badge-closed`, note: `매주 월요일 휴관 · 외관만 봅니다.` };
+      } else if (ctx.isJan1 || ctx.isDec25) {
+        museum = { open: false, badge: `${ctx.isJan1 ? `신정` : `성탄절`} 휴관`, cls: `badge-closed`, note: `1월 1일·성탄절 휴관 · 외관만 봅니다.` };
+      } else if (ctx.specialHoliday) {
+        museum = { open: false, badge: `명절 연휴 휴관`, cls: `badge-closed`, note: `설·추석 연휴 휴관 · 외관만 봅니다.` };
+      } else {
+        museum = { open: true, badge: `개관 10:00–18:00`, cls: `badge-open`, note: `성인 15,000원 · 본관+별관 통합권 · 당일 관람` };
+      }
+
+      const stream = alwaysOpen(`상시`, `마을 골목 물길 · 큰 소리와 촬영은 삼갑니다.`);
+      const chilbo = alwaysOpen(`상시`, `사찰 · 예불 시간엔 조용히, 불상 촬영은 허락을 묻습니다.`);
+
+      let park;
+      if (ctx.isMon || ctx.isJan1 || ctx.specialHoliday) {
+        park = { open: true, badge: `도서관 휴관 · 공원 개방`, cls: `badge-warn`, note: `숲속도서관은 월요일·1월 1일·설·추석 연휴 휴관 · 공원과 약수터는 열려 있습니다.` };
+      } else {
+        park = { open: true, badge: `공원 상시 · 도서관 10:00–19:00`, cls: `badge-open`, note: `공원 상시 · 숲속도서관 화–일 10:00–19:00` };
+      }
+
+      return [gandang, jeongdok, sogyeok, palpan, samcheongmun, stairs, bunsa, museum, stream, chilbo, park];
+    }
+
+    function computeDynamicSchedule(ctx, statuses) {
+      const mode = COURSE_CONFIG[appState.planner.courseMode] ? appState.planner.courseMode : `full`;
+      const cfg = COURSE_CONFIG[mode];
+      const paceMult = appState.planner.pace === `relaxed` ? 1.25 : appState.planner.pace === `fast` ? 0.8 : 1.0;
+      const walkMult = appState.planner.pace === `fast` ? 0.85 : 1.0;
+      const startTotal = parseClock(appState.planner.startTime);
+      let cursor = startTotal;
+      const items = [];
+      let closedCount = 0;
+      let warnCount = 0;
+
+      const firstWalk = Math.max(3, Math.round(START_NODE.walkToFirst * walkMult));
+      items.push({
+        time: `${formatClock(cursor)}–${formatClock(cursor + firstWalk)}`,
+        title: `${START_NODE.name} 출발`,
+        statusType: `ok`,
+        badgeText: ``,
+        noteText: `도보 ${firstWalk}분으로 첫 지점 감고당길에 닿습니다.`
+      });
+      cursor += firstWalk;
+
+      cfg.stopIndices.forEach((stopIdx, seqIdx) => {
+        const stop = STOPS[stopIdx];
+        const rule = STOP_RULES[stopIdx];
+        const site = statuses[stopIdx];
+        const closeMin = stopIdx === 1 && ctx.isWeekend && rule.weekendCloseMin ? rule.weekendCloseMin : rule.closeMin;
+        const lastEntry = closeMin;
+        let stay = Math.max(4, Math.round(rule.baseStay * paceMult));
+        let statusType = `ok`;
+        let badgeText = ``;
+        let noteText = ``;
+
+        if (!site.open) {
+          closedCount += 1;
+          statusType = `closed`;
+          badgeText = `${site.badge} · 외관 통과`;
+          stay = 5;
+          noteText = site.note;
+        } else {
+          if (cursor < rule.openMin) {
+            const waitMins = rule.openMin - cursor;
+            warnCount += 1;
+            statusType = `warn`;
+            badgeText = `${formatClock(rule.openMin)} 개관 (${waitMins}분 대기)`;
+            cursor = rule.openMin;
+          }
+          if (cursor > lastEntry) {
+            warnCount += 1;
+            statusType = `closed`;
+            badgeText = `관람 마감(${formatClock(lastEntry)}) 경과 · 외관만`;
+            stay = 5;
+            noteText = `선택한 출발 시각으로는 마감 후 도착합니다. 출발을 앞당기거나 앞 코스를 줄이세요.`;
+          } else {
+            if (cursor + stay > closeMin) {
+              warnCount += 1;
+              statusType = `warn`;
+              badgeText = `${formatClock(closeMin)} 폐관 임박 · 단축 관람`;
+              stay = Math.max(8, closeMin - cursor);
+            }
+            if (stopIdx === 10 && site.cls === `badge-warn`) {
+              stay = Math.max(8, Math.round(25 * paceMult));
+              statusType = `warn`;
+              noteText = `숲속도서관이 닫는 날이라 공원과 약수터만 둘러봅니다.`;
+            } else if (stopIdx === 4) {
+              noteText = `병풍바위 각자는 길 위에서 올려다봅니다. 공관 담장 밖에서만 촬영합니다.`;
+            } else if (stopIdx === 5) {
+              noteText = `암반을 깎은 계단 · 눈·비 오는 날은 돌아서 삼청로로 갑니다.`;
+            } else if (stopIdx === 6) {
+              noteText = `경비실에 ‘번사창 관람’이라고 말하고 들어갑니다. 내부 관람은 되지 않습니다.`;
+            } else if (stopIdx === 7 && statusType === `ok`) {
+              noteText = `본관 물의 정원 → 지하 전시 → 별관 순으로 봅니다. 성인 15,000원.`;
+            } else if (stopIdx === 1 && statusType === `ok`) {
+              noteText += ctx.isWeekend ? `서울교육박물관은 17:00까지입니다.` : `서울교육박물관은 18:00까지입니다.`;
+            }
+          }
+        }
+
+        const visitEnd = cursor + stay;
+        items.push({
+          time: `${formatClock(cursor)}–${formatClock(visitEnd)}`,
+          title: `${stop.num}. ${stop.name}`,
+          statusType,
+          badgeText,
+          noteText
+        });
+        cursor = visitEnd;
+
+        const isLastInCourse = seqIdx === cfg.stopIndices.length - 1;
+        const lunchNow = appState.planner.includeLunch && cfg.lunch && stopIdx === 6;
+        if (lunchNow) {
+          const lunchEnd = cursor + 55;
+          items.push({
+            time: `${formatClock(cursor)}–${formatClock(lunchEnd)}`,
+            title: `삼청로 일대 점심 식사 (45분 + 이동·여유)`,
+            statusType: `ok`,
+            badgeText: ``,
+            noteText: `식당이 몰린 삼청로 구간입니다. 시간이 밀리면 10분 단위로 줄여 잡습니다.`
+          });
+          cursor = lunchEnd;
+        }
+
+        if (!isLastInCourse) {
+          const override = cfg.walkOverrides && cfg.walkOverrides[stopIdx];
+          const walk = lunchNow ? 0 : Math.max(2, Math.round((override || rule.walkNext) * walkMult));
+          if (walk > 0) cursor += walk;
+        }
+      });
+
+      return {
+        mode,
+        cfg,
+        items,
+        totalMins: cursor - startTotal,
+        endClock: formatClock(cursor),
+        closedCount,
+        warnCount
+      };
+    }
+
+    function getRelevantChecklistItems(ctx, statuses) {
+      const mode = COURSE_CONFIG[appState.planner.courseMode] ? appState.planner.courseMode : `full`;
+      const stopIndices = COURSE_CONFIG[mode].stopIndices;
+      return CHECKLIST_ITEMS.filter(item => {
+        if (item.id === `jd`) return stopIndices.includes(1) && statuses[1].open;
+        if (item.id === `museum`) return stopIndices.includes(7) && statuses[7].open;
+        if (item.id === `bunsa`) return stopIndices.includes(6);
+        if (item.id === `library`) return stopIndices.includes(10);
+        if (item.id === `lunch`) return Boolean(appState.planner.includeLunch) && COURSE_CONFIG[mode].lunch !== false;
+        return true;
+      });
+    }
+
+    function renderPlanner() {
+      const ctx = getDateContext();
+      const statuses = evaluateAllSites(ctx);
+      const schedule = computeDynamicSchedule(ctx, statuses);
+
+      const inpDate = document.getElementById(`inp-date`);
+      const inpTime = document.getElementById(`inp-start-time`);
+      const inpPace = document.getElementById(`inp-pace`);
+      const chkLunch = document.getElementById(`chk-lunch`);
+      const chkHoliday = document.getElementById(`chk-holiday`);
+      if (inpDate) inpDate.value = ctx.dateStr;
+      if (inpTime) inpTime.value = appState.planner.startTime;
+      if (inpPace) inpPace.value = appState.planner.pace;
+      if (chkLunch) chkLunch.checked = appState.planner.includeLunch;
+      if (chkHoliday) chkHoliday.checked = appState.planner.isHoliday;
+
+      [`full`, `nolit`, `light`].forEach(k => {
+        const btn = document.getElementById(`tab-${k}`);
+        if (btn) btn.classList.toggle(`is-selected`, k === schedule.mode);
+      });
+
+      const metaEl = document.getElementById(`date-meta-strip`);
+      if (metaEl) {
+        const badges = [
+          `<span class="badge">${ctx.day}요일</span>`,
+          `<span class="badge ${ctx.isWinter ? `badge-warn` : `badge-open`}">${ctx.isWinter ? `겨울철 (11–3월 · 17시 전후 어두워짐)` : `하절기 (4–10월)`}</span>`
+        ];
+        if (ctx.isFirstThirdWed) badges.push(`<span class="badge badge-closed">정독도서관 휴관일</span>`);
+        if (ctx.solarHolidayName) badges.push(`<span class="badge badge-closed">${ctx.solarHolidayName}</span>`);
+        else if (ctx.specialHoliday) badges.push(`<span class="badge badge-closed">명절·임시공휴일 적용</span>`);
+        metaEl.innerHTML = badges.join(``);
+      }
+
+      const activeIndices = schedule.cfg.stopIndices;
+      const openCount = activeIndices.filter(i => statuses[i].open).length;
+      const closedInCourse = activeIndices.length - openCount;
+      const drawerSummary = document.getElementById(`status-drawer-summary`);
+      if (drawerSummary) {
+        drawerSummary.textContent = closedInCourse > 0
+          ? `선택 코스 ${activeIndices.length}곳 중 ${openCount}곳 개관 · ${closedInCourse}곳 휴관 (상세 보기)`
+          : `선택 코스 ${activeIndices.length}곳 모두 개관 가능 (상세 표 보기)`;
+      }
+
+      const listEl = document.getElementById(`day-status-list`);
+      if (listEl) {
+        listEl.innerHTML = activeIndices.map(idx => {
+          const st = STOPS[idx];
+          const r = statuses[idx];
+          return `
+            <div class="status-row">
+              <div>
+                <div class="status-row-title">${idx + 1}. ${st.name}</div>
+                <div class="status-row-sub">${r.note}</div>
+              </div>
+              <span class="badge ${r.cls}">${r.badge}</span>
+            </div>
+          `;
+        }).join(``);
+      }
+
+      const advEl = document.getElementById(`day-advisory`);
+      if (advEl) {
+        advEl.className = `advisory-banner`;
+        const museumOut = schedule.mode === `full` || schedule.mode === `nolit`;
+        if ((ctx.isMon && museumOut) || schedule.closedCount >= 2) {
+          advEl.classList.add(`is-closed`);
+          advEl.innerHTML = `<strong>${ctx.dateStr}(${ctx.day}) 주의:</strong> 선택한 코스에 쉬는 곳이 있습니다. 미술관을 빼려면 ‘미술관·점심 제외’ 코스를, 요일을 바꾸려면 화·목·금·토·일을 고르세요.`;
+        } else if (schedule.warnCount > 0 || schedule.closedCount > 0) {
+          advEl.classList.add(`is-warn`);
+          advEl.innerHTML = `<strong>${ctx.dateStr}(${ctx.day}) ${appState.planner.startTime} 출발 기준:</strong> ${schedule.closedCount ? `휴관 ${schedule.closedCount}곳` : ``}${schedule.closedCount && schedule.warnCount ? ` · ` : ``}${schedule.warnCount ? `확인 필요 ${schedule.warnCount}곳` : ``}이 있습니다. 아래 시간표 배지를 확인하세요.`;
+        } else {
+          advEl.classList.add(`is-best`);
+          advEl.innerHTML = `<strong>${ctx.dateStr}(${ctx.day}) ${appState.planner.startTime} 출발 최적 조건:</strong> 선택한 ${activeIndices.length}곳 모두 개관 시간 안에 무리 없이 둘러볼 수 있습니다.`;
+        }
+      }
+
+      const descEl = document.getElementById(`course-desc`);
+      const durEl = document.getElementById(`course-total-duration`);
+      const listTimeline = document.getElementById(`course-timeline`);
+      if (descEl) descEl.textContent = schedule.cfg.desc;
+      if (durEl) {
+        const hrs = Math.floor(schedule.totalMins / 60);
+        const mins = schedule.totalMins % 60;
+        const durLabel = hrs > 0 ? (mins > 0 ? `약 ${hrs}시간 ${mins}분` : `약 ${hrs}시간`) : `${mins}분`;
+        durEl.textContent = `${durLabel} · ${schedule.endClock} 종료`;
+      }
+      if (listTimeline) {
+        listTimeline.innerHTML = schedule.items.map(s => {
+          const badgeHtml = s.badgeText
+            ? `<span class="timeline-badge is-${s.statusType}">${s.badgeText}</span>`
+            : ``;
+          const noteHtml = s.noteText ? `<div class="timeline-note">${s.noteText}</div>` : ``;
+          return `
+            <li class="timeline-item">
+              <span class="timeline-time">${s.time}</span> · <strong>${s.title}</strong>${badgeHtml}
+              ${noteHtml}
+            </li>
+          `;
+        }).join(``);
+      }
+
+      renderChecklist(ctx, statuses);
+    }
+
+    function toggleCheckItem(id, checked) {
+      appState.checklist[id] = Boolean(checked);
+      renderPlanner();
+      persistState();
+    }
+
+    function renderChecklist(ctxArg, statusesArg) {
+      const container = document.getElementById(`checklist-container`);
+      const countEl = document.getElementById(`checklist-count`);
+      if (!container) return;
+
+      const ctx = ctxArg || getDateContext();
+      const statuses = statusesArg || evaluateAllSites(ctx);
+      const relevant = getRelevantChecklistItems(ctx, statuses);
+
+      let doneCount = 0;
+      container.innerHTML = relevant.map(item => {
+        const done = Boolean(appState.checklist[item.id]);
+        if (done) doneCount += 1;
+        return `
+          <label class="check-item ${done ? `is-done` : ``}">
+            <input type="checkbox" ${done ? `checked` : ``} onchange="toggleCheckItem('${item.id}', this.checked)">
+            <span>${item.label}</span>
+          </label>
+        `;
+      }).join(``);
+      if (countEl) countEl.textContent = `${doneCount} / ${relevant.length} 확인`;
+    }
+
+    function buildTourPlanText() {
+      const ctx = getDateContext();
+      const statuses = evaluateAllSites(ctx);
+      const schedule = computeDynamicSchedule(ctx, statuses);
+      const relevant = getRelevantChecklistItems(ctx, statuses);
+      const visitedNames = appState.visitedStops.map(idx => STOPS[idx] ? STOPS[idx].name : ``).filter(Boolean);
+      const lines = [
+        `[삼청동 물길 11곳 — 내 조건 맞춤 답사 일정]`,
+        `방문 일시: ${ctx.dateStr} (${ctx.day}요일) · ${appState.planner.startTime} 출발 → ${schedule.endClock} 종료 예정`,
+        `선택 코스: ${schedule.cfg.name}${appState.planner.includeLunch ? ` · 점심 포함` : ``}`,
+        `계절/공휴일: ${ctx.isWinter ? `겨울철(11–3월)` : `하절기(4–10월)`}${ctx.solarHolidayName ? ` · ${ctx.solarHolidayName}` : ctx.specialHoliday ? ` · 명절·대체공휴일` : ``}`,
+        `답사 완료 (${visitedNames.length}/${STOPS.length}): ${visitedNames.length ? visitedNames.join(`, `) : `아직 없음`}`,
+        ``,
+        `[맞춤 타임라인]`,
+        ...schedule.items.map(s => `- ${s.time} | ${s.title}${s.badgeText ? ` [${s.badgeText}]` : ``}`),
+        ``,
+        `[오늘 확인할 준비사항]`,
+        ...relevant.map(c => `[${appState.checklist[c.id] ? `완료` : `미완`}] ${c.label}`)
+      ];
+      return lines.join(`\n`);
+    }
+
+    function exportTourPlan() {
+      const textContent = buildTourPlanText();
+      const fb = document.getElementById(`action-feedback`);
+      const filename = `samcheong-waterway-tour.txt`;
+
+      if (window.notebookAppApi && typeof window.notebookAppApi.triggerFileDownload === `function`) {
+        window.notebookAppApi.triggerFileDownload({
+          content: textContent,
+          contentType: `text/plain`,
+          encoding: `UTF-8`,
+          filename
+        });
+        if (fb) fb.textContent = `맞춤 일정 요약(.txt)을 내보냈습니다.`;
+        return;
+      }
+
+      try {
+        const blob = new Blob([`\uFEFF` + textContent], { type: `text/plain;charset=utf-8` });
+        const url = URL.createObjectURL(blob);
+        const link = document.createElement(`a`);
+        link.href = url;
+        link.download = filename;
+        document.body.appendChild(link);
+        link.click();
+        document.body.removeChild(link);
+        setTimeout(() => URL.revokeObjectURL(url), 1000);
+        if (fb) fb.textContent = `맞춤 일정 요약(.txt)을 저장했습니다. (뷰어 제한 시 ‘일정 복사’ 이용)`;
+      } catch (e) {
+        if (fb) fb.textContent = `이 뷰어에서는 파일 저장이 제한되어 있습니다. ‘일정 복사’를 눌러 주세요.`;
+      }
+    }
+
+    async function copyTourPlan() {
+      const textContent = buildTourPlanText();
+      const fb = document.getElementById(`action-feedback`);
+      try {
+        if (navigator.clipboard && typeof navigator.clipboard.writeText === `function`) {
+          await navigator.clipboard.writeText(textContent);
+          if (fb) fb.textContent = `맞춤 일정을 클립보드에 복사했습니다. 카톡이나 메모장에 붙여넣으세요.`;
+          return;
+        }
+      } catch (e) {
+        // Fallback to textarea selection below
+      }
+      try {
+        const ta = document.createElement(`textarea`);
+        ta.value = textContent;
+        ta.setAttribute(`readonly`, ``);
+        ta.style.position = `fixed`;
+        ta.style.left = `-9999px`;
+        document.body.appendChild(ta);
+        ta.select();
+        const ok = document.execCommand(`copy`);
+        document.body.removeChild(ta);
+        if (fb) {
+          fb.textContent = ok
+            ? `맞춤 일정을 클립보드에 복사했습니다. 카톡이나 메모장에 붙여넣으세요.`
+            : `자동 복사가 제한되었습니다. 화면을 길게 눌러 복사해 주세요.`;
+        }
+      } catch (e) {
+        if (fb) fb.textContent = `복사 기능을 지원하지 않는 뷰어입니다.`;
+      }
+    }
+
+    function handleResetState(btn) {
+      const fb = document.getElementById(`action-feedback`);
+      if (btn.dataset.armed !== `true`) {
+        btn.dataset.armed = `true`;
+        btn.textContent = `한 번 더 누르면 초기화`;
+        if (fb) fb.textContent = `방문 기록과 체크리스트를 모두 지우려면 4초 안에 다시 누르세요.`;
+        if (resetTimerId) clearTimeout(resetTimerId);
+        resetTimerId = setTimeout(() => {
+          btn.dataset.armed = `false`;
+          btn.textContent = `초기화`;
+          if (fb && fb.textContent.includes(`4초 안에`)) fb.textContent = ``;
+        }, 4000);
+        return;
+      }
+      if (resetTimerId) {
+        clearTimeout(resetTimerId);
+        resetTimerId = null;
+      }
+      btn.dataset.armed = `false`;
+      btn.textContent = `초기화`;
+      appState = JSON.parse(JSON.stringify(DEFAULT_STATE));
+      renderPlanner();
+      renderStepVisitedStates();
+      applyMobileMapState();
+      renderGraphic(activeStepIndex);
+      updateProgressSummary();
+      persistState();
+      if (fb) fb.textContent = `모든 답사 기록과 체크리스트를 초기화했습니다.`;
+    }
+
+    // ═══ ROUTE STEPS & GRAPHIC BUILD ═══
+    function buildStopLinks(s) {
+      return [
+        `<a class="btn btn-sm btn-walk" href="${buildExternalLink(`google-walk`, s.mapQuery)}" target="_blank" rel="noopener noreferrer">${iconSvg(`navigation`, 14)}<span>도보 길찾기</span></a>`,
+        `<a class="btn btn-sm btn-map" href="${buildExternalLink(`naver-search`, s.mapQuery)}" target="_blank" rel="noopener noreferrer">${iconSvg(`mapPin`, 14)}<span>네이버 지도</span></a>`,
+        `<a class="btn btn-sm btn-map" href="${buildExternalLink(`kakao-search`, s.mapQuery)}" target="_blank" rel="noopener noreferrer">${iconSvg(`mapPin`, 14)}<span>카카오맵</span></a>`
+      ].join(``);
+    }
+
+    function buildSteps() {
+      const stepsEl = document.getElementById(`steps`);
+      if (!stepsEl) return;
+
+      stepsEl.innerHTML = STOPS.map((s, i) => {
+        const nextDest = i < STOPS.length - 1 ? STOPS[i + 1].mapQuery : START_NODE.mapQuery;
+        const legWalkUrl = buildExternalLink(`google-walk`, nextDest, null, { origin: s.mapQuery });
+        const legLabel = i < STOPS.length - 1 ? `이 구간 길찾기` : `안국역으로 하산`;
+
+        return `
+        <article class="step" id="stop-${i + 1}" data-step="${i}">
+          <div class="step-card">
+            <div class="step-meta-bar">
+              <span class="badge badge-seal">STOP ${s.num} / ${String(STOPS.length).padStart(2, `0`)} · ${s.badge}</span>
+              <button type="button" class="btn btn-sm btn-secondary" id="visit-btn-${i}" onclick="toggleStopVisited(${i})">
+                ${iconSvg(`check`, 14)}
+                <span>방문 완료 표시</span>
+              </button>
+            </div>
+
+            <h3 class="step-title">${s.name}</h3>
+            <div class="step-subtitle">${s.subtitle}</div>
+
+            <div class="info-grid">
+              <div class="info-cell"><span>주소</span><strong>${s.address}</strong></div>
+              <div class="info-cell"><span>개관 시간</span><strong>${s.hours}</strong></div>
+              <div class="info-cell"><span>휴관일</span><strong>${s.closed}</strong></div>
+              <div class="info-cell"><span>관람·소요</span><strong>${s.fee} · ${s.duration}</strong></div>
+              <div class="info-cell"><span>접근</span><strong>${s.transit}</strong></div>
+            </div>
+
+            <div class="nav-actions-bar" aria-label="${s.name} 지도 및 길찾기">
+              ${buildStopLinks(s)}
+            </div>
+
+            <blockquote class="intro-quote">“${s.quote}”</blockquote>
+
+            <div class="points-list">
+              ${s.points.map(p => `
+                <div class="point-item">
+                  <h4>${p.title}</h4>
+                  <p>${p.body}</p>
+                </div>
+              `).join(``)}
+            </div>
+
+            <div class="field-boxes">
+              <div class="photo-box">
+                <div class="photo-box-title">
+                  ${iconSvg(`camera`, 14)}
+                  <span>현장 관찰 · 사진 포인트</span>
+                </div>
+                <ul>
+                  ${s.photoPoints.map(pt => `<li>${pt}</li>`).join(``)}
+                </ul>
+              </div>
+              <div class="caution-box">
+                <div class="caution-box-title">
+                  ${iconSvg(`alertTriangle`, 14)}
+                  <span>해설할 때 조심할 것</span>
+                </div>
+                <ul>
+                  ${s.cautions.map(c => `<li>${c}</li>`).join(``)}
+                </ul>
+              </div>
+            </div>
+
+            <div class="next-leg-bar">
+              <div class="next-leg-text">
+                <strong>${i < STOPS.length - 1 ? `다음 지점으로 (${s.nextTime})` : `마무리 (${s.nextTime})`}:</strong> ${s.nextLeg}
+              </div>
+              <div style="display:flex; flex-wrap:wrap; gap:6px;">
+                <a class="btn btn-sm btn-map" href="${legWalkUrl}" target="_blank" rel="noopener noreferrer">
+                  ${iconSvg(`navigation`, 14)}
+                  <span>${legLabel}</span>
+                </a>
+                ${i < STOPS.length - 1 ? `
+                  <button type="button" class="btn btn-sm btn-ghost" onclick="scrollToStop(${i + 1})">
+                    <span>다음 지점 보기</span>
+                    ${iconSvg(`arrowDown`, 14)}
+                  </button>
+                ` : `
+                  <button type="button" class="btn btn-sm btn-ghost" onclick="scrollToElement('overview-table')">
+                    <span>요약표·수칙 보기</span>
+                    ${iconSvg(`arrowDown`, 14)}
+                  </button>
+                `}
+              </div>
+            </div>
+          </div>
+        </article>
+      `;
+      }).join(``);
+    }
+
+    function buildSummaryTable() {
+      const tbody = document.getElementById(`summary-table-body`);
+      if (!tbody) return;
+      tbody.innerHTML = STOPS.map((s) => `
+        <tr>
+          <td data-label="순서" style="font-family:var(--font-label); font-weight:600;">${s.num}</td>
+          <td data-label="지점"><strong>${s.name}</strong><br><span style="font-size:0.8rem; color:var(--on-surface-variant);">${s.badge}</span></td>
+          <td data-label="주소">${s.address}</td>
+          <td data-label="관람 시간">${s.duration}</td>
+          <td data-label="이동">${s.legShort}</td>
+          <td data-label="운영 핵심">${s.keyOps}</td>
+        </tr>
+      `).join(``);
+    }
+
+    // ═══ MAP PROJECTION (실제 좌표의 상대 위치 · 거리·방향은 도식) ═══
+    const MAP = { W: 560, H: 350, padX: 44, padY: 46, padR: 64, padB: 34 };
+    let mapBox = null;
+
+    function computeMapBox() {
+      const pts = STOPS.map(s => [s.lat, s.lng])
+        .concat([[START_NODE.lat, START_NODE.lng]])
+        .concat(STREAM);
+      const lats = pts.map(p => p[0]);
+      const lngs = pts.map(p => p[1]);
+      mapBox = {
+        minLat: Math.min(...lats) - 0.0004,
+        maxLat: Math.max(...lats) + 0.0004,
+        minLng: Math.min(...lngs) - 0.0004,
+        maxLng: Math.max(...lngs) + 0.0004
+      };
+      return mapBox;
+    }
+
+    function proj(lat, lng) {
+      const b = mapBox || computeMapBox();
+      const x = MAP.padX + ((lng - b.minLng) / (b.maxLng - b.minLng)) * (MAP.W - MAP.padX - MAP.padR);
+      const y = MAP.padY + ((b.maxLat - lat) / (b.maxLat - b.minLat)) * (MAP.H - MAP.padY - MAP.padB);
+      return [x, y];
+    }
+
+    // 가까이 붙은 8·9·10 지점을 읽기 쉽게 조금씩 밀어 놓는다
+    const NUDGE = { 7: [2, 22], 8: [34, 2], 9: [-6, -22] };
+    let nodePts = [];
+
+    function buildGraphic() {
+      computeMapBox();
+
+      const jumpEl = document.getElementById(`map-jump-buttons`);
+      if (jumpEl) {
+        jumpEl.innerHTML = STOPS.map((s, i) => `
+          <button type="button" class="jump-dot" id="jump-dot-${i}" onclick="scrollToStop(${i})" title="${s.name}">${s.num}</button>
+        `).join(``);
+      }
+
+      const gridG = document.getElementById(`svg-grid`);
+      const ctxG = document.getElementById(`svg-context`);
+      const pathG = document.getElementById(`svg-paths`);
+      const nodesG = document.getElementById(`svg-nodes`);
+      if (!gridG || !ctxG || !pathG || !nodesG) return;
+
+      let gridHtml = ``;
+      for (let x = 40; x < MAP.W; x += 40) {
+        gridHtml += `<line x1="${x}" y1="0" x2="${x}" y2="${MAP.H}" stroke="var(--outline-variant)" stroke-width="0.6" stroke-opacity="0.55" />`;
+      }
+      for (let y = 40; y < MAP.H; y += 40) {
+        gridHtml += `<line x1="0" y1="${y}" x2="${MAP.W}" y2="${y}" stroke="var(--outline-variant)" stroke-width="0.6" stroke-opacity="0.55" />`;
+      }
+      gridG.innerHTML = gridHtml;
+
+      const streamPts = STREAM.map(p => proj(p[0], p[1]));
+      const streamD = streamPts.map((p, i) => `${i === 0 ? `M` : `L`} ${p[0].toFixed(1)} ${p[1].toFixed(1)}`).join(` `);
+      const north = proj(LANDMARK_NORTH.lat, LANDMARK_NORTH.lng);
+      const startPt = proj(START_NODE.lat, START_NODE.lng);
+
+      ctxG.innerHTML = `
+        <text x="22" y="26" font-family="var(--font-label)" font-size="10.5" fill="var(--on-surface-variant)">N ↑ · 개략 도보 노선도 (실제 약 4.3km · 거리·방향은 도식)</text>
+        <path d="${streamD}" fill="none" stroke="var(--water, #2f7f9e)" stroke-width="8" stroke-linecap="round" stroke-linejoin="round" opacity="0.14" />
+        <path d="${streamD}" fill="none" stroke="var(--water, #2f7f9e)" stroke-width="1.6" stroke-dasharray="4 4" opacity="0.85" />
+        <text x="${streamPts[1][0] + 8}" y="${streamPts[1][1] - 8}" font-family="var(--font-label)" font-size="10" fill="var(--water, #2f7f9e)">옛 삼청동천 물길</text>
+        <text x="${north[0]}" y="${north[1] - 6}" text-anchor="middle" font-family="var(--font-label)" font-size="10.5" fill="var(--on-surface-variant)">북악산</text>
+        <text x="${startPt[0] + 8}" y="${startPt[1] + 16}" font-family="var(--font-label)" font-size="10" fill="var(--on-surface-variant)">안국역 2번 출구</text>
+        <g>
+          <line x1="26" y1="${MAP.H - 18}" x2="46" y2="${MAP.H - 18}" stroke="var(--water, #2f7f9e)" stroke-width="1.6" stroke-dasharray="4 4" />
+          <text x="52" y="${MAP.H - 14}" font-family="var(--font-label)" font-size="9.5" fill="var(--on-surface-variant)">옛 물길</text>
+          <line x1="110" y1="${MAP.H - 18}" x2="130" y2="${MAP.H - 18}" stroke="var(--secondary)" stroke-width="3" />
+          <text x="136" y="${MAP.H - 14}" font-family="var(--font-label)" font-size="9.5" fill="var(--on-surface-variant)">걷는 동선</text>
+          <line x1="206" y1="${MAP.H - 18}" x2="226" y2="${MAP.H - 18}" stroke="var(--data-4)" stroke-width="2" stroke-dasharray="4 4" />
+          <text x="232" y="${MAP.H - 14}" font-family="var(--font-label)" font-size="9.5" fill="var(--on-surface-variant)">하산</text>
+        </g>
+      `;
+
+      nodePts = STOPS.map(s => {
+        const [x, y] = proj(s.lat, s.lng);
+        const n = NUDGE[s.id - 1] || [0, 0];
+        return [x + n[0], y + n[1]];
+      });
+
+      const allPts = [[startPt[0], startPt[1]], ...nodePts];
+      let pathsHtml = `<polyline points="${allPts.map(p => p.map(v => v.toFixed(1)).join(`,`)).join(` `)}" fill="none" stroke="var(--data-context)" stroke-width="2.5" stroke-dasharray="5 5" />`;
+      for (let i = 0; i < nodePts.length - 1; i++) {
+        const a = nodePts[i];
+        const b = nodePts[i + 1];
+        pathsHtml += `<line id="seg-${i}" x1="${a[0].toFixed(1)}" y1="${a[1].toFixed(1)}" x2="${b[0].toFixed(1)}" y2="${b[1].toFixed(1)}" stroke="var(--secondary)" stroke-width="3" stroke-linecap="round" opacity="0" />`;
+      }
+      const lastPt = nodePts[nodePts.length - 1];
+      pathsHtml += `<line id="seg-return" x1="${lastPt[0].toFixed(1)}" y1="${lastPt[1].toFixed(1)}" x2="${startPt[0].toFixed(1)}" y2="${startPt[1].toFixed(1)}" stroke="var(--data-4)" stroke-width="2" stroke-dasharray="4 4" opacity="0.55" />`;
+      pathsHtml += `<rect id="leg-badge-bg" x="0" y="0" width="64" height="16" rx="2" fill="var(--surface-paper)" stroke="var(--tertiary)" stroke-width="0.9" opacity="0" />`;
+      pathsHtml += `<text id="leg-badge-text" x="0" y="0" font-family="var(--font-label)" font-size="10" font-weight="600" fill="var(--tertiary)" text-anchor="middle"></text>`;
+      pathsHtml += `<text x="${(lastPt[0] + startPt[0]) / 2 + 8}" y="${(lastPt[1] + startPt[1]) / 2}" font-family="var(--font-label)" font-size="9.5" fill="var(--data-4)">하산</text>`;
+      pathG.innerHTML = pathsHtml;
+
+      let nodesHtml = STOPS.map((s, i) => {
+        const [cx, cy] = nodePts[i];
+        const [dx, dy, anchor] = s.label || [14, 4, `start`];
+        return `
+          <g class="svg-node" aria-hidden="true">
+            <circle id="pulse-ring-${i}" cx="${cx.toFixed(1)}" cy="${cy.toFixed(1)}" r="16" fill="none" stroke="var(--tertiary)" stroke-width="1.5" opacity="0" />
+            <circle id="node-circle-${i}" class="node-ring" cx="${cx.toFixed(1)}" cy="${cy.toFixed(1)}" r="11" fill="var(--surface-paper)" stroke="var(--on-surface)" stroke-width="2" />
+            <text id="node-num-${i}" x="${cx.toFixed(1)}" y="${(cy + 3.5).toFixed(1)}" text-anchor="middle" font-family="var(--font-label)" font-size="10" font-weight="600" fill="var(--on-surface)">${i + 1}</text>
+            <text id="node-label-${i}" x="${(cx + dx).toFixed(1)}" y="${(cy + dy).toFixed(1)}" text-anchor="${anchor}" font-family="var(--font-body)" font-size="11.5" font-weight="600" fill="var(--on-surface)">${s.short}</text>
+          </g>
+        `;
+      }).join(``);
+
+      nodesHtml += `
+        <g>
+          <rect x="${(startPt[0] - 5).toFixed(1)}" y="${(startPt[1] - 5).toFixed(1)}" width="10" height="10" fill="var(--surface-container)" stroke="var(--data-4)" stroke-width="1.5" />
+        </g>
+      `;
+      nodesG.innerHTML = nodesHtml;
+
+      const elevSvg = document.getElementById(`elevation-svg`);
+      if (elevSvg) {
+        const xs = elevXs();
+        const ys = [...STOPS.map(s => 50 - (s.elev - 20) * 0.32), 50 - (START_NODE.elev - 20) * 0.32];
+        const elevVals = [...STOPS.map(s => s.elev), START_NODE.elev];
+        const polyPts = xs.map((x, idx) => `${x},${(50 - (elevVals[idx] - 20) * 0.32).toFixed(1)}`).join(` `);
+        const areaPts = `${xs[0]},52 ${polyPts} ${xs[xs.length - 1]},52`;
+        elevSvg.innerHTML = `
+          <polygon points="${areaPts}" fill="var(--surface-container)" />
+          <polyline points="${polyPts}" fill="none" stroke="var(--secondary)" stroke-width="2" />
+          ${xs.map((x, idx) => `
+            <circle id="elev-dot-${idx}" cx="${x}" cy="${(50 - (elevVals[idx] - 20) * 0.32).toFixed(1)}" r="${idx < STOPS.length ? 4 : 3}" fill="${idx < STOPS.length ? `var(--surface-paper)` : `var(--data-4)`}" stroke="${idx < STOPS.length ? `var(--secondary)` : `var(--data-4)`}" stroke-width="1.5" />
+          `).join(``)}
+          <circle id="elev-active" cx="${xs[0]}" cy="${ys[0].toFixed(1)}" r="6" fill="var(--tertiary)" stroke="var(--surface-paper)" stroke-width="2" />
+        `;
+      }
+    }
+
+    function elevXs() {
+      const n = STOPS.length + 1;
+      return Array.from({ length: n }, (_, k) => Math.round(35 + (490 * k) / (n - 1)));
+    }
+
+    function renderGraphic(index) {
+      activeStepIndex = index;
+      const stop = STOPS[index];
+      if (!stop) return;
+
+      const idxEl = document.getElementById(`pinned-index-label`);
+      const titleEl = document.getElementById(`pinned-stop-title`);
+      const photoEl = document.getElementById(`pinned-photo-text`);
+      const legNoteEl = document.getElementById(`pinned-leg-note`);
+
+      if (idxEl) idxEl.textContent = `STOP ${stop.num} / ${String(STOPS.length).padStart(2, `0`)} · ${stop.badge}`;
+      if (titleEl) titleEl.textContent = stop.name;
+      if (photoEl) photoEl.textContent = stop.photoPoints[0];
+
+      const legLabels = [
+        `출발점 · 안국역에서 도보 9분`,
+        `완만한 오르막 · 감고당길 8분`,
+        `삼청로 내리막 · 7분`,
+        `골목길 · 팔판길 4분`,
+        `삼청로 · 병풍바위 6분`,
+        `계단 · 돌계단길 4분`,
+        `오르막 · 번사창 4분`,
+        `미술관 · 점심 뒤 55분 구간`,
+        `골목 물길 · 4분`,
+        `물길 위 · 2분`,
+        `공원 · 하산 10분`
+      ];
+      if (legNoteEl) legNoteEl.textContent = legLabels[index] || ``;
+
+      for (let i = 0; i < STOPS.length - 1; i++) {
+        const seg = document.getElementById(`seg-${i}`);
+        if (!seg) continue;
+        if (i < index) {
+          seg.setAttribute(`opacity`, `1`);
+          seg.setAttribute(`stroke`, i === index - 1 ? `var(--tertiary)` : `var(--secondary)`);
+        } else {
+          seg.setAttribute(`opacity`, `0`);
+        }
+      }
+
+      const legBadge = document.getElementById(`leg-badge-text`);
+      const legBg = document.getElementById(`leg-badge-bg`);
+      if (legBadge && legBg) {
+        if (index > 0 && nodePts[index - 1] && nodePts[index]) {
+          const a = nodePts[index - 1];
+          const b = nodePts[index];
+          const bx = (a[0] + b[0]) / 2;
+          const by = (a[1] + b[1]) / 2 - 4;
+          const shortLeg = [`9분 ↗`, `8분 ↗`, `7분 ↘`, `4분 ↗`, `6분 ↗`, `4분 ↗`, `4분 ↗`, `55분 →`, `2분 ↗`, `10분 ↗`];
+          legBadge.setAttribute(`x`, bx.toFixed(1));
+          legBadge.setAttribute(`y`, by.toFixed(1));
+          legBadge.textContent = shortLeg[index - 1] || ``;
+          legBg.setAttribute(`x`, (bx - 26).toFixed(1));
+          legBg.setAttribute(`y`, (by - 12).toFixed(1));
+          legBg.setAttribute(`opacity`, `0.95`);
+        } else {
+          legBadge.textContent = ``;
+          legBg.setAttribute(`opacity`, `0`);
+        }
+      }
+
+      STOPS.forEach((s, i) => {
+        const circle = document.getElementById(`node-circle-${i}`);
+        const num = document.getElementById(`node-num-${i}`);
+        const ring = document.getElementById(`pulse-ring-${i}`);
+        const label = document.getElementById(`node-label-${i}`);
+        const jump = document.getElementById(`jump-dot-${i}`);
+        const isActive = i === index;
+        const isPast = i < index;
+        const isVisited = appState.visitedStops.includes(i);
+
+        if (circle && num && ring && label) {
+          if (isActive) {
+            circle.setAttribute(`fill`, `var(--tertiary)`);
+            circle.setAttribute(`stroke`, `var(--tertiary)`);
+            num.setAttribute(`fill`, `var(--on-primary)`);
+            ring.setAttribute(`opacity`, `0.85`);
+            label.setAttribute(`fill`, `var(--tertiary)`);
+          } else if (isVisited || isPast) {
+            circle.setAttribute(`fill`, `var(--secondary)`);
+            circle.setAttribute(`stroke`, `var(--secondary)`);
+            num.setAttribute(`fill`, `var(--on-primary)`);
+            ring.setAttribute(`opacity`, `0`);
+            label.setAttribute(`fill`, `var(--on-surface)`);
+          } else {
+            circle.setAttribute(`fill`, `var(--surface-paper)`);
+            circle.setAttribute(`stroke`, `var(--on-surface)`);
+            num.setAttribute(`fill`, `var(--on-surface)`);
+            ring.setAttribute(`opacity`, `0`);
+            label.setAttribute(`fill`, `var(--on-surface-variant)`);
+          }
+        }
+        if (jump) {
+          jump.classList.toggle(`is-active`, isActive);
+          jump.classList.toggle(`is-visited`, isVisited);
+        }
+      });
+
+      const xs = elevXs();
+      const elevActive = document.getElementById(`elev-active`);
+      if (elevActive) {
+        elevActive.setAttribute(`cx`, xs[index]);
+        elevActive.setAttribute(`cy`, (50 - (stop.elev - 20) * 0.32).toFixed(1));
+      }
+    }
+
+    function toggleStopVisited(index) {
+      const pos = appState.visitedStops.indexOf(index);
+      if (pos === -1) {
+        appState.visitedStops.push(index);
+      } else {
+        appState.visitedStops.splice(pos, 1);
+      }
+      renderStepVisitedStates();
+      renderGraphic(activeStepIndex);
+      updateProgressSummary();
+      persistState();
+    }
+
+    function renderStepVisitedStates() {
+      STOPS.forEach((s, i) => {
+        const btn = document.getElementById(`visit-btn-${i}`);
+        if (!btn) return;
+        const visited = appState.visitedStops.includes(i);
+        btn.classList.toggle(`is-selected`, visited);
+        btn.setAttribute(`aria-pressed`, visited ? `true` : `false`);
+        const span = btn.querySelector(`span`);
+        if (span) span.textContent = visited ? `답사 완료` : `방문 완료 표시`;
+      });
+    }
+
+    function syncStickyOffset() {
+      const graphic = document.getElementById(`scrolly-graphic`);
+      if (!graphic) return;
+      if (window.innerWidth <= 820) {
+        const h = graphic.getBoundingClientRect().height || 64;
+        document.documentElement.style.setProperty(`--sticky-offset`, `${Math.ceil(h + 12)}px`);
+      } else {
+        document.documentElement.style.setProperty(`--sticky-offset`, `16px`);
+      }
+    }
+
+    function applyMobileMapState() {
+      const graphic = document.getElementById(`scrolly-graphic`);
+      const toggleBtn = document.getElementById(`map-toggle-btn`);
+      if (!graphic || !toggleBtn) return;
+      const collapsed = Boolean(appState.mobileMapCollapsed);
+      graphic.classList.toggle(`is-collapsed`, collapsed);
+      toggleBtn.setAttribute(`aria-expanded`, collapsed ? `false` : `true`);
+      toggleBtn.textContent = collapsed ? `지도 펼치기` : `지도 접기`;
+      requestAnimationFrame(syncStickyOffset);
+    }
+
+    function toggleMobileMap() {
+      appState.mobileMapCollapsed = !appState.mobileMapCollapsed;
+      applyMobileMapState();
+      persistState();
+    }
+
+    function activateStep(i) {
+      const nodes = document.querySelectorAll(`.scrolly .step`);
+      nodes.forEach(n => n.classList.remove(`is-active`));
+      if (nodes[i]) nodes[i].classList.add(`is-active`);
+      renderGraphic(i);
+    }
+
+    function scrollToStop(index) {
+      syncStickyOffset();
+      activateStep(index);
+      const target = document.getElementById(`stop-${index + 1}`);
+      if (target) {
+        target.scrollIntoView({ behavior: `smooth`, block: `start` });
+      }
+    }
+
+    function scrollToElement(id) {
+      const el = document.getElementById(id);
+      if (el) el.scrollIntoView({ behavior: `smooth`, block: `start` });
+    }
+
+    // ═══ INITIALIZATION & NATIVE SCROLLYTELLING ENGINE ═══
+    async function initApp() {
+      applySavedState(safeStorageGet());
+      if (window.notebookAppApi && typeof window.notebookAppApi.getAppState === `function`) {
+        try {
+          applySavedState(await window.notebookAppApi.getAppState());
+        } catch (e) {
+          // Proceed with local/default state
+        }
+      }
+
+      buildSteps();
+      buildSummaryTable();
+      buildGraphic();
+      renderPlanner();
+      renderStepVisitedStates();
+      updateProgressSummary();
+      applyMobileMapState();
+      activateStep(0);
+      syncStickyOffset();
+
+      const nodes = Array.from(document.querySelectorAll(`.scrolly .step`));
+      let observer = null;
+
+      function setupObserver() {
+        if (observer) observer.disconnect();
+        if (`IntersectionObserver` in window) {
+          const isMobile = window.innerWidth <= 820;
+          const rootMargin = isMobile ? `-35% 0px -45% 0px` : `-42% 0px -42% 0px`;
+          observer = new IntersectionObserver((entries) => {
+            entries.forEach(entry => {
+              if (entry.isIntersecting) {
+                activateStep(Number(entry.target.dataset.step));
+              }
+            });
+          }, { rootMargin, threshold: 0 });
+          nodes.forEach(n => observer.observe(n));
+        } else {
+          const onScrollFallback = () => {
+            const pivot = window.innerHeight * 0.45;
+            let bestIdx = 0;
+            let bestDist = Infinity;
+            nodes.forEach((n, idx) => {
+              const rect = n.getBoundingClientRect();
+              const dist = Math.abs(rect.top - pivot);
+              if (dist < bestDist) {
+                bestDist = dist;
+                bestIdx = idx;
+              }
+            });
+            activateStep(bestIdx);
+          };
+          window.addEventListener(`scroll`, onScrollFallback, { passive: true });
+        }
+      }
+
+      setupObserver();
+      window.addEventListener(`resize`, () => {
+        syncStickyOffset();
+        setupObserver();
+      });
+
+      if (window.notebookAppApi && typeof window.notebookAppApi.notifyAppReady === `function`) {
+        window.notebookAppApi.notifyAppReady();
+      }
+    }
+
+    initApp();
+  </script>
+</body></html>
