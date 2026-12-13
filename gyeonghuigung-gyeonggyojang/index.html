@@ -1218,7 +1218,8 @@
         scroll-behavior: auto !important;
       }
     }
-  </style>
+  .stop-photo{margin:12px 0 14px}.stop-photo img{display:block;width:100%;max-height:52vh;object-fit:cover;border-radius:12px;background:#eee}.stop-photo figcaption{font-size:12.5px;color:#777;margin-top:4px;line-height:1.4}.stop-photo figcaption a{color:#777}
+</style>
 </head>
 <body>
   <div class="wrap">
@@ -1604,6 +1605,7 @@
 
   <script>
     // ═══ DATA: 7 STOPS + RETURN LEG ═══
+    const PHOTOS={"0": {"f": "img/0.webp", "c": "travel oriented (Flickr), 2013", "l": "CC BY-SA 2.0", "u": "https://commons.wikimedia.org/wiki/File:Heunghwamun.jpg"}, "1": {"f": "img/1.webp", "c": "Provenancesonde, 2025", "l": "CC0 1.0", "u": "https://commons.wikimedia.org/wiki/File:Seoul_Weather_Station.jpg"}, "2": {"f": "img/2.webp", "c": "Ryuch, 2010", "l": "CC BY-SA 3.0", "u": "https://commons.wikimedia.org/wiki/File:Hong_Nanpa%27s_house.JPG"}, "5": {"f": "img/5.webp", "c": "Grapesurgeon, 2026", "l": "CC BY-SA 4.0", "u": "https://commons.wikimedia.org/wiki/File:Dilkusha_House_Seoul_04.jpg"}, "6": {"f": "img/6.webp", "c": "S. W. Moon, 2009", "l": "CC BY 3.0", "u": "https://commons.wikimedia.org/wiki/File:%EA%B2%BD%EA%B5%90%EC%9E%A5.jpg"}};
     const STOPS = [
       {
         id: `stop-1`,
@@ -2813,6 +2815,7 @@
 
             <h3 class="step-title">${s.name}</h3>
             <div class="step-subtitle">${s.subtitle}</div>
+            ${PHOTOS[i]?`<figure class="stop-photo"><img src="${PHOTOS[i].f}" alt="${s.name}" loading="lazy"><figcaption><a href="${PHOTOS[i].u}" target="_blank" rel="noopener">${PHOTOS[i].c}</a> · ${PHOTOS[i].l}</figcaption></figure>`:``}
 
             <div class="info-grid">
               <div class="info-cell"><span>주소</span><strong>${s.address}</strong></div>

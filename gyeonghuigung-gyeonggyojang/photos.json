@@ -1,0 +1,52 @@
+[
+  {
+    "id": 0,
+    "file": "img/0.webp",
+    "credit": "travel oriented (Flickr), 2013",
+    "license": "CC BY-SA 2.0",
+    "page": "https://commons.wikimedia.org/wiki/File:Heunghwamun.jpg",
+    "note": "흥화문 (경희궁 정문, 현 위치)"
+  },
+  {
+    "id": 1,
+    "file": "img/1.webp",
+    "credit": "Provenancesonde, 2025",
+    "license": "CC0 1.0",
+    "page": "https://commons.wikimedia.org/wiki/File:Seoul_Weather_Station.jpg",
+    "note": "송월동 옛 서울기상관측소 본관 (현 국립기상박물관)"
+  },
+  {
+    "id": 2,
+    "file": "img/2.webp",
+    "credit": "Ryuch, 2010",
+    "license": "CC BY-SA 3.0",
+    "page": "https://commons.wikimedia.org/wiki/File:Hong_Nanpa%27s_house.JPG",
+    "note": "홍파동 홍난파 가옥 정면, 흉상 포함"
+  },
+  {
+    "id": 3,
+    "file": null,
+    "reason": "Wikimedia Commons·서울연구데이터서비스에서 홍파동 1-33 담장 골목을 특정해 보여주는 자유이용 사진을 찾지 못함 (인근 인왕산·한양도성 원경 사진만 있음)"
+  },
+  {
+    "id": 4,
+    "file": null,
+    "reason": "이회영기념관(종로구 사직로6길 15, 사직동 '묵은집', 2024-07-17 임시개관·2024-09-11 정식개관) 건물을 보여주는 CC/공공누리 1유형 사진을 Commons·서울연구데이터서비스에서 찾지 못함 (인물 초상만 있음)"
+  },
+  {
+    "id": 5,
+    "file": "img/5.webp",
+    "credit": "Grapesurgeon, 2026",
+    "license": "CC BY-SA 4.0",
+    "page": "https://commons.wikimedia.org/wiki/File:Dilkusha_House_Seoul_04.jpg",
+    "note": "딜쿠샤 외관(베란다 쪽). 행촌동 은행나무는 사진에 나오지 않음"
+  },
+  {
+    "id": 6,
+    "file": "img/6.webp",
+    "credit": "S. W. Moon, 2009",
+    "license": "CC BY 3.0",
+    "page": "https://commons.wikimedia.org/wiki/File:%EA%B2%BD%EA%B5%90%EC%9E%A5.jpg",
+    "note": "경교장 정면, 뒤로 강북삼성병원 건물"
+  }
+]
