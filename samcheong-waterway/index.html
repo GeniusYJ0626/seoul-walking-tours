@@ -62,6 +62,9 @@ h2{font-size:21px;margin:28px 4px 10px}
 .route .stop .go{flex:0 0 auto;font-size:14.5px;color:#fff;background:#1d5fa8;border-radius:999px;padding:5px 11px;white-space:nowrap}
 .route .stop:active{background:#e6eef9}
 .hint{margin:-4px 4px 10px;color:#1d5fa8;font-weight:700;font-size:16px}
+.sheettop{position:sticky;top:-20px;z-index:5;display:flex;justify-content:flex-end;margin:-20px -20px 4px;padding:10px 12px;background:var(--bg);border-radius:18px 18px 0 0}
+.x2{font:inherit;font-size:16px;font-weight:700;padding:8px 16px;border-radius:999px;border:1px solid var(--line);background:#fff;color:var(--ink)}
+.closebig{display:block;width:100%;margin-top:22px;font:inherit;font-size:17px;font-weight:700;padding:14px;border-radius:12px;border:0;background:var(--accent);color:#fff}
 </style>
 </head>
 <body>
@@ -149,7 +152,7 @@ function ul(a){return a&&a.length?'<ul>'+a.map(x=>`<li>${h(x)}</li>`).join('')+'
 function ps(a){return a&&a.length?a.map(x=>`<p>${h(x)}</p>`).join(''):''}
 function openSheet(id){
   const p=P[id];const on=sel.has(id);
-  document.getElementById('sheetin').innerHTML=`<button class="x" aria-label="닫기" onclick="closeSheet()">×</button>
+  document.getElementById('sheetin').innerHTML=`<div class="sheettop"><button class="x2" onclick="closeSheet()">✕ 닫기</button></div>
   <h3>${h(p.name)}</h3><div class="meta">${h(p.addr)}${p.stay?' · 머무는 시간 '+h(p.stay):''}</div>
   <div class="sheetbtns"><button class="${on?'':'pri'}" onclick="toggle(${id})">${on?'동선에서 빼기':'동선에 넣기'}</button><a href="https://map.kakao.com/link/map/${encodeURIComponent(p.name)},${p.lat},${p.lng}" target="_blank" rel="noopener">카카오맵</a><a href="https://map.naver.com/p/search/${encodeURIComponent(p.name)}" target="_blank" rel="noopener">네이버 지도</a></div>
   <p style="margin-top:16px">${h(p.summary)}</p>
@@ -159,11 +162,15 @@ function openSheet(id){
   ${sec('👀 꼭 볼 것',ul(p.see))}
   ${sec('🕘 관람 정보',p.ops?`<p>${h(p.ops)}</p>`:'')}
   ${p.warn?`<h4>⚠️ 주의</h4><div class="warn">${h(p.warn)}</div>`:''}
-  ${p.src?`<div class="src">자료: ${h(p.src)}</div>`:''}`;
+  ${p.src?`<div class="src">자료: ${h(p.src)}</div>`:''}
+  <button class="closebig" onclick="closeSheet()">닫고 목록으로 돌아가기</button>`;
   document.getElementById('sheet').classList.add('open');
   document.getElementById('sheetin').scrollTop=0;
+  if(!history.state||!history.state.sheet)history.pushState({sheet:1},'');
 }
-function closeSheet(){document.getElementById('sheet').classList.remove('open')}
+function hideSheet(){document.getElementById('sheet').classList.remove('open')}
+function closeSheet(){if(history.state&&history.state.sheet)history.back();else hideSheet()}
+window.addEventListener('popstate',hideSheet);
 function toggle(id){sel.has(id)?sel.delete(id):sel.add(id);update();openSheet(id)}
 document.getElementById('sheet').addEventListener('click',e=>{if(e.target.id==='sheet')closeSheet()});
 document.getElementById('share').onclick=async()=>{
