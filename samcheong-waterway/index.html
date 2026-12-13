@@ -153,11 +153,11 @@ function openSheet(id){
   <h3>${h(p.name)}</h3><div class="meta">${h(p.addr)}${p.stay?' · 머무는 시간 '+h(p.stay):''}</div>
   <div class="sheetbtns"><button class="${on?'':'pri'}" onclick="toggle(${id})">${on?'동선에서 빼기':'동선에 넣기'}</button><a href="https://map.kakao.com/link/map/${encodeURIComponent(p.name)},${p.lat},${p.lng}" target="_blank" rel="noopener">카카오맵</a><a href="https://map.naver.com/p/search/${encodeURIComponent(p.name)}" target="_blank" rel="noopener">네이버 지도</a></div>
   <p style="margin-top:16px">${h(p.summary)}</p>
-  ${sec('🕘 관람 정보',p.ops?`<p>${h(p.ops)}</p>`:'')}
-  ${sec('👀 꼭 볼 것',ul(p.see))}
   ${sec('📖 자세한 이야기',ps(p.story))}
-  ${sec('📷 사진 찍기 좋은 곳',ul(p.photo))}
   ${p.legend&&p.legend.length?`<h4>💬 전해지는 이야기</h4><div class="legend">${ps(p.legend)}</div>`:''}
+  ${sec('📷 사진 찍기 좋은 곳',ul(p.photo))}
+  ${sec('👀 꼭 볼 것',ul(p.see))}
+  ${sec('🕘 관람 정보',p.ops?`<p>${h(p.ops)}</p>`:'')}
   ${p.warn?`<h4>⚠️ 주의</h4><div class="warn">${h(p.warn)}</div>`:''}
   ${p.src?`<div class="src">자료: ${h(p.src)}</div>`:''}`;
   document.getElementById('sheet').classList.add('open');
