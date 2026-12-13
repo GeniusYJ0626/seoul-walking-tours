@@ -79,9 +79,9 @@ h2{font-size:21px;margin:28px 4px 10px}
 .maphead{display:flex;align-items:center;justify-content:space-between;gap:8px}
 .maphead h2{margin-right:0}
 .bar button{cursor:pointer}
-.day{display:flex;gap:10px;flex-wrap:wrap;align-items:flex-end;background:#fff;border:1px solid var(--line);border-radius:14px;padding:14px;margin:0 0 6px}
-.day label{display:flex;flex-direction:column;font-size:14.5px;color:var(--muted);gap:4px}
-.day input{font:inherit;font-size:17px;padding:8px 10px;border:1px solid var(--line);border-radius:10px;background:#fff;color:var(--ink)}
+.day{display:flex;gap:10px;flex-wrap:nowrap;align-items:flex-end;background:#fff;border:1px solid var(--line);border-radius:14px;padding:14px;margin:0 0 6px}
+.day label{display:flex;flex-direction:column;flex:1 1 0;min-width:0;font-size:14.5px;color:var(--muted);gap:4px}
+.day input{font:inherit;font-size:16px;padding:8px 8px;width:100%;box-sizing:border-box;min-width:0;border:1px solid var(--line);border-radius:10px;background:#fff;color:var(--ink)}
 .day button{font:inherit;font-size:15px;padding:9px 14px;border-radius:999px;border:1px solid var(--line);background:#fff;color:var(--ink)}
 .dsum{margin:6px 4px 0;font-size:15.5px;color:var(--muted)}
 .st{display:inline-block;margin-top:6px;padding:3px 10px;border-radius:8px;font-size:14.5px;font-weight:700;line-height:1.45}
@@ -98,7 +98,7 @@ h2{font-size:21px;margin:28px 4px 10px}
 </header>
 <main>
 <h2 id="dayh">📅 가는 날 확인 <span style="font-size:15px;font-weight:400;color:var(--muted)">(선택)</span></h2>
-<div class="day"><label>날짜<input type="date" id="dd"></label><label>출발 시각<input type="time" id="dt" value="10:00" step="600"></label><button id="dclr">지우기</button></div>
+<div class="day"><label>날짜<input type="date" id="dd"></label><label>출발 시각<input type="time" id="dt" value="10:00" step="600"></label></div>
 <p class="dsum" id="dsum">날짜를 고르면 곳마다 그날 볼 수 있는지, 몇 시까지 들어가야 하는지 표시합니다.</p>
 <h2 id="listh">1. 가고 싶은 곳 고르기</h2>
 <div class="tools"><button id="all">모두 고르기</button><button id="none">모두 지우기</button></div>
@@ -278,7 +278,7 @@ document.getElementById('share').onclick=async()=>{
 };
 const dd=document.getElementById('dd'),dt=document.getElementById('dt');
 [dd,dt].forEach(x=>x.addEventListener('change',()=>{readDay();update()}));
-document.getElementById('dclr').onclick=()=>{dd.value='';readDay();update()};
+
 load();loadDay();update();
 </script>
 </body>
