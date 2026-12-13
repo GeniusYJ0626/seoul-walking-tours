@@ -122,7 +122,8 @@ document.addEventListener('click',e=>{const b=e.target.closest('[data-id]');if(b
 document.getElementById('all').onclick=()=>{P.forEach(p=>sel.add(p.id));update()};
 document.getElementById('none').onclick=()=>{sel.clear();update()};
 
-const map=L.map('map',{scrollWheelZoom:false}).setView([37.584,126.983],15);
+const map=L.map('map',{scrollWheelZoom:false,maxBoundsViscosity:1.0,bounceAtZoomLimits:false}).setView([37.584,126.983],15);
+function lockTo(pts){const b=L.latLngBounds(pts.map(p=>[p.lat,p.lng])).pad(.15);map.setMinZoom(0);map.setMaxBounds(null);map.fitBounds(b,{maxZoom:17,animate:false});const z=map.getZoom();map.setMinZoom(z);map.setMaxBounds(map.getBounds().pad(.02))}
 L.tileLayer('https://{s}.tile.openstreetmap.org/{z}/{x}/{y}.png',{maxZoom:19,attribution:'© OpenStreetMap'}).addTo(map);
 const layer=L.layerGroup().addTo(map);
 
@@ -139,7 +140,7 @@ function update(){
   R.forEach((p,i)=>{
     L.marker([p.lat,p.lng],{icon:L.divIcon({className:'',html:`<div class="pin">${i+1}</div>`,iconSize:[30,30],iconAnchor:[15,15]}),zIndexOffset:1000})
      .bindTooltip(`${i+1}. ${p.name}`).on('click',()=>openSheet(p.id)).addTo(layer)});
-  if(R.length) map.fitBounds(L.latLngBounds(R.map(p=>[p.lat,p.lng])).pad(.2),{maxZoom:17});
+  lockTo(R.length>1?R:P);
   const rt=document.getElementById('route');
   if(!R.length){rt.innerHTML='<p class="empty">아직 고른 곳이 없습니다. 위 목록에서 체크해 주세요.</p>';return}
   let tot=0,out='<ul class="route">';
