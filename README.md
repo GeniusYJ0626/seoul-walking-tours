@@ -10,19 +10,24 @@
 
 ## 코스 목록
 
-| 코스 | 지점 | 폴더 | 바로 열기 |
-| --- | --- | --- | --- |
-| 🇫🇷 프랑스대사관 출발 13곳 도보 답사 | 13곳 | `france-embassy-13/` | [페이지 열기](https://geniusyj0626.github.io/seoul-walking-tours/france-embassy-13/) |
-| 🏛️ 경희궁에서 경교장까지 | 7곳 (약 3.5km) | `gyeonghuigung-gyeonggyojang/` | [페이지 열기](https://geniusyj0626.github.io/seoul-walking-tours/gyeonghuigung-gyeonggyojang/) |
-| ⛰️ 북한산 우이동 · 수유 4.19로 · 방학동 인문 답사 | 13곳 (1박 2일) | `bukhansan-ui-banghak/` | [페이지 열기](https://geniusyj0626.github.io/seoul-walking-tours/bukhansan-ui-banghak/) |
-| 💧 삼청동 물길 11곳 도보 투어 | 11곳 (4.3km) | `samcheong-waterway/` | [페이지 열기](https://geniusyj0626.github.io/seoul-walking-tours/samcheong-waterway/) |
+### 🇫🇷 프랑스대사관 출발 13곳 도보 답사
+13곳 · [페이지 열기](https://geniusyj0626.github.io/seoul-walking-tours/france-embassy-13/)
+
+### 🏛️ 경희궁에서 경교장까지
+7곳, 약 3.5km · [페이지 열기](https://geniusyj0626.github.io/seoul-walking-tours/gyeonghuigung-gyeonggyojang/)
+
+### ⛰️ 북한산 우이동 · 수유 4.19로 · 방학동 인문 답사
+13곳, 1박 2일 · [페이지 열기](https://geniusyj0626.github.io/seoul-walking-tours/bukhansan-ui-banghak/)
+
+### 💧 삼청동 물길 답사 (19곳 골라 걷기)
+19곳 · [페이지 열기](https://geniusyj0626.github.io/seoul-walking-tours/samcheong-waterway/)
 
 ## 각 코스에 담긴 것
 
 - **프랑스대사관 출발 13곳** — 주한 프랑스대사관에서 민영환 동상, 충정로·서소문의 근대 건축, 경기감영지, 약현성당·성요셉아파트, 손기정공원을 지나 만리재까지. 지점 순서대로 이어지는 카드, 꼭 볼 것, 자세한 이야기, 전해지는 이야기, 다음 지점 길안내, 방문 체크. (예전 주소 france-embassy-10/은 새 주소로 자동 이동)
 - **경희궁에서 경교장까지** — 서궐 경희궁에서 국립기상박물관·홍난파 가옥·벗집·딜쿠샤를 지나 임시정부 마지막 청사 경교장까지. 날짜·출발 시각을 넣으면 그날 열린 곳만 골라 시간표를 짜 주는 맞춤 설계와 노선도.
 - **북한산 우이동 · 수유 4.19로 · 방학동** — 소귀천계곡길과 우이동 도보 식도락, 수유·방학동의 근현대·조선 유적을 잇는 1박 2일 가이드. 일차별 동선, 식당 선택지, 방문 체크.
-- **삼청동 물길 11곳** — 안국역에서 감고당길·정독도서관·소격서 터·팔판길·삼청동문·돌계단길·번사창·옥호정 터·뮤지엄한미를 지나, 복개되지 않은 삼청동천 상류 개울가와 칠보사·성제우물을 거쳐 삼청공원으로 마무리. 4.3km, 관람 포함 6시간 20분. 1957년 복개된 옛 물길을 지도에 함께 그렸습니다.
+- **삼청동 물길 답사** — 안국역에서 삼청공원·말바위까지 삼청동 일대 19곳. 가고 싶은 곳을 체크하면 지도에 순서대로 동선이 그려지고, 이름이나 지도 핀을 누르면 자세한 설명이 나옵니다. 고른 코스는 링크로 공유할 수 있습니다.
 
 ## 폴더 구조
 
@@ -32,7 +37,7 @@ france-embassy-13/index.html        프랑스대사관 출발 13곳 도보 답�
 france-embassy-10/index.html        (새 주소로 이동하는 안내 페이지)
 gyeonghuigung-gyeonggyojang/        경희궁에서 경교장까지 (7곳)
 bukhansan-ui-banghak/               북한산 우이동 · 수유 4.19로 · 방학동 (13곳, 1박 2일)
-samcheong-waterway/                 삼청동 물길 11곳 (4.3km)
+samcheong-waterway/                 삼청동 물길 답사 (19곳 골라 걷기)
 .nojekyll                           GitHub Pages에서 그대로 정적 파일로 서비스
 ```
 
@@ -43,7 +48,7 @@ samcheong-waterway/                 삼청동 물길 11곳 (4.3km)
 ## 코스 추가하기
 
 1. `영문-폴더명/index.html` 파일을 만듭니다.
-2. 루트 `index.html`의 목록에 카드를 추가하고, 이 README의 표에도 한 줄 넣습니다.
+2. 루트 `index.html`의 목록에 카드를 추가하고, 이 README의 코스 목록에도 한 항목 넣습니다.
 3. `main` 브랜치에 푸시하면 GitHub Pages에 바로 반영됩니다.
 
 ## 안내
