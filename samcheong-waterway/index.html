@@ -119,7 +119,7 @@ function update(){
   P.filter(p=>!sel.has(p.id)).forEach(p=>{
     L.marker([p.lat,p.lng],{icon:L.divIcon({className:'',html:'<div class="dot"></div>',iconSize:[14,14],iconAnchor:[7,7]})})
      .bindTooltip(p.name).on('click',()=>openSheet(p.id)).addTo(layer)});
-  if(R.length>1) L.polyline(R.map(p=>[p.lat,p.lng]),{color:'#c85a32',weight:4,opacity:.8,dashArray:'8 8'}).addTo(layer);
+  if(R.length>1){const ll=R.map(p=>[p.lat,p.lng]);L.polyline(ll,{color:'#fff',weight:10,opacity:1}).addTo(layer);L.polyline(ll,{color:'#d4380d',weight:6,opacity:1}).addTo(layer)}
   R.forEach((p,i)=>{
     L.marker([p.lat,p.lng],{icon:L.divIcon({className:'',html:`<div class="pin">${i+1}</div>`,iconSize:[30,30],iconAnchor:[15,15]}),zIndexOffset:1000})
      .bindTooltip(`${i+1}. ${p.name}`).on('click',()=>openSheet(p.id)).addTo(layer)});
