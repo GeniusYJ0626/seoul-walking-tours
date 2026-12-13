@@ -1,8 +1,9 @@
 <!doctype html><html lang="ko"><head><meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <title>프랑스대사관 출발 13곳 도보 답사 · 서울 도보 투어</title>
-<meta name="description" content="주한 프랑스대사관에서 출발해 충정로·서소문·경기감영지·약현성당·손기정공원·만리재까지 걷는 13곳 도보 답사. 지점별 해설, 꼭 볼 것, 전해지는 이야기, 길안내.">
+<meta name="description" content="주한 프랑스대사관에서 출발해 충정로·서소문·경기감영지·약현성당·손기정공원·만리재까지 걷는 13곳 도보 답사. 지점별 해설, 꼭 볼 것, 전해지는 이야기, 길안내, 전체 동선 지도.">
 <meta name="theme-color" content="#1f3a5f">
+<link rel="stylesheet" href="https://unpkg.com/leaflet@1.9.4/dist/leaflet.css">
 <style>
 :root{--ink:#1d1d1f;--sub:#555;--line:#e3e3e6;--accent:#1f3a5f;--bg:#f6f5f2;--warn:#8a4b00;--leg:#f3eee2}
 *{box-sizing:border-box}body{margin:0;font-family:-apple-system,"Apple SD Gothic Neo","Noto Sans KR",sans-serif;background:var(--bg);color:var(--ink);font-size:18px;line-height:1.75;word-break:keep-all}
@@ -10,8 +11,8 @@ header{background:var(--accent);color:#fff;padding:28px 20px 22px}header h1{marg
 main{max-width:720px;margin:0 auto;padding:16px}
 .toc{background:#fff;border-radius:14px;padding:16px 18px;margin-bottom:18px;border:1px solid var(--line)}.toc h2{font-size:19px;margin:0 0 8px}
 .toc ol{list-style:none;margin:0;padding:0}.toc li a{display:flex;gap:10px;padding:7px 0;color:var(--ink);text-decoration:none;border-bottom:1px solid var(--line)}
-.toc .n{flex:0 0 28px;height:28px;border-radius:50%;background:var(--accent);color:#fff;font-size:15px;display:flex;align-items:center;justify-content:center}
-.prog{font-size:16px;color:var(--sub);margin-top:10px}
+.n{flex:0 0 28px;height:28px;border-radius:50%;background:var(--accent);color:#fff;font-size:15px;display:flex;align-items:center;justify-content:center}
+.prog{font-size:16px;color:var(--sub);margin-top:10px}.tomap{display:inline-block;margin-top:8px;color:var(--accent);font-weight:700}
 .card{background:#fff;border-radius:16px;padding:20px 18px;border:1px solid var(--line);scroll-margin-top:12px}
 .head{display:flex;align-items:center;gap:12px}.num{flex:0 0 40px;height:40px;border-radius:50%;background:var(--accent);color:#fff;font-weight:700;font-size:19px;display:flex;align-items:center;justify-content:center}
 .head h2{margin:0;font-size:22px;line-height:1.35}.sum{font-size:19px;font-weight:600;margin:14px 0}
@@ -24,12 +25,14 @@ details{margin-top:14px;border-top:1px solid var(--line);padding-top:10px}summar
 .maps{display:flex;flex-wrap:wrap;gap:8px}.btn{display:inline-block;padding:9px 14px;border-radius:10px;border:1px solid var(--line);background:#fafafa;color:var(--ink);text-decoration:none;font-size:15px}
 .chk{display:block;margin-top:12px;font-size:16px}.chk input{width:20px;height:20px;vertical-align:-4px;margin-right:6px}
 .next{text-align:center;color:var(--sub);font-size:16px;padding:14px 8px}
+.routemap{margin-top:22px}.routemap h2{font-size:22px;margin:0 0 6px}#map{height:460px;border-radius:12px;margin:12px 0;border:1px solid var(--line)}
+.pin{background:var(--accent);color:#fff;border:2px solid #fff;border-radius:50%;width:28px;height:28px;display:flex;align-items:center;justify-content:center;font-weight:700;font-size:14px;box-shadow:0 1px 4px rgba(0,0,0,.4)}
+.small{font-size:15px;color:var(--sub)}
 footer{max-width:720px;margin:0 auto;padding:20px 16px 40px;font-size:14px;color:var(--sub)}
 </style></head><body>
-<header><h1>🇫🇷 프랑스대사관 출발 13곳 도보 답사</h1>
-<p>충정로 · 서소문 · 경기감영지 · 중림동 · 손기정공원 · 만리재 · 애오개역 하산 · 약 5~6시간</p></header>
+<header><h1>🇫🇷 프랑스대사관 출발 13곳 도보 답사</h1><p>충정로 · 서소문 · 경기감영지 · 중림동 · 손기정공원 · 만리재 · 애오개역 하산 · 약 5~6시간</p></header>
 <main>
-<nav class="toc"><h2>오늘 걸은 길</h2><ol><li><a href="#s1"><span class="n">1</span>주한 프랑스대사관</a></li><li><a href="#s2"><span class="n">2</span>충정공 민영환 동상</a></li><li><a href="#s3"><span class="n">3</span>프랑스로 골목</a></li><li><a href="#s4"><span class="n">4</span>충정각 (옛 맥렐란 주택)</a></li><li><a href="#s5"><span class="n">5</span>충정아파트</a></li><li><a href="#s6"><span class="n">6</span>서소문 철길 건널목</a></li><li><a href="#s7"><span class="n">7</span>서소문아파트</a></li><li><a href="#s8"><span class="n">8</span>경기감영지 유적 전시관</a></li><li><a href="#s9"><span class="n">9</span>약현성당</a></li><li><a href="#s10"><span class="n">10</span>성요셉아파트·중림창고</a></li><li><a href="#s11"><span class="n">11</span>손기정체육공원 · 월계관 기념수 · 손기정기념관</a></li><li><a href="#s12"><span class="n">12</span>만리시장 · 성 니콜라스 대성당</a></li><li><a href="#s13"><span class="n">13</span>옛 돼지쌀슈퍼 · 만리배수지공원</a></li></ol><div class="prog" id="prog"></div></nav>
+<nav class="toc"><h2>걸은 길</h2><ol><li><a href="#s1"><span class="n">1</span>주한 프랑스대사관</a></li><li><a href="#s2"><span class="n">2</span>충정공 민영환 동상</a></li><li><a href="#s3"><span class="n">3</span>프랑스로 골목</a></li><li><a href="#s4"><span class="n">4</span>충정각 (옛 맥렐란 주택)</a></li><li><a href="#s5"><span class="n">5</span>충정아파트</a></li><li><a href="#s6"><span class="n">6</span>서소문 철길 건널목</a></li><li><a href="#s7"><span class="n">7</span>서소문아파트</a></li><li><a href="#s8"><span class="n">8</span>경기감영지 유적 전시관</a></li><li><a href="#s9"><span class="n">9</span>약현성당</a></li><li><a href="#s10"><span class="n">10</span>성요셉아파트·중림창고</a></li><li><a href="#s11"><span class="n">11</span>손기정체육공원 · 월계관 기념수 · 손기정기념관</a></li><li><a href="#s12"><span class="n">12</span>만리시장 · 성 니콜라스 대성당</a></li><li><a href="#s13"><span class="n">13</span>옛 돼지쌀슈퍼 · 만리배수지공원</a></li></ol><div class="prog" id="prog"></div><a class="tomap" href="#route">🗺️ 전체 동선 지도 보기</a></nav>
 <section class="card" id="s1">
 <div class="head"><span class="num">1</span><h2>주한 프랑스대사관</h2></div>
 <p class="sum">1910년부터 프랑스 공관이 있던 언덕. 1962년 김중업이 설계하고 2023년 원래 모습을 되찾은 한국 현대건축의 대표작입니다.</p>
@@ -40,7 +43,7 @@ footer{max-width:720px;margin:0 auto;padding:20px 16px 40px;font-size:14px;color
 <p class="warn">⚠️ 공개 행사 때도 신분 확인이 있으니 10~15분 일찍 도착하세요.</p>
 <div class="maps"><a class="btn" href="https://map.naver.com/p/search/%EC%A3%BC%ED%95%9C%ED%94%84%EB%9E%91%EC%8A%A4%EB%8C%80%EC%82%AC%EA%B4%80" target="_blank" rel="noopener">네이버 지도</a><a class="btn" href="https://map.kakao.com/?q=%EC%A3%BC%ED%95%9C%ED%94%84%EB%9E%91%EC%8A%A4%EB%8C%80%EC%82%AC%EA%B4%80" target="_blank" rel="noopener">카카오맵</a><a class="btn" href="https://www.google.com/maps/search/?api=1&query=%EC%A3%BC%ED%95%9C%ED%94%84%EB%9E%91%EC%8A%A4%EB%8C%80%EC%82%AC%EA%B4%80" target="_blank" rel="noopener">구글 지도</a></div>
 <label class="chk"><input type="checkbox" data-id="1"> 다녀왔어요</label>
-</section><div class="next">↓ 다음 2. 충정공 민영환 동상까지 걸어서 약 5분 (약 300m, 추정)</div><section class="card" id="s2">
+</section><div class="next">↓ 다음 2. 충정공 민영환 동상까지 걸어서 약 4분 (약 300m, 추정)</div><section class="card" id="s2">
 <div class="head"><span class="num">2</span><h2>충정공 민영환 동상</h2></div>
 <p class="sum">&#x27;충정로&#x27;라는 이름의 주인공. 다섯 번 자리를 옮긴 끝에 2022년 자기 시호를 딴 길 위에 섰습니다.</p>
 <dl class="info"><dt>주소</dt><dd>서울 서대문구 충정로3가 414 (충정로사거리 교통섬, 충정로역 10번 출구)</dd><dt>운영</dt><dd>야외 교통섬이라 언제든 볼 수 있습니다.</dd><dt>머무는 시간</dt><dd>약 5분</dd></dl>
@@ -56,7 +59,7 @@ footer{max-width:720px;margin:0 auto;padding:20px 16px 40px;font-size:14px;color
 <dl class="info"><dt>주소</dt><dd>서울 서대문구 서소문로·충정로4길 일대 (약 300m)</dd><dt>운영</dt><dd>골목이라 언제든 걸을 수 있습니다.</dd><dt>머무는 시간</dt><dd>약 15분</dd></dl>
 <h3>꼭 볼 것</h3><ul class="see"><li>건물마다 붙은 &#x27;프랑스로&#x27; 명판</li><li>담장의 프랑스 문화 타일 벽화</li><li>언덕에서 내려다보는 대사관 새 타워와 저층 식당가의 높이 대비</li></ul>
 <details><summary>자세한 이야기 펼치기</summary><p>&#x27;프랑스로(Rue de France)&#x27;는 서대문구가 처음 붙인 명예도로명입니다. 2019년 5월 지정했고, 6월 21일 구청장과 파비앙 페논 대사가 명판을 제막했습니다. 대사관 앞에서 서소문로와 충정로4길을 따라 충정로역 9번 출구 근처까지 약 300m이며, 2029년 5월 14일까지 이 이름으로 불립니다. 명예도로명이라 법정 주소로는 쓰지 않습니다.</p><p>충정로는 1914년부터 &#x27;죽첨정&#x27;이었습니다. 갑신정변(1884) 때 일본공사 다케조에 신이치로가 이 근처에 살았던 데서 딴 이름입니다.</p><p>합동(蛤洞)은 서소문 밖 어물 장시에 조개가 끊이지 않아 &#x27;조개전&#x27;이라 부르던 데서 왔다고 전합니다. 미근동(渼芹洞)은 마르지 않는 우물이 있던 미동(尾洞)과 미나리밭이 많던 근동(芹洞)을 1914년에 합친 이름입니다. 뒤에 &#x27;尾&#x27;가 물결 &#x27;渼&#x27;로 바뀌어 &#x27;미나리가 물결치는 동네&#x27;로 풀이되곤 합니다.</p><p class="src">자료: 서대문구, 언론, 한국민족문화대백과</p></details>
-<div class="legend"><h4>전해지는 이야기</h4><p class="note">재미로 전해지는 이야기입니다. 공식 기록과 다르거나 확인되지 않았습니다.</p><ul><li>합동의 조개가 만초천에서 잡히던 조개라는 이야기도 있지만, 지명 유래 자료는 서소문 밖 시장의 &#x27;조개전&#x27;에서 왔다고 설명합니다.</li></ul></div>
+<div class="legend"><h4>전해지는 이야기</h4><p class="note">이런 이야기도 전합니다. 공식 기록과 다르거나 확인되지 않은 내용입니다.</p><ul><li>합동의 조개가 만초천에서 잡히던 조개라는 이야기도 있지만, 지명 유래 자료는 서소문 밖 시장의 &#x27;조개전&#x27;에서 왔다고 설명합니다.</li></ul></div>
 <p class="warn">⚠️ 언덕 골목과 계단이 있어 편한 신발을 권합니다.</p>
 <div class="maps"><a class="btn" href="https://map.naver.com/p/search/%ED%94%84%EB%9E%91%EC%8A%A4%EB%A1%9C%20%EC%84%9C%EB%8C%80%EB%AC%B8%EA%B5%AC" target="_blank" rel="noopener">네이버 지도</a><a class="btn" href="https://map.kakao.com/?q=%ED%94%84%EB%9E%91%EC%8A%A4%EB%A1%9C%20%EC%84%9C%EB%8C%80%EB%AC%B8%EA%B5%AC" target="_blank" rel="noopener">카카오맵</a><a class="btn" href="https://www.google.com/maps/search/?api=1&query=%ED%94%84%EB%9E%91%EC%8A%A4%EB%A1%9C%20%EC%84%9C%EB%8C%80%EB%AC%B8%EA%B5%AC" target="_blank" rel="noopener">구글 지도</a></div>
 <label class="chk"><input type="checkbox" data-id="3"> 다녀왔어요</label>
@@ -66,7 +69,7 @@ footer{max-width:720px;margin:0 auto;padding:20px 16px 40px;font-size:14px;color
 <dl class="info"><dt>주소</dt><dd>서울 서대문구 충정로2길 8</dd><dt>운영</dt><dd>갤러리 겸 레스토랑으로 운영합니다. 일요일 휴무로 알려져 있으며 단체 식사는 전화(02-313-0424)로 확인하세요(공식 누리집 없음).</dd><dt>머무는 시간</dt><dd>약 15분</dd></dl>
 <h3>꼭 볼 것</h3><ul class="see"><li>북서쪽 모서리의 터릿과 그 한 면에 난 현관문</li><li>축대 위에 올라앉아 실제보다 높아 보이는 몸체, 정원 쪽 베란다(포치)</li><li>붉은 벽돌 벽에 검은 벽돌로 두른 창 둘레</li></ul>
 <details><summary>자세한 이야기 펼치기</summary><p>1898년 고종이 출자해 세운 한성전기회사는 1899년 서울에 전차를 놓았습니다. 그 회사 기사장이던 미국인 R. A. 맥렐란이 이 언덕에 벽돌집을 지었고, 1912년 토지조사 기록의 소유주도 맥렐란입니다. 세브란스병원을 설계한 헨리 볼드 고든의 설계로, 1901~1903년쯤 완공된 것으로 추정하지만 둘 다 확정된 사실은 아닙니다.</p><p>20세기 초 미국 캘리포니아에서 유행한 주택 양식을 따랐습니다. 1930년대 일본인 다카마쓰가 별채를 늘렸고, 1956~2007년에는 한 한국인 가족이 50년 넘게 살았습니다. 2007년부터 갤러리 겸 레스토랑이 됐고, &#x27;충정각&#x27;이라는 이름은 미술평론가 성완경이 지었습니다.</p><p>재개발로 사라질 뻔했지만 서울시는 2022년 6월 마포로5구역 정비계획에서 이 집을 보전하기로 했습니다. &quot;포치와 창호가 원형대로 남아 있고, 서울에 남은 서양식 건축물 가운데 유일하게 터릿을 가졌다&quot;는 것이 이유였습니다.</p><p class="src">자료: 서울시 도시계획위원회(2022), 언론</p></details>
-<div class="legend"><h4>전해지는 이야기</h4><p class="note">재미로 전해지는 이야기입니다. 공식 기록과 다르거나 확인되지 않았습니다.</p><ul><li>터릿이 &#x27;9각형&#x27;이라는 설명이 널리 퍼져 있지만, 서울시 보전 결정문에는 &#x27;유일한 터릿&#x27;이라고만 적혀 있고 9각형이라는 말은 없습니다.</li></ul></div>
+<div class="legend"><h4>전해지는 이야기</h4><p class="note">이런 이야기도 전합니다. 공식 기록과 다르거나 확인되지 않은 내용입니다.</p><ul><li>터릿이 &#x27;9각형&#x27;이라는 설명이 널리 퍼져 있지만, 서울시 보전 결정문에는 &#x27;유일한 터릿&#x27;이라고만 적혀 있고 9각형이라는 말은 없습니다.</li></ul></div>
 <p class="warn">⚠️ 식사하지 않을 때는 담장 밖에서 조용히 보세요.</p>
 <div class="maps"><a class="btn" href="https://map.naver.com/p/search/%EC%B6%A9%EC%A0%95%EA%B0%81" target="_blank" rel="noopener">네이버 지도</a><a class="btn" href="https://map.kakao.com/?q=%EC%B6%A9%EC%A0%95%EA%B0%81" target="_blank" rel="noopener">카카오맵</a><a class="btn" href="https://www.google.com/maps/search/?api=1&query=%EC%B6%A9%EC%A0%95%EA%B0%81" target="_blank" rel="noopener">구글 지도</a></div>
 <label class="chk"><input type="checkbox" data-id="4"> 다녀왔어요</label>
@@ -76,7 +79,7 @@ footer{max-width:720px;margin:0 auto;padding:20px 16px 40px;font-size:14px;color
 <dl class="info"><dt>주소</dt><dd>서울 서대문구 충정로 30</dd><dt>운영</dt><dd>주민이 사는 건물입니다. 길 건너 인도에서 외관만 보세요.</dd><dt>머무는 시간</dt><dd>약 15분</dd></dl>
 <h3>꼭 볼 것</h3><ul class="see"><li>길 건너에서 본 녹색 외벽과 도로 쪽으로 잘려 나간 앞면</li><li>페인트 사이로 드러난 옅은 노란색 스크래치 타일</li><li>저층 상가와 위층 주거의 띠</li></ul>
 <details><summary>자세한 이야기 펼치기</summary><p>일본인 도요타 다네마쓰가 지은 임대아파트로, 처음 이름은 &#x27;도요타 아파트&#x27;였습니다. 지하 1층·지상 4층, 52세대였고 건축물대장의 준공일은 1937년 8월 29일입니다. 수세식 화장실과 중앙난방을 갖춘 당시 최신 주거였습니다.</p><p>6·25 중에는 인민군이 재판소로 썼고, 서울 수복 뒤에는 유엔군 전용 &#x27;트레머호텔&#x27;이 됐습니다. 1962년에는 &quot;아들 6형제가 전사했다&quot;고 속인 김병조가 정부에서 건물을 넘겨받아 &#x27;코리아관광호텔&#x27;을 열었다가 다섯 달 만에 거짓이 드러났습니다. 1978~79년 충정로를 넓히면서 앞쪽이 잘려 나가 52가구 가운데 19가구만 남았습니다.</p><p>2013년 서울미래유산으로 선정됐지만 2022년 6월 철거가 결정됐습니다. 그 자리에 공개공지를 만들고 3D 스캔 등으로 기록을 남기기로 했으며, 2026년 6월 재개발 시공사가 정해졌습니다. 2026년 12월 현재 건물은 아직 서 있고 주민이 살고 있습니다.</p><p class="src">자료: 건축물대장, 서울시, 학술·언론</p></details>
-<div class="legend"><h4>전해지는 이야기</h4><p class="note">재미로 전해지는 이야기입니다. 공식 기록과 다르거나 확인되지 않았습니다.</p><ul><li>&#x27;도로 확장 때 앞부분 7~8m가 잘려 나갔다&#x27;는 수치가 자주 인용되지만 공식 자료로는 확인되지 않습니다. 기록으로 확인되는 것은 52가구 중 19가구만 남았다는 사실입니다.</li><li>코리아관광호텔 사기극을 1961년으로 적은 자료가 많지만, 기록상으로는 1962년입니다.</li></ul></div>
+<div class="legend"><h4>전해지는 이야기</h4><p class="note">이런 이야기도 전합니다. 공식 기록과 다르거나 확인되지 않은 내용입니다.</p><ul><li>&#x27;도로 확장 때 앞부분 7~8m가 잘려 나갔다&#x27;는 수치가 자주 인용되지만 공식 자료로는 확인되지 않습니다. 기록으로 확인되는 것은 52가구 중 19가구만 남았다는 사실입니다.</li><li>코리아관광호텔 사기극을 1961년으로 적은 자료가 많지만, 기록상으로는 1962년입니다.</li></ul></div>
 <p class="warn">⚠️ 내부 출입과 주민 촬영은 하지 마세요.</p>
 <div class="maps"><a class="btn" href="https://map.naver.com/p/search/%EC%B6%A9%EC%A0%95%EC%95%84%ED%8C%8C%ED%8A%B8" target="_blank" rel="noopener">네이버 지도</a><a class="btn" href="https://map.kakao.com/?q=%EC%B6%A9%EC%A0%95%EC%95%84%ED%8C%8C%ED%8A%B8" target="_blank" rel="noopener">카카오맵</a><a class="btn" href="https://www.google.com/maps/search/?api=1&query=%EC%B6%A9%EC%A0%95%EC%95%84%ED%8C%8C%ED%8A%B8" target="_blank" rel="noopener">구글 지도</a></div>
 <label class="chk"><input type="checkbox" data-id="5"> 다녀왔어요</label>
@@ -86,7 +89,7 @@ footer{max-width:720px;margin:0 auto;padding:20px 16px 40px;font-size:14px;color
 <dl class="info"><dt>주소</dt><dd>서울 중구 서소문로 경의선 건널목 (서소문역사공원 옆)</dd><dt>운영</dt><dd>건널목 차량·보행 통행은 2026년 7월 11일부터 다시 열렸습니다.</dd><dt>머무는 시간</dt><dd>약 10분</dd></dl>
 <h3>꼭 볼 것</h3><ul class="see"><li>경보음과 함께 내려오는 차단기와 건널목관리원</li><li>고가가 사라져 하늘이 트인 건널목 위</li><li>오가는 열차 종류(KTX·무궁화·전동차·화물) 세어 보기</li></ul>
 <details><summary>자세한 이야기 펼치기</summary><p>소의문은 1396년(태조 5) 한양도성과 함께 세운 사소문 가운데 서남쪽 문으로, 처음 이름은 소덕문이었습니다. 1744년(영조 20) 문루를 새로 지으며 소의문으로 바꿨습니다. 문 밖은 사형 집행장이어서 천주교 순교자 다수가 이곳에서 처형됐습니다. 1914년 성벽과 함께 헐렸고, 표석은 시청역 쪽 고갯마루에 있습니다.</p><p>1930년 12월 이곳에 경의선 서소문 간이역이 생겼다가 1944년 3월 문을 닫고 건널목만 남았습니다. 2024년 하루 통행량은 8만 8천여 회로 전국 국가 건널목 가운데 18번째였습니다(코레일 자료 인용 보도).</p><p>건널목 위 서소문고가차도는 1966년 놓였고 2025년 8월부터 철거에 들어갔습니다. 2026년 5월 26일 철거 중 상판 일부가 무너져 3명이 숨졌습니다. 서울시는 새 고가를 짓겠다고 발표했지만 이후 신축을 보류하고 평면도로 방안을 함께 검토하고 있습니다(2026년 11월 기준 보도).</p><p class="src">자료: 한국민족문화대백과, 언론(코레일·서울시 인용)</p></details>
-<div class="legend"><h4>전해지는 이야기</h4><p class="note">재미로 전해지는 이야기입니다. 공식 기록과 다르거나 확인되지 않았습니다.</p><ul><li>영화 《타짜》 촬영지라는 이야기가 널리 알려져 있지만 공식 자료로는 확인되지 않습니다.</li><li>이 건널목이 옛 소의문 자리라고들 하지만, 소의문 터 표석은 더 동쪽 시청역 방향에 있습니다.</li><li>하루 지나는 열차 수는 서울시는 600회 이상, 코레일은 평일 346회로 자료마다 다릅니다.</li></ul></div>
+<div class="legend"><h4>전해지는 이야기</h4><p class="note">이런 이야기도 전합니다. 공식 기록과 다르거나 확인되지 않은 내용입니다.</p><ul><li>영화 《타짜》 촬영지라는 이야기가 널리 알려져 있지만 공식 자료로는 확인되지 않습니다.</li><li>이 건널목이 옛 소의문 자리라고들 하지만, 소의문 터 표석은 더 동쪽 시청역 방향에 있습니다.</li><li>하루 지나는 열차 수는 서울시는 600회 이상, 코레일은 평일 346회로 자료마다 다릅니다.</li></ul></div>
 <p class="warn">⚠️ 선로와 공사 구역에는 절대 들어가지 마세요. 차단기가 내려오면 인도에서 기다리세요.</p>
 <div class="maps"><a class="btn" href="https://map.naver.com/p/search/%EC%84%9C%EC%86%8C%EB%AC%B8%20%EA%B1%B4%EB%84%90%EB%AA%A9" target="_blank" rel="noopener">네이버 지도</a><a class="btn" href="https://map.kakao.com/?q=%EC%84%9C%EC%86%8C%EB%AC%B8%20%EA%B1%B4%EB%84%90%EB%AA%A9" target="_blank" rel="noopener">카카오맵</a><a class="btn" href="https://www.google.com/maps/search/?api=1&query=%EC%84%9C%EC%86%8C%EB%AC%B8%20%EA%B1%B4%EB%84%90%EB%AA%A9" target="_blank" rel="noopener">구글 지도</a></div>
 <label class="chk"><input type="checkbox" data-id="6"> 다녀왔어요</label>
@@ -96,7 +99,7 @@ footer{max-width:720px;margin:0 auto;padding:20px 16px 40px;font-size:14px;color
 <dl class="info"><dt>주소</dt><dd>서울 서대문구 충정로 28</dd><dt>운영</dt><dd>주민이 사는 건물입니다. 외관과 1층 통로만 조용히 지나가세요.</dd><dt>머무는 시간</dt><dd>약 15분</dd></dl>
 <h3>꼭 볼 것</h3><ul class="see"><li>건물 끝에서 본 굽은 실루엣과 길 건너 휘어진 도로로 이어지는 옛 물길의 선</li><li>1층 상가 사이로 뒷골목과 통하는 통로</li><li>인도의 하수 맨홀: 만초천은 지금 하수관으로 쓰입니다</li></ul>
 <details><summary>자세한 이야기 펼치기</summary><p>이 자리는 원래 만초천이 흐르던 물길입니다. 만초천은 무악재 아래에서 시작해 경기감영 앞과 서소문 밖, 청파를 지나 한강으로 들던 하천으로, 일제강점기에는 욱천(旭川)이라 불렸습니다. 1960년대부터 차례로 덮였습니다.</p><p>아파트는 덮은 물길 위에 1971~72년 무렵 지어졌습니다. 1층은 상가, 2~7층은 주거입니다. 하천이 휜 대로 건물을 앉혀 활처럼 굽어 있습니다.</p><p>땅이 하천이라 소유주에게 대지 지분이 없고 하천점용료를 냅니다. 지금은 하천 위에 새 건물을 지을 수 없어 단독 재건축도 할 수 없습니다. 2013년 서울미래유산 지정을 추진했지만 주민 반대로 무산됐습니다.</p><p class="src">자료: 국가기록원, 서울시 용산역사박물관, 언론</p></details>
-<div class="legend"><h4>전해지는 이야기</h4><p class="note">재미로 전해지는 이야기입니다. 공식 기록과 다르거나 확인되지 않았습니다.</p><ul><li>둥글어 보이지만 실은 곧은 건물 여러 동을 두 번 꺾어 이은 것이라는 이야기가 있습니다. 칼럼에 나오는 설명으로 공식 자료로는 확인되지 않습니다.</li><li>가구 수를 126가구로 소개하는 자료가 있지만 공식 수치는 없고, 언론은 상가 포함 128가구로 보도했습니다.</li></ul></div>
+<div class="legend"><h4>전해지는 이야기</h4><p class="note">이런 이야기도 전합니다. 공식 기록과 다르거나 확인되지 않은 내용입니다.</p><ul><li>둥글어 보이지만 실은 곧은 건물 여러 동을 두 번 꺾어 이은 것이라는 이야기가 있습니다. 칼럼에 나오는 설명으로 공식 자료로는 확인되지 않습니다.</li><li>가구 수를 126가구로 소개하는 자료가 있지만 공식 수치는 없고, 언론은 상가 포함 128가구로 보도했습니다.</li></ul></div>
 <p class="warn">⚠️ 주민 얼굴이 사진에 나오지 않게 해 주세요.</p>
 <div class="maps"><a class="btn" href="https://map.naver.com/p/search/%EC%84%9C%EC%86%8C%EB%AC%B8%EC%95%84%ED%8C%8C%ED%8A%B8" target="_blank" rel="noopener">네이버 지도</a><a class="btn" href="https://map.kakao.com/?q=%EC%84%9C%EC%86%8C%EB%AC%B8%EC%95%84%ED%8C%8C%ED%8A%B8" target="_blank" rel="noopener">카카오맵</a><a class="btn" href="https://www.google.com/maps/search/?api=1&query=%EC%84%9C%EC%86%8C%EB%AC%B8%EC%95%84%ED%8C%8C%ED%8A%B8" target="_blank" rel="noopener">구글 지도</a></div>
 <label class="chk"><input type="checkbox" data-id="7"> 다녀왔어요</label>
@@ -106,11 +109,11 @@ footer{max-width:720px;margin:0 auto;padding:20px 16px 40px;font-size:14px;color
 <dl class="info"><dt>주소</dt><dd>서울 종로구 통일로 134 디타워 돈의문 지하 1층</dd><dt>운영</dt><dd>무료. 공식 관람 시간과 휴관일은 찾지 못했습니다. 평일에 연다는 안내가 많지만 자료가 엇갈리니 방문 전 디타워 돈의문 안내데스크에 확인하세요.</dd><dt>머무는 시간</dt><dd>약 40분</dd></dl>
 <h3>꼭 볼 것</h3><ul class="see"><li>연못(연지) 석축과 덧붙은 작은 연못 모양</li><li>〈경기감영도 병풍〉 확대 이미지: 돈의문, 선화당 현판, 관찰사 행렬, 약방 간판 &#x27;만병회춘&#x27;</li><li>지상 서대문역 쪽 &#x27;경기감영 터&#x27; 표석</li></ul>
 <details><summary>자세한 이야기 펼치기</summary><p>경기감영은 경기 관찰사가 행정·군사·사법을 맡던 관청으로, 오늘날의 도청입니다. 1450년 이후 돈의문 밖 이 자리로 옮겨 왔고, 병자호란 뒤 1641년(인조 19) 다시 지어 1896년 수원으로 옮길 때까지 있었습니다.</p><p>감영이 떠난 뒤 건물은 한성부 청사, 고양군청 등으로 쓰였고, 1920년대 서대문경찰서와 적십자병원이 들어서며 전각이 헐렸습니다.</p><p>2016~2017년 돈의문3구역 정비사업 부지를 발굴하자 그림 속 선화당 뒤편의 네모난 연못이 2017년 4월 모습을 드러냈습니다. 11.1m×9.3m 크기에 작은 연못이 덧붙은 모양으로 그림과 같았고, 호안 석축은 최대 7단까지 남아 있었습니다.</p><p>〈경기감영도 병풍〉은 2003년 보물로 지정된 12폭 그림으로, 원본은 리움미술관이 소장합니다. 돈의문에서 선화당, 감사의 행렬, 영은문과 모화관까지 서대문 밖 풍경이 이어지고, &#x27;만병회춘&#x27;이라 써 붙인 약방, 미투리 가게, 엿장수까지 그려져 있습니다.</p><p class="src">자료: 발굴조사 보고, 국가유산청, 조선왕조실록</p></details>
-<div class="legend"><h4>전해지는 이야기</h4><p class="note">재미로 전해지는 이야기입니다. 공식 기록과 다르거나 확인되지 않았습니다.</p><ul><li>2015년에 발굴됐다는 소개가 많지만, 연못이 드러난 것은 2017년 4월입니다.</li><li>&#x27;관풍각 터가 원형 그대로 나왔다&#x27;는 설명도 있지만, 발굴 보고에서 확인된 것은 연지·내아·사우 권역과 건물 기초이며 관풍각 터는 공식 근거가 없습니다.</li></ul></div>
+<div class="legend"><h4>전해지는 이야기</h4><p class="note">이런 이야기도 전합니다. 공식 기록과 다르거나 확인되지 않은 내용입니다.</p><ul><li>2015년에 발굴됐다는 소개가 많지만, 연못이 드러난 것은 2017년 4월입니다.</li><li>&#x27;관풍각 터가 원형 그대로 나왔다&#x27;는 설명도 있지만, 발굴 보고에서 확인된 것은 연지·내아·사우 권역과 건물 기초이며 관풍각 터는 공식 근거가 없습니다.</li></ul></div>
 <p class="warn">⚠️ 빌딩 안 전시관이니 큰 소리로 해설하지 않도록 주의하세요.</p>
 <div class="maps"><a class="btn" href="https://map.naver.com/p/search/%EB%94%94%ED%83%80%EC%9B%8C%20%EB%8F%88%EC%9D%98%EB%AC%B8" target="_blank" rel="noopener">네이버 지도</a><a class="btn" href="https://map.kakao.com/?q=%EB%94%94%ED%83%80%EC%9B%8C%20%EB%8F%88%EC%9D%98%EB%AC%B8" target="_blank" rel="noopener">카카오맵</a><a class="btn" href="https://www.google.com/maps/search/?api=1&query=%EB%94%94%ED%83%80%EC%9B%8C%20%EB%8F%88%EC%9D%98%EB%AC%B8" target="_blank" rel="noopener">구글 지도</a></div>
 <label class="chk"><input type="checkbox" data-id="8"> 다녀왔어요</label>
-</section><div class="next">↓ 다음 9. 약현성당까지 걸어서 약 15분 (약 1050m, 추정)</div><section class="card" id="s9">
+</section><div class="next">↓ 다음 9. 약현성당까지 걸어서 약 16분 (약 1100m, 추정)</div><section class="card" id="s9">
 <div class="head"><span class="num">9</span><h2>약현성당</h2></div>
 <p class="sum">1892년 지은 우리나라 첫 서양식 벽돌 성당. 프랑스인 신부가 설계했고, 순교 터였던 서소문 밖을 내려다봅니다.</p>
 <dl class="info"><dt>주소</dt><dd>서울 중구 청파로 447-1</dd><dt>운영</dt><dd>사적. 성당 안 &#x27;서소문 순교성지 전시관&#x27;은 월요일 휴관(09:00~18:00). 성당 내부는 미사·행사에 따라 다르니 본당 사무실(02-362-1891)에 확인하세요.</dd><dt>머무는 시간</dt><dd>약 20분</dd></dl>
@@ -126,17 +129,17 @@ footer{max-width:720px;margin:0 auto;padding:20px 16px 40px;font-size:14px;color
 <dl class="info"><dt>주소</dt><dd>서울 중구 서소문로6길 34 (중림창고 33)</dd><dt>운영</dt><dd>골목은 언제든 걸을 수 있습니다. 주민이 사는 건물이라 복도 안으로는 들어가지 마세요. 중림창고 책방은 휴무일 자료가 엇갈립니다(문의 02-313-0149).</dd><dt>머무는 시간</dt><dd>약 15분</dd></dl>
 <h3>꼭 볼 것</h3><ul class="see"><li>비탈을 따라 휘며 층수가 달라지는 성요셉아파트 몸체</li><li>1층 상가에 들어선 카페·식당과 위층 복도식 주거</li><li>맞은편 중림창고: 오래된 창고 터를 되살린 공공건축</li></ul>
 <details><summary>자세한 이야기 펼치기</summary><p>성요셉아파트는 1970~71년 지어진 복도식 아파트로, 한국 초기 주상복합 건축을 보여 주는 건물입니다. 서울미래유산으로 선정돼 있습니다. 1층에는 카페와 식당이 들어서 오래된 건물과 새 가게가 함께 있습니다.</p><p>1930년대 충정아파트, 1970년대 하천 위 서소문아파트와 묶어 보면, 서울 공동주택이 어떻게 바뀌어 왔는지 한 코스 안에서 비교할 수 있습니다.</p><p>맞은편 중림창고는 낡은 창고 터를 공공시설로 되살린 건물로, 2020년 대한민국 공공건축상과 서울시 건축상에서 최우수상을 받았습니다.</p><p class="src">자료: 서울시 미디어허브, 서울시 보도자료</p></details>
-<div class="legend"><h4>전해지는 이야기</h4><p class="note">재미로 전해지는 이야기입니다. 공식 기록과 다르거나 확인되지 않았습니다.</p><ul><li>성당이 신자들을 위해 지었다는 이야기와 &#x27;국내 최초 복도식 주상복합&#x27;이라는 소개가 많지만, 이번에 공식 자료로 확인한 것은 서울미래유산이라는 점과 1970년대 초 건축이라는 점까지입니다.</li></ul></div>
+<div class="legend"><h4>전해지는 이야기</h4><p class="note">이런 이야기도 전합니다. 공식 기록과 다르거나 확인되지 않은 내용입니다.</p><ul><li>성당이 신자들을 위해 지었다는 이야기와 &#x27;국내 최초 복도식 주상복합&#x27;이라는 소개가 많지만, 이번에 공식 자료로 확인한 것은 서울미래유산이라는 점과 1970년대 초 건축이라는 점까지입니다.</li></ul></div>
 <p class="warn">⚠️ 골목이 좁으니 일행이 길을 막지 않게 한쪽으로 모여 서세요.</p>
 <div class="maps"><a class="btn" href="https://map.naver.com/p/search/%EC%84%B1%EC%9A%94%EC%85%89%EC%95%84%ED%8C%8C%ED%8A%B8" target="_blank" rel="noopener">네이버 지도</a><a class="btn" href="https://map.kakao.com/?q=%EC%84%B1%EC%9A%94%EC%85%89%EC%95%84%ED%8C%8C%ED%8A%B8" target="_blank" rel="noopener">카카오맵</a><a class="btn" href="https://www.google.com/maps/search/?api=1&query=%EC%84%B1%EC%9A%94%EC%85%89%EC%95%84%ED%8C%8C%ED%8A%B8" target="_blank" rel="noopener">구글 지도</a></div>
 <label class="chk"><input type="checkbox" data-id="10"> 다녀왔어요</label>
-</section><div class="next">↓ 다음 11. 손기정체육공원 · 월계관 기념수 · 손기정기념관까지 걸어서 약 10분 (약 700m, 추정)</div><section class="card" id="s11">
+</section><div class="next">↓ 다음 11. 손기정체육공원 · 월계관 기념수 · 손기정기념관까지 걸어서 약 9분 (약 600m, 추정)</div><section class="card" id="s11">
 <div class="head"><span class="num">11</span><h2>손기정체육공원 · 월계관 기념수 · 손기정기념관</h2></div>
 <p class="sum">손기정이 다닌 양정고보 자리. 베를린에서 받은 참나무와 1918년 학교 건물이 남아 있고, 그가 끝내 50년 만에 받은 청동 투구 이야기도 여기서 시작됩니다.</p>
 <dl class="info"><dt>주소</dt><dd>서울 중구 손기정로 101</dd><dt>운영</dt><dd>공원은 늘 열려 있습니다. 손기정기념관은 무료, 월요일 휴관입니다. 관람 시간은 공식 누리집 안에서도 10:00~18:00(입장 17:00)과 동절기 10:00~17:00(입장 16:00)으로 다르게 적혀 있어 방문 전 확인하세요.</dd><dt>머무는 시간</dt><dd>약 30분 (기념관 관람 시 +40분)</dd></dl>
 <h3>꼭 볼 것</h3><ul class="see"><li>월계관 기념수의 잎: 깊게 갈라진 대왕참나무 잎을 동상이 쓴 월계관(물결 모양 독일 참나무 잎)과 비교</li><li>심훈 시비 〈오오, 조선의 남아여!〉와 손기정 동상</li><li>1918년에 지은 붉은 벽돌 교사(지금의 기념관)</li><li>(기념관 개관일) 베를린 금메달과 우승 유물</li></ul>
 <details><summary>자세한 이야기 펼치기</summary><p>이 언덕은 1918년 11월 양정고등보통학교가 옮겨 와 새 교사를 지은 곳입니다. 손기정은 1932~1937년 이 학교에 다녔고, 1936년 베를린 올림픽 때도 학생이었습니다. 1988년 학교가 목동으로 옮긴 뒤 교정은 손기정체육공원이 됐고, 1918년 교사는 2012년 10월 14일 손기정기념관으로 문을 열었습니다.</p><p>1936년 8월 9일 손기정은 마라톤에서 2시간 29분 19초 2의 올림픽 최고 기록으로 우승했습니다. 대회 조직위원회는 우승자 130명 모두에게 독일 참나무 잎으로 엮은 관과 참나무 묘목 화분을 줬고, 손기정은 시상대에서 이 화분으로 가슴의 일장기를 가렸습니다.</p><p>묘목은 교사 김교신이 겨울 동안 돌봤고 1937년 봄 교정에 심었다고 전합니다. 1982년 서울시 기념물로 지정됐고, 2024년 7월 서울특별시 자연유산으로 다시 지정됐습니다. 그런데 지금 자라는 나무는 독일 참나무가 아니라 북미 원산의 대왕참나무입니다. 언제 어떻게 바뀌었는지는 아직 밝혀지지 않았습니다.</p><p>그날 손기정이 받았어야 할 부상이 하나 더 있었습니다. 그리스 아테네의 브라드니 신문사가 마라톤 우승자에게 주려고 내놓은 기원전 6세기 코린트식 청동 투구로, 1875년 올림피아에서 발굴된 유물입니다. &quot;메달 외의 부상은 줄 수 없다&quot;는 아마추어 규정 때문에 전달되지 못하고 50년 동안 베를린 샤를로텐부르크 박물관에 있었습니다. 손기정의 반환 노력 끝에 1986년 베를린 올림픽 50주년에 그의 품으로 돌아왔습니다.</p><p>투구는 1987년 3월 7일 보물로 지정됐습니다. 서양 유물로는 유일한 보물입니다. 손기정은 1994년 &quot;이 투구는 나만의 것이 아니라 우리 민족의 것&quot;이라며 국가에 기증했고, 지금 국립중앙박물관 상설전시관 2층 기증1실에서 볼 수 있습니다.</p><p class="src">자료: 손기정기념관, 국립중앙박물관, 국가유산포털, 국가기록원, 『한국조경학회지』(2020)</p></details>
-<div class="legend"><h4>전해지는 이야기</h4><p class="note">재미로 전해지는 이야기입니다. 공식 기록과 다르거나 확인되지 않았습니다.</p><ul><li>&#x27;히틀러에게 받은 나무&#x27;: 손기정이 히틀러에게 직접 묘목을 받았다는 이야기가 흔히 전합니다. 공식 기록으로는 조직위원회가 우승자 모두에게 똑같이 준 기념 묘목이고, 히틀러가 직접 건넸다는 기록은 확인되지 않습니다.</li><li>&#x27;월계수가 모자라 참나무로 대신했다&#x27;: 널리 알려진 설명이지만, 베를린 대회는 처음부터 독일 참나무 관과 묘목을 줬습니다. 지금 나무가 대왕참나무인 이유는 밝혀지지 않았습니다.</li><li>기념관 벽돌에 한국전쟁 때 총탄 자국이 남아 있다는 이야기도 있지만 공식 자료로는 확인되지 않습니다.</li></ul></div>
+<div class="legend"><h4>전해지는 이야기</h4><p class="note">이런 이야기도 전합니다. 공식 기록과 다르거나 확인되지 않은 내용입니다.</p><ul><li>&#x27;히틀러에게 받은 나무&#x27;: 손기정이 히틀러에게 직접 묘목을 받았다는 이야기가 흔히 전합니다. 공식 기록으로는 조직위원회가 우승자 모두에게 똑같이 준 기념 묘목이고, 히틀러가 직접 건넸다는 기록은 확인되지 않습니다.</li><li>&#x27;월계수가 모자라 참나무로 대신했다&#x27;: 널리 알려진 설명이지만, 베를린 대회는 처음부터 독일 참나무 관과 묘목을 줬습니다. 지금 나무가 대왕참나무인 이유는 밝혀지지 않았습니다.</li><li>기념관 벽돌에 한국전쟁 때 총탄 자국이 남아 있다는 이야기도 있지만 공식 자료로는 확인되지 않습니다.</li></ul></div>
 <p class="warn">⚠️ 기념관은 월요일에 문을 닫습니다. 공원·기념수·동상은 휴관일에도 볼 수 있습니다.</p>
 <div class="maps"><a class="btn" href="https://map.naver.com/p/search/%EC%86%90%EA%B8%B0%EC%A0%95%EA%B8%B0%EB%85%90%EA%B4%80" target="_blank" rel="noopener">네이버 지도</a><a class="btn" href="https://map.kakao.com/?q=%EC%86%90%EA%B8%B0%EC%A0%95%EA%B8%B0%EB%85%90%EA%B4%80" target="_blank" rel="noopener">카카오맵</a><a class="btn" href="https://www.google.com/maps/search/?api=1&query=%EC%86%90%EA%B8%B0%EC%A0%95%EA%B8%B0%EB%85%90%EA%B4%80" target="_blank" rel="noopener">구글 지도</a></div>
 <label class="chk"><input type="checkbox" data-id="11"> 다녀왔어요</label>
@@ -146,7 +149,7 @@ footer{max-width:720px;margin:0 auto;padding:20px 16px 40px;font-size:14px;color
 <dl class="info"><dt>주소</dt><dd>만리시장: 서울 용산구 효창원로 270 / 성당: 서울 마포구 마포대로18길 43</dd><dt>운영</dt><dd>성당은 9:00~18:00 개방, 평일 예배 9:00·17:00(예배 시간에는 관람을 피하세요). 만리시장은 가게마다 영업시간이 다릅니다.</dd><dt>머무는 시간</dt><dd>약 30분</dd></dl>
 <h3>꼭 볼 것</h3><ul class="see"><li>만리시장 건물 안 통로와 길 건너 골목 가게</li><li>성당의 그리스 십자형 몸체 위 청동 돔과 흰 아치 입구</li><li>(개방 시간) 성당 안 이콘 벽화와 성장(이코노스타시스)</li></ul>
 <details><summary>자세한 이야기 펼치기</summary><p>만리시장은 1968년 만리고개 아래 서계동에 문을 연 3층 건물형 시장입니다. 1970년대 초에는 노점이 많았다가 점차 상가 모양을 갖췄고, 오래된 재래시장 모습을 지켜 온 가치로 2016년 서울미래유산에 선정됐습니다.</p><p>성 니콜라스 대성당은 한국정교회의 주교좌 성당입니다. 정교회는 1900년 러시아 선교사 흐리산토스 신부가 서울에 오며 시작됐고, 고종에게 받은 정동 땅(지금 경향신문 사옥 자리)에 1903년 4월 17일 첫 성당을 축성했습니다.</p><p>러일전쟁 뒤 러시아 선교사들이 떠났고, 한국전쟁 때는 유일한 한국인 사제 김의한 신부가 납북되고 성당도 부서졌습니다. 정동 땅은 적산으로 국가에 넘어갔다가 1965년 소송에서 이겼지만, 재정이 바닥나 1966년 땅을 팔고 아현동으로 옮겼습니다. 1968년 완공한 지금 성당은 조창한이 설계한 비잔틴 양식으로, 2013년 서울미래유산에 선정됐습니다.</p><p class="src">자료: 서울시, 한국관광공사, 한국정교회</p></details>
-<div class="legend"><h4>전해지는 이야기</h4><p class="note">재미로 전해지는 이야기입니다. 공식 기록과 다르거나 확인되지 않았습니다.</p><ul><li>만리시장 자리가 신상옥·최은희 감독의 영화 세트장이었고 1982년 노점에서 시작됐다는 이야기가 있지만 공식 자료로는 확인되지 않습니다.</li><li>성당을 &#x27;국내 유일의 비잔틴 양식 건물&#x27;로 소개하기도 하지만, 같은 건축가가 2005년 울산에도 비잔틴 양식 성당을 설계했습니다.</li></ul></div>
+<div class="legend"><h4>전해지는 이야기</h4><p class="note">이런 이야기도 전합니다. 공식 기록과 다르거나 확인되지 않은 내용입니다.</p><ul><li>만리시장 자리가 신상옥·최은희 감독의 영화 세트장이었고 1982년 노점에서 시작됐다는 이야기가 있지만 공식 자료로는 확인되지 않습니다.</li><li>성당을 &#x27;국내 유일의 비잔틴 양식 건물&#x27;로 소개하기도 하지만, 같은 건축가가 2005년 울산에도 비잔틴 양식 성당을 설계했습니다.</li></ul></div>
 <p class="warn">⚠️ 시장은 영업 중인 가게들이니 통로를 막지 말고, 성당 안에서는 사진 촬영 전에 허락을 구하세요.</p>
 <div class="maps"><a class="btn" href="https://map.naver.com/p/search/%ED%95%9C%EA%B5%AD%EC%A0%95%EA%B5%90%ED%9A%8C%20%EC%84%B1%EB%8B%88%EC%BD%9C%EB%9D%BC%EC%8A%A4%EB%8C%80%EC%84%B1%EB%8B%B9" target="_blank" rel="noopener">네이버 지도</a><a class="btn" href="https://map.kakao.com/?q=%ED%95%9C%EA%B5%AD%EC%A0%95%EA%B5%90%ED%9A%8C%20%EC%84%B1%EB%8B%88%EC%BD%9C%EB%9D%BC%EC%8A%A4%EB%8C%80%EC%84%B1%EB%8B%B9" target="_blank" rel="noopener">카카오맵</a><a class="btn" href="https://www.google.com/maps/search/?api=1&query=%ED%95%9C%EA%B5%AD%EC%A0%95%EA%B5%90%ED%9A%8C%20%EC%84%B1%EB%8B%88%EC%BD%9C%EB%9D%BC%EC%8A%A4%EB%8C%80%EC%84%B1%EB%8B%B9" target="_blank" rel="noopener">구글 지도</a></div>
 <label class="chk"><input type="checkbox" data-id="12"> 다녀왔어요</label>
@@ -156,16 +159,29 @@ footer{max-width:720px;margin:0 auto;padding:20px 16px 40px;font-size:14px;color
 <dl class="info"><dt>주소</dt><dd>서울 마포구 손기정로 32 (옛 슈퍼) → 아현동 만리배수지공원</dd><dt>운영</dt><dd>공원은 늘 열려 있습니다. 돼지쌀슈퍼는 2025년 5월 문을 닫았습니다. 하산은 애오개역 방향입니다.</dd><dt>머무는 시간</dt><dd>약 40분 (애오개역에서 마무리)</dd></dl>
 <h3>꼭 볼 것</h3><ul class="see"><li>옛 우리슈퍼 모퉁이와 바로 옆 &#x27;기정이 오르던 계단&#x27;(손기정로6길)</li><li>배수지 위 잔디광장과 전망 데크: 안산·인왕산 쪽 조망</li><li>옛 관리동을 고친 북카페 건물</li></ul>
 <details><summary>자세한 이야기 펼치기</summary><p>손기정로 32의 돼지쌀슈퍼는 영화 《기생충》에서 &#x27;우리슈퍼&#x27;로 나온 가게입니다. 기우가 친구 민혁에게 과외를 제안받는 첫 장면을 여기서 찍었고, 옆 계단은 기정이 복숭아를 들고 오르는 장면에 나옵니다. 2020년 아카데미 4관왕 뒤 관광 명소로 키우겠다는 계획이 나왔지만, 가게는 2025년 5월 문을 닫았습니다.</p><p>만리배수지는 1956년 아현동과 중림동 고지대에 수돗물을 대려고 만든 물탱크입니다. 식수원 보호를 이유로 반세기 동안 높은 담장과 철조망에 막혀 주민이 들어갈 수 없었고, 능선을 막아 아현동을 동서로 갈라놓았습니다.</p><p>마포구의 요청으로 2012년 공사를 해 배수지 위 9,713㎡에 잔디광장과 전망 데크를 만들고 관리사무소를 북카페로 바꿨습니다. 공원은 2012년 10월 10일 열렸고, 물탱크는 지금도 공원 아래에서 쓰입니다.</p><p class="src">자료: 마포구, 서울시 상수도사업본부, 언론</p></details>
-<div class="legend"><h4>전해지는 이야기</h4><p class="note">재미로 전해지는 이야기입니다. 공식 기록과 다르거나 확인되지 않았습니다.</p><ul><li>공원이 2012년 8월에 열렸다고 적은 자료가 있지만, 그것은 계획이었고 실제 개방은 2012년 10월 10일입니다.</li></ul></div>
+<div class="legend"><h4>전해지는 이야기</h4><p class="note">이런 이야기도 전합니다. 공식 기록과 다르거나 확인되지 않은 내용입니다.</p><ul><li>공원이 2012년 8월에 열렸다고 적은 자료가 있지만, 그것은 계획이었고 실제 개방은 2012년 10월 10일입니다.</li></ul></div>
 <p class="warn">⚠️ 일몰 뒤에는 언덕길이 어두우니 해 지기 전에 하산을 시작하세요. 이 일대는 재개발 구역 지정(2026년 3월)으로 풍경이 바뀔 수 있습니다.</p>
 <div class="maps"><a class="btn" href="https://map.naver.com/p/search/%EB%A7%8C%EB%A6%AC%EB%B0%B0%EC%88%98%EC%A7%80%EA%B3%B5%EC%9B%90" target="_blank" rel="noopener">네이버 지도</a><a class="btn" href="https://map.kakao.com/?q=%EB%A7%8C%EB%A6%AC%EB%B0%B0%EC%88%98%EC%A7%80%EA%B3%B5%EC%9B%90" target="_blank" rel="noopener">카카오맵</a><a class="btn" href="https://www.google.com/maps/search/?api=1&query=%EB%A7%8C%EB%A6%AC%EB%B0%B0%EC%88%98%EC%A7%80%EA%B3%B5%EC%9B%90" target="_blank" rel="noopener">구글 지도</a></div>
 <label class="chk"><input type="checkbox" data-id="13"> 다녀왔어요</label>
 </section>
+<section class="card routemap" id="route"><h2>🗺️ 전체 동선 지도</h2>
+<p class="small">번호 핀이 걷는 순서입니다. 선은 지점끼리 이은 순서일 뿐 실제 골목길과는 다릅니다. 지점 사이 직선거리를 합하면 약 5.4km(추정)입니다. 핀을 누르면 이름이 보입니다.</p>
+<div id="map"></div>
+<div class="maps"><a class="btn" href="https://www.google.com/maps/dir/?api=1&amp;travelmode=walking&amp;origin=37.561502,126.965418&amp;destination=37.5596,126.96751&amp;waypoints=37.56%2C126.9636%7C37.560691%2C126.964054%7C37.56048%2C126.963693%7C37.561561%2C126.964095%7C37.56178%2C126.96868%7C37.562728%2C126.968071%7C37.566507%2C126.966453%7C37.55909%2C126.96734" target="_blank" rel="noopener">구글 지도 걷기 경로 1→10번</a><a class="btn" href="https://www.google.com/maps/dir/?api=1&amp;travelmode=walking&amp;origin=37.5596,126.96751&amp;destination=37.554708,126.961584&amp;waypoints=37.55593%2C126.965107%7C37.55147%2C126.95713" target="_blank" rel="noopener">구글 지도 걷기 경로 10→13번</a><a class="btn" href="route.kml" download>지도 파일 받기(KML)</a></div>
+<p class="small">구글 지도 링크는 실제 걷는 길로 경로를 보여 줍니다(지점이 많아 나눠 두었습니다). Google 마이맵에 넣으려면 KML 파일을 받은 뒤 마이맵에서 '새 지도 만들기 → 가져오기'로 이 파일을 고르세요.</p>
+</section>
 </main>
-<footer>사실 설명은 국가유산포털·한국민족문화대백과·국립중앙박물관·서울시 등 공식 자료를 우선으로 했고, 공식 자료가 없는 부분은 언론 보도로 보완했습니다. 확인되지 않은 이야기는 '전해지는 이야기'로 따로 적었습니다. 운영 정보는 바뀔 수 있으니 방문 전 확인하세요. 걷는 시간은 직선거리로 계산한 추정치입니다.</footer>
+<footer>사실 설명은 국가유산포털·한국민족문화대백과·서울시 등 공식 자료를 우선으로 했고, 공식 자료가 없는 부분은 언론 보도로 보완했습니다. 확인되지 않은 이야기는 '전해지는 이야기'로 따로 적었습니다. 운영 정보는 바뀔 수 있으니 방문 전 확인하세요. 걷는 시간은 직선거리로 계산한 추정치입니다. 지도 © OpenStreetMap 기여자</footer>
+<script src="https://unpkg.com/leaflet@1.9.4/dist/leaflet.js"></script>
 <script>
 const K='fe13-visited';let v=JSON.parse(localStorage.getItem(K)||'{}');
-const boxes=document.querySelectorAll('.chk input');
 function upd(){const n=Object.values(v).filter(Boolean).length;document.getElementById('prog').textContent='다녀온 곳 '+n+' / 13';}
-boxes.forEach(b=>{b.checked=!!v[b.dataset.id];b.addEventListener('change',()=>{v[b.dataset.id]=b.checked;localStorage.setItem(K,JSON.stringify(v));upd();});});upd();
+document.querySelectorAll('.chk input').forEach(b=>{b.checked=!!v[b.dataset.id];b.addEventListener('change',()=>{v[b.dataset.id]=b.checked;localStorage.setItem(K,JSON.stringify(v));upd();});});upd();
+const P=[[37.561502, 126.965418, "주한 프랑스대사관"], [37.56, 126.9636, "충정공 민영환 동상"], [37.560691, 126.964054, "프랑스로 골목"], [37.56048, 126.963693, "충정각 (옛 맥렐란 주택)"], [37.561561, 126.964095, "충정아파트"], [37.56178, 126.96868, "서소문 철길 건널목"], [37.562728, 126.968071, "서소문아파트"], [37.566507, 126.966453, "경기감영지 유적 전시관"], [37.55909, 126.96734, "약현성당"], [37.5596, 126.96751, "성요셉아파트·중림창고"], [37.55593, 126.965107, "손기정체육공원 · 월계관 기념수 · 손기정기념관"], [37.55147, 126.95713, "만리시장 · 성 니콜라스 대성당"], [37.554708, 126.961584, "옛 돼지쌀슈퍼 · 만리배수지공원"]];
+try{const m=L.map('map',{scrollWheelZoom:false});
+L.tileLayer('https://{s}.tile.openstreetmap.org/{z}/{x}/{y}.png',{maxZoom:19,attribution:'© OpenStreetMap'}).addTo(m);
+const ll=P.map(p=>[p[0],p[1]]);
+L.polyline(ll,{color:'#1f3a5f',weight:4,opacity:.75,dashArray:'8 8'}).addTo(m);
+P.forEach((p,i)=>L.marker([p[0],p[1]],{icon:L.divIcon({className:'',html:'<div class="pin">'+(i+1)+'</div>',iconSize:[28,28],iconAnchor:[14,14]})}).addTo(m).bindPopup((i+1)+'. '+p[2]+'<br><a href="#s'+(i+1)+'">설명 보기</a>'));
+m.fitBounds(ll,{padding:[24,24]});}catch(e){document.getElementById('map').textContent='지도를 불러오지 못했습니다. 아래 구글 지도 링크를 이용하세요.';}
 </script></body></html>
