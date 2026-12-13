@@ -174,8 +174,7 @@ function openSheet(id){
   ${sec('👀 꼭 볼 것',ul(p.see))}
   ${sec('🕘 관람 정보',p.ops?`<p>${h(p.ops)}</p>`:'')}
   ${p.warn?`<h4>⚠️ 주의</h4><div class="warn">${h(p.warn)}</div>`:''}
-  ${p.src?`<div class="src">자료: ${h(p.src)}</div>`:''}
-  <button class="closebig" onclick="closeSheet()">닫고 목록으로 돌아가기</button>`;
+  ${p.src?`<div class="src">자료: ${h(p.src)}</div>`:''}`;
   document.getElementById('sheet').classList.add('open');
   document.getElementById('sheetin').scrollTop=0;
   if(!history.state||!history.state.sheet)history.pushState({sheet:1},'');
