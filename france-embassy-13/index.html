@@ -194,7 +194,7 @@ const P=[[37.561502, 126.965418, "주한 프랑스대사관"], [37.56, 126.9636,
 try{const m=L.map('map',{scrollWheelZoom:false});
 L.tileLayer('https://{s}.tile.openstreetmap.org/{z}/{x}/{y}.png',{maxZoom:19,attribution:'© OpenStreetMap'}).addTo(m);
 const ll=P.map(p=>[p[0],p[1]]);
-L.polyline(ll,{color:'#1f3a5f',weight:4,opacity:.75,dashArray:'8 8'}).addTo(m);
+L.polyline(ll,{color:'#fff',weight:10,opacity:1}).addTo(m);L.polyline(ll,{color:'#d4380d',weight:6,opacity:1}).addTo(m);
 P.forEach((p,i)=>L.marker([p[0],p[1]],{icon:L.divIcon({className:'',html:'<div class="pin">'+(i+1)+'</div>',iconSize:[28,28],iconAnchor:[14,14]})}).addTo(m).bindPopup((i+1)+'. '+p[2]+'<br><a href="#s'+(i+1)+'">설명 보기</a>'));
 m.fitBounds(ll,{padding:[24,24]});}catch(e){document.getElementById('map').textContent='지도를 불러오지 못했습니다. 각 지점의 지도 버튼을 이용하세요.';}
 </script></body></html>
