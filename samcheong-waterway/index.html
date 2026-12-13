@@ -1,7 +1,7 @@
 <!doctype html><html lang="ko"><head><meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
-<title>삼청동 물길 11곳 도보 답사 · 서울 도보 투어</title>
-<meta name="description" content="안국역에서 감고당길을 지나 옛 삼청동천 물길을 따라 삼청공원까지 걷는 11곳 도보 답사. 지점별 해설, 꼭 볼 것, 전해지는 이야기, 길안내, 전체 동선 지도.">
+<title>삼청동 물길 13곳 도보 답사 · 서울 도보 투어</title>
+<meta name="description" content="안국역에서 감고당길을 지나 옛 삼청동천 물길을 따라 삼청공원까지 걷는 13곳 도보 답사. 지점별 해설, 사진 찍기 좋은 곳, 전해지는 이야기, 함께 둘러보면 좋은 곳, 전체 동선 지도.">
 <meta name="theme-color" content="#1f3a5f">
 <link rel="stylesheet" href="https://unpkg.com/leaflet@1.9.4/dist/leaflet.css">
 <style>
@@ -27,12 +27,12 @@ details{margin-top:14px;border-top:1px solid var(--line);padding-top:10px}summar
 .next{text-align:center;color:var(--sub);font-size:16px;padding:14px 8px}
 .routemap{margin-top:22px}.routemap h2{font-size:22px;margin:0 0 6px}#map{height:460px;border-radius:12px;margin:12px 0;border:1px solid var(--line)}
 .pin{background:var(--accent);color:#fff;border:2px solid #fff;border-radius:50%;width:28px;height:28px;display:flex;align-items:center;justify-content:center;font-weight:700;font-size:14px;box-shadow:0 1px 4px rgba(0,0,0,.4)}
-.small{font-size:15px;color:var(--sub)}
+.xitem{border-top:1px solid var(--line);padding-top:6px;margin-top:10px}.xitem p{margin:6px 0}.small{font-size:15px;color:var(--sub)}
 footer{max-width:720px;margin:0 auto;padding:20px 16px 40px;font-size:14px;color:var(--sub)}
 </style></head><body>
-<header><h1>💧 삼청동 물길 11곳 도보 답사</h1><p>감고당길 · 정독도서관 · 소격서 터 · 팔판동 · 삼청동문 · 번사창 · 뮤지엄한미 · 삼청동천 · 칠보사 · 삼청공원</p></header>
+<header><h1>💧 삼청동 물길 13곳 도보 답사</h1><p>감고당길 · 정독도서관 · 조선어학회 터 · 종친부 · 소격서 터 · 팔판동 · 삼청동문 · 번사창 · 뮤지엄한미 · 삼청동천 · 칠보사 · 삼청공원</p></header>
 <main>
-<nav class="toc"><h2>걸은 길</h2><ol><li><a href="#s1"><span class="n">1</span>감고당길 &amp; 감고당 터</a></li><li><a href="#s2"><span class="n">2</span>정독도서관 &amp; 서울교육박물관</a></li><li><a href="#s3"><span class="n">3</span>소격서(昭格署) 터</a></li><li><a href="#s4"><span class="n">4</span>팔판동 팔판길</a></li><li><a href="#s5"><span class="n">5</span>삼청동문 암각서 &amp; 국무총리 서울공관 앞</a></li><li><a href="#s6"><span class="n">6</span>삼청동 돌계단길 (북촌 8경)</a></li><li><a href="#s7"><span class="n">7</span>금융연수원(번사창·북창 터) &amp; 옥호정 터</a></li><li><a href="#s8"><span class="n">8</span>뮤지엄한미 삼청 (본관·별관)</a></li><li><a href="#s9"><span class="n">9</span>삼청동천 개울가 (‘삼청동 베니스’ 물길)</a></li><li><a href="#s10"><span class="n">10</span>칠보사 &amp; 성제우물</a></li><li><a href="#s11"><span class="n">11</span>삼청공원 &amp; 숲속도서관</a></li></ol><div class="prog" id="prog"></div><a class="tomap" href="#route">🗺️ 전체 동선 지도 보기</a></nav>
+<nav class="toc"><h2>걸은 길</h2><ol><li><a href="#s1"><span class="n">1</span>감고당길 &amp; 감고당 터</a></li><li><a href="#s2"><span class="n">2</span>정독도서관 &amp; 서울교육박물관</a></li><li><a href="#s3"><span class="n">3</span>조선어학회 터</a></li><li><a href="#s4"><span class="n">4</span>종친부 경근당·옥첩당 (국립현대미술관 서울)</a></li><li><a href="#s5"><span class="n">5</span>소격서(昭格署) 터</a></li><li><a href="#s6"><span class="n">6</span>팔판동 팔판길</a></li><li><a href="#s7"><span class="n">7</span>삼청동문 암각서 &amp; 국무총리 서울공관 앞</a></li><li><a href="#s8"><span class="n">8</span>삼청동 돌계단길 (북촌 8경)</a></li><li><a href="#s9"><span class="n">9</span>금융연수원(번사창·북창 터) &amp; 옥호정 터</a></li><li><a href="#s10"><span class="n">10</span>뮤지엄한미 삼청 (본관·별관)</a></li><li><a href="#s11"><span class="n">11</span>삼청동천 개울가 (‘삼청동 베니스’ 물길)</a></li><li><a href="#s12"><span class="n">12</span>칠보사 &amp; 성제우물</a></li><li><a href="#s13"><span class="n">13</span>삼청공원 &amp; 숲속도서관</a></li></ol><div class="prog" id="prog"></div><a class="tomap" href="#route">🗺️ 전체 동선 지도 보기</a><br><a class=tomap href=#extra>🚶 함께 둘러보면 좋은 곳</a></nav>
 <section class="card" id="s1">
 <div class="head"><span class="num">1</span><h2>감고당길 &amp; 감고당 터</h2></div>
 <p class="sum">숙종 비 인현왕후가 폐위된 뒤 머물던 친정집 자리입니다. 영조가 붙인 집 이름 &#x27;감고당&#x27;이 지금은 길 이름으로 남았습니다.</p>
@@ -55,8 +55,30 @@ footer{max-width:720px;margin:0 auto;padding:20px 16px 40px;font-size:14px;color
 <p class="warn">⚠️ 주말에는 박물관과 대부분 자료실이 17시에 닫으니 시간을 미리 확인합니다.</p>
 <div class="maps"><a class="btn" href="https://map.naver.com/p/search/%EC%A0%95%EB%8F%85%EB%8F%84%EC%84%9C%EA%B4%80" target="_blank" rel="noopener">네이버 지도</a><a class="btn" href="https://map.kakao.com/?q=%EC%A0%95%EB%8F%85%EB%8F%84%EC%84%9C%EA%B4%80" target="_blank" rel="noopener">카카오맵</a><a class="btn" href="https://www.google.com/maps/search/?api=1&query=%EC%A0%95%EB%8F%85%EB%8F%84%EC%84%9C%EA%B4%80" target="_blank" rel="noopener">구글 지도</a></div>
 <label class="chk"><input type="checkbox" data-id="2"> 다녀왔어요</label>
-</section><div class="next">↓ 다음 3. 소격서(昭格署) 터까지 걸어서 약 3분 (약 250m, 추정)</div><section class="card" id="s3">
-<div class="head"><span class="num">3</span><h2>소격서(昭格署) 터</h2></div>
+</section><div class="next">↓ 다음 3. 조선어학회 터까지 걸어서 약 2분 (약 150m, 추정)</div><section class="card" id="s3">
+<div class="head"><span class="num">3</span><h2>조선어학회 터</h2></div>
+<p class="sum">일제강점기 조선어학회가 우리말 사전을 만들던 회관 자리입니다. 1942년 조선어학회 사건 전까지 이곳에서 사전 원고를 다듬었습니다.</p>
+<dl class="info"><dt>주소</dt><dd>종로구 화동 129-1 일대, 정독도서관 정문 앞 골목 (표석: 율곡로3길 74-15)</dd><dt>운영</dt><dd>길가 표석이라 언제든 무료로 볼 수 있습니다. 회관 건물은 개인 소유라 안에는 들어갈 수 없습니다.</dd><dt>머무는 시간</dt><dd>약 10분</dd></dl>
+<h3>꼭 볼 것</h3><ul class="see"><li>길가의 &#x27;조선어학회 터&#x27; 표석</li><li>표석 근처에 남은 2층 양옥 회관 건물(겉모습만)</li><li>정독도서관 정문에서 이어지는 화동 골목</li></ul>
+<h3>📷 사진 찍기 좋은 곳</h3><ul class="see"><li>표석과 뒤쪽 양옥 건물을 함께 담으면 장소의 의미가 살아납니다(위치 판단, 추정).</li></ul>
+<details><summary>자세한 이야기 펼치기</summary><p>조선어학회는 1921년 주시경의 제자들이 한글을 연구하려고 만든 조선어연구회가 뿌리입니다. 1931년 조선어학회로 이름을 바꿨고, 광복 뒤 한글학회로 이어졌습니다.</p><p>북촌 한옥을 대규모로 지어 공급한 건축업자 정세권이 1935년 이 2층 양옥을 지어 학회에 기증했습니다. 학회는 1935년 7월 11일 입주했고, 1층은 이극로의 살림집, 2층은 사무실 겸 사전편찬실로 썼습니다.</p><p>1942년 일제가 학회 회원들을 대거 잡아들인 조선어학회 사건으로 사전 편찬이 끊겼습니다. 서울시는 2007년 이 자리에 표석을 세웠습니다.</p><p>정세권은 가회동 31번지 일대 도시한옥을 지은 사람이기도 합니다. 그래서 이 회관은 &#x27;함께 둘러보면 좋은 곳&#x27;의 북촌 8경 한옥 골목과 이야기로 이어집니다.</p><p class="src">자료: 서울시 역사문화유적 표석, 내 손안에 서울(2019)</p></details>
+<div class="legend"><h4>전해지는 이야기</h4><p class="note">이런 이야기도 전합니다. 공식 기록과 다르거나 확인되지 않은 내용입니다.</p><ul><li>영화 〈말모이〉에는 학회가 한옥에서 일하는 것처럼 나오지만, 실제 회관은 2층 양옥이었다고 전합니다. 언론 보도 내용이며 공식 기록으로는 확인하지 못했습니다.</li></ul></div>
+<p class="warn">⚠️ 주민이 사는 좁은 골목이니 길을 막지 않도록 한쪽에 서서 봅니다.</p>
+<div class="maps"><a class="btn" href="https://map.naver.com/p/search/%EC%A1%B0%EC%84%A0%EC%96%B4%ED%95%99%ED%9A%8C%20%ED%84%B0%20%ED%99%94%EB%8F%99" target="_blank" rel="noopener">네이버 지도</a><a class="btn" href="https://map.kakao.com/?q=%EC%A1%B0%EC%84%A0%EC%96%B4%ED%95%99%ED%9A%8C%20%ED%84%B0%20%ED%99%94%EB%8F%99" target="_blank" rel="noopener">카카오맵</a><a class="btn" href="https://www.google.com/maps/search/?api=1&query=%EC%A1%B0%EC%84%A0%EC%96%B4%ED%95%99%ED%9A%8C%20%ED%84%B0%20%ED%99%94%EB%8F%99" target="_blank" rel="noopener">구글 지도</a></div>
+<label class="chk"><input type="checkbox" data-id="3"> 다녀왔어요</label>
+</section><div class="next">↓ 다음 4. 종친부 경근당·옥첩당 (국립현대미술관 서울)까지 걸어서 약 4분 (약 250m, 추정)</div><section class="card" id="s4">
+<div class="head"><span class="num">4</span><h2>종친부 경근당·옥첩당 (국립현대미술관 서울)</h2></div>
+<p class="sum">왕실 종친의 일을 맡던 정1품 관청 종친부의 중심 건물입니다. 1981년 다른 곳으로 옮겨졌다가 2013년 제자리로 돌아왔고, 2021년 보물이 됐습니다.</p>
+<dl class="info"><dt>주소</dt><dd>종로구 삼청로 30 국립현대미술관 서울 안</dd><dt>운영</dt><dd>종친부와 미술관 마당은 무료입니다. 미술관은 10:00~18:00(수·토 21:00까지)이고 1월 1일, 설날, 추석에 쉽니다. 전시는 전시마다 유료이고 수·토 18~21시와 매월 마지막 수요일은 무료입니다. 문의 02-3701-9500.</dd><dt>머무는 시간</dt><dd>약 20분</dd></dl>
+<h3>꼭 볼 것</h3><ul class="see"><li>고종 친필로 전하는 &#x27;경근당&#x27; 현판</li><li>경근당과 옥첩당을 잇는 구조와 높은 기단</li><li>종친부 마당 너머 미술관과 북악산</li></ul>
+<h3>📷 사진 찍기 좋은 곳</h3><ul class="see"><li>종친부 마당에서 경근당 정면과 뒤쪽 북악산을 함께 담는 구도(추정).</li></ul>
+<details><summary>자세한 이야기 펼치기</summary><p>종친부는 조선 관청 가운데 가장 높은 정1품아문의 하나입니다. 왕실 종친의 일을 맡았고, 역대 왕의 족보와 어진(초상화)을 보관했습니다.</p><p>지금의 경근당과 옥첩당은 흥선대원군이 종친부의 권한을 키우던 1866년(고종 3)에 다시 지었습니다. 경근당 현판은 고종의 친필입니다.</p><p>1981년 이 자리에 군 시설이 들어서면서 건물이 정독도서관 경내로 옮겨졌습니다. 미술관을 지으려고 2009~2011년 발굴했을 때 옛 기초가 확인되어, 2013년 원래 자리로 옮겨 복원했습니다.</p><p>옮긴 뒤에도 옛 부재를 많이 다시 써서 가치를 인정받았고, 2021년 12월 27일 보물로 지정됐습니다. 미술관 터는 1932년 경성의전 외래진료소에서 국군서울지구병원, 보안사로 쓰임이 이어졌습니다.</p><p class="src">자료: 국가유산청 보도자료(2013), 국가유산 디지털 서비스, 한국민족문화대백과, 국립현대미술관</p></details>
+<div class="legend"><h4>전해지는 이야기</h4><p class="note">이런 이야기도 전합니다. 공식 기록과 다르거나 확인되지 않은 내용입니다.</p><ul><li>1979년 10·26 때 박정희 대통령의 시신이 이곳 국군서울지구병원으로 옮겨졌다고 알려져 있습니다. 언론 보도 내용이며 공식 자료로는 확인하지 못했습니다.</li></ul></div>
+<p class="warn">⚠️ 미술관 행사 때는 마당 일부가 막힐 수 있습니다.</p>
+<div class="maps"><a class="btn" href="https://map.naver.com/p/search/%EC%A2%85%EC%B9%9C%EB%B6%80%20%EA%B2%BD%EA%B7%BC%EB%8B%B9" target="_blank" rel="noopener">네이버 지도</a><a class="btn" href="https://map.kakao.com/?q=%EC%A2%85%EC%B9%9C%EB%B6%80%20%EA%B2%BD%EA%B7%BC%EB%8B%B9" target="_blank" rel="noopener">카카오맵</a><a class="btn" href="https://www.google.com/maps/search/?api=1&query=%EC%A2%85%EC%B9%9C%EB%B6%80%20%EA%B2%BD%EA%B7%BC%EB%8B%B9" target="_blank" rel="noopener">구글 지도</a></div>
+<label class="chk"><input type="checkbox" data-id="4"> 다녀왔어요</label>
+</section><div class="next">↓ 다음 5. 소격서(昭格署) 터까지 걸어서 약 5분 (약 350m, 추정)</div><section class="card" id="s5">
+<div class="head"><span class="num">5</span><h2>소격서(昭格署) 터</h2></div>
 <p class="sum">조선 왕실이 도교식으로 하늘과 별에 제사를 지내던 관청 소격서가 있던 곳입니다. 동네 이름 소격동이 여기서 나왔습니다.</p>
 <dl class="info"><dt>주소</dt><dd>종로구 삼청로 66 (소격동 1-1) · 삼청파출소 왼쪽 보도</dd><dt>운영</dt><dd>길가 표석이라 언제든 무료로 볼 수 있습니다.</dd><dt>머무는 시간</dt><dd>약 5분</dd></dl>
 <h3>꼭 볼 것</h3><ul class="see"><li>삼청파출소 왼쪽 보도의 &#x27;소격서 터&#x27; 표석(2016년에 고친 문안)</li><li>소격동과 삼청동이 갈리는 삼청로</li><li>표석 앞을 지나는 삼청로 — 옛 삼청동천을 덮어 낸 길</li></ul>
@@ -65,9 +87,9 @@ footer{max-width:720px;margin:0 auto;padding:20px 16px 40px;font-size:14px;color
 <div class="legend"><h4>전해지는 이야기</h4><p class="note">이런 이야기도 전합니다. 공식 기록과 다르거나 확인되지 않은 내용입니다.</p><ul><li>조광조의 요구로 소격서가 1519년에 없어졌다는 설명이 있습니다. 기록과 다릅니다. 혁파는 1518년(중종 13)이고, 이듬해 기묘사화 뒤 다시 설치되었습니다.</li><li>삼청파출소 근처 한 식당 건물 안에 소격서 제단의 계단이 남아 있다는 답사기가 있습니다. 공식 기록으로는 확인되지 않습니다.</li></ul></div>
 <p class="warn">⚠️ 파출소 앞 좁은 보도라 오래 서 있지 말고 짧게 보고 이동합니다.</p>
 <div class="maps"><a class="btn" href="https://map.naver.com/p/search/%EC%82%BC%EC%B2%AD%ED%8C%8C%EC%B6%9C%EC%86%8C" target="_blank" rel="noopener">네이버 지도</a><a class="btn" href="https://map.kakao.com/?q=%EC%82%BC%EC%B2%AD%ED%8C%8C%EC%B6%9C%EC%86%8C" target="_blank" rel="noopener">카카오맵</a><a class="btn" href="https://www.google.com/maps/search/?api=1&query=%EC%82%BC%EC%B2%AD%ED%8C%8C%EC%B6%9C%EC%86%8C" target="_blank" rel="noopener">구글 지도</a></div>
-<label class="chk"><input type="checkbox" data-id="3"> 다녀왔어요</label>
-</section><div class="next">↓ 다음 4. 팔판동 팔판길까지 걸어서 약 3분 (약 200m, 추정)</div><section class="card" id="s4">
-<div class="head"><span class="num">4</span><h2>팔판동 팔판길</h2></div>
+<label class="chk"><input type="checkbox" data-id="5"> 다녀왔어요</label>
+</section><div class="next">↓ 다음 6. 팔판동 팔판길까지 걸어서 약 3분 (약 200m, 추정)</div><section class="card" id="s6">
+<div class="head"><span class="num">6</span><h2>팔판동 팔판길</h2></div>
 <p class="sum">판서 여덟 명이 살았다는 데서 이름이 나온 동네입니다. 낮은 집과 오래된 가게, 갤러리가 섞인 주거 골목입니다.</p>
 <dl class="info"><dt>주소</dt><dd>종로구 팔판길 일대(팔판동) · 삼청로 서쪽 골목</dd><dt>운영</dt><dd>골목은 언제든 무료로 지날 수 있습니다. 주민이 사는 곳이라 이른 아침과 밤에는 조용히 지납니다. 가게 영업시간은 가게마다 다릅니다.</dd><dt>머무는 시간</dt><dd>약 15분</dd></dl>
 <h3>꼭 볼 것</h3><ul class="see"><li>삼청로에서 한 블록 들어선 팔판길의 낮은 집과 작은 가게들</li><li>1940년부터 같은 자리라고 소개된 정육점(영업 여부는 현장 확인)</li><li>골목 북쪽에서 이어지는 국무총리 서울공관 쪽 길</li></ul>
@@ -76,9 +98,9 @@ footer{max-width:720px;margin:0 auto;padding:20px 16px 40px;font-size:14px;color
 <div class="legend"><h4>전해지는 이야기</h4><p class="note">이런 이야기도 전합니다. 공식 기록과 다르거나 확인되지 않은 내용입니다.</p><ul><li>강릉 김씨 집안에서 판서 여덟 명이 나와 동 이름이 생겼다는 이야기가 있습니다. 공식 기록으로는 확인되지 않습니다.</li><li>청와대 경호 때문에 이 골목에 높은 건물을 못 짓는다고 흔히 말합니다. 공식 근거는 확인하지 못했습니다. 북촌 지구단위계획의 층수 제한은 서울시 발표로 확인됩니다.</li></ul></div>
 <p class="warn">⚠️ 주민이 사는 골목이니 대문 앞에서 오래 머물거나 큰 소리를 내지 않습니다.</p>
 <div class="maps"><a class="btn" href="https://map.naver.com/p/search/%ED%8C%94%ED%8C%90%EA%B8%B8" target="_blank" rel="noopener">네이버 지도</a><a class="btn" href="https://map.kakao.com/?q=%ED%8C%94%ED%8C%90%EA%B8%B8" target="_blank" rel="noopener">카카오맵</a><a class="btn" href="https://www.google.com/maps/search/?api=1&query=%ED%8C%94%ED%8C%90%EA%B8%B8" target="_blank" rel="noopener">구글 지도</a></div>
-<label class="chk"><input type="checkbox" data-id="4"> 다녀왔어요</label>
-</section><div class="next">↓ 다음 5. 삼청동문 암각서 &amp; 국무총리 서울공관 앞까지 걸어서 약 3분 (약 200m, 추정)</div><section class="card" id="s5">
-<div class="head"><span class="num">5</span><h2>삼청동문 암각서 &amp; 국무총리 서울공관 앞</h2></div>
+<label class="chk"><input type="checkbox" data-id="6"> 다녀왔어요</label>
+</section><div class="next">↓ 다음 7. 삼청동문 암각서 &amp; 국무총리 서울공관 앞까지 걸어서 약 3분 (약 200m, 추정)</div><section class="card" id="s7">
+<div class="head"><span class="num">7</span><h2>삼청동문 암각서 &amp; 국무총리 서울공관 앞</h2></div>
 <p class="sum">삼청동 입구를 알리던 바위글씨 &#x27;三淸洞門&#x27;과, 조선 말 태화궁 터에 들어선 국무총리 서울공관이 마주 보는 곳입니다.</p>
 <dl class="info"><dt>주소</dt><dd>삼청동문 각자: 종로구 삼청동 63-1(공관 정문 맞은편 병풍바위) · 공관: 종로구 삼청로 95</dd><dt>운영</dt><dd>바위글씨는 앞 건물들에 가려 길에서는 거의 보이지 않습니다. 공관은 경호 시설이라 담장 밖에서만 볼 수 있고 일반 관람은 할 수 없습니다. 비용은 없습니다.</dd><dt>머무는 시간</dt><dd>약 15분</dd></dl>
 <h3>꼭 볼 것</h3><ul class="see"><li>공관 정문 맞은편 병풍바위 쪽(글씨는 건물에 가려 안 보일 수 있음)</li><li>공관 앞 삼청로 바닥의 네모난 덮개 — 아래로 삼청동천이 흐르는 흔적</li><li>공관 담장과 그 너머 숲</li><li>공관 앞에서 올려다보는 바위 절벽 사이 돌계단길</li></ul>
@@ -87,9 +109,9 @@ footer{max-width:720px;margin:0 auto;padding:20px 16px 40px;font-size:14px;color
 <div class="legend"><h4>전해지는 이야기</h4><p class="note">이런 이야기도 전합니다. 공식 기록과 다르거나 확인되지 않은 내용입니다.</p><ul><li>삼청동문을 인조 때 명필 김경문이 썼다는 설명이 언론에 자주 나옵니다. 숙종 8년으로 보는 서울시 안내와 다릅니다.</li><li>&#x27;삼청&#x27;은 산·물·사람이 맑아서 붙은 이름이라는 설과, 도교의 삼청전이 있어서 붙었다는 설이 함께 전합니다.</li><li>등나무 나이는 1976년 지정 때 900년이라는 발표가 있었습니다. 한국민족문화대백과는 약 750년, 다른 보도는 약 300년으로 적어 정확한 수령은 확인되지 않습니다.</li><li>태화궁을 고종이 새로 지은 궁이라고 소개하는 글이 있습니다. 실록위키는 건립 시기를 알 수 없고, 고종 때 경복궁 후원을 꾸미며 조성한 것으로 추정한다고만 적습니다.</li></ul></div>
 <p class="warn">⚠️ 공관은 경호 구역이니 정문 앞에 머물지 말고 근무자의 안내를 따릅니다.</p>
 <div class="maps"><a class="btn" href="https://map.naver.com/p/search/%EA%B5%AD%EB%AC%B4%EC%B4%9D%EB%A6%AC%20%EC%84%9C%EC%9A%B8%EA%B3%B5%EA%B4%80" target="_blank" rel="noopener">네이버 지도</a><a class="btn" href="https://map.kakao.com/?q=%EA%B5%AD%EB%AC%B4%EC%B4%9D%EB%A6%AC%20%EC%84%9C%EC%9A%B8%EA%B3%B5%EA%B4%80" target="_blank" rel="noopener">카카오맵</a><a class="btn" href="https://www.google.com/maps/search/?api=1&query=%EA%B5%AD%EB%AC%B4%EC%B4%9D%EB%A6%AC%20%EC%84%9C%EC%9A%B8%EA%B3%B5%EA%B4%80" target="_blank" rel="noopener">구글 지도</a></div>
-<label class="chk"><input type="checkbox" data-id="5"> 다녀왔어요</label>
-</section><div class="next">↓ 다음 6. 삼청동 돌계단길 (북촌 8경)까지 걸어서 약 2분 (약 100m, 추정)</div><section class="card" id="s6">
-<div class="head"><span class="num">6</span><h2>삼청동 돌계단길 (북촌 8경)</h2></div>
+<label class="chk"><input type="checkbox" data-id="7"> 다녀왔어요</label>
+</section><div class="next">↓ 다음 8. 삼청동 돌계단길 (북촌 8경)까지 걸어서 약 2분 (약 100m, 추정)</div><section class="card" id="s8">
+<div class="head"><span class="num">8</span><h2>삼청동 돌계단길 (북촌 8경)</h2></div>
 <p class="sum">서울시가 2008년 정한 북촌 8경의 마지막 장면입니다. 큰 암반을 통째로 깎아 만든 계단이라 단마다 모양이 다릅니다.</p>
 <dl class="info"><dt>주소</dt><dd>종로구 북촌로5나길에서 삼청로로 내려오는 돌계단</dd><dt>운영</dt><dd>야외 계단이라 언제든 무료로 지날 수 있습니다. 집들 사이로 난 길이라 조용히 오르내립니다.</dd><dt>머무는 시간</dt><dd>약 10분</dd></dl>
 <h3>꼭 볼 것</h3><ul class="see"><li>폭이 넓어졌다 좁아지는 울퉁불퉁한 바위 계단</li><li>계단 위쪽 길에서 보이는 한옥 지붕과 경복궁·인왕산 방향 전망</li><li>계단 아래 &#x27;북촌 8경&#x27; 사진 촬영 지점</li></ul>
@@ -98,9 +120,9 @@ footer{max-width:720px;margin:0 auto;padding:20px 16px 40px;font-size:14px;color
 <div class="legend"><h4>전해지는 이야기</h4><p class="note">이런 이야기도 전합니다. 공식 기록과 다르거나 확인되지 않은 내용입니다.</p><ul><li>계단을 조선시대에 깎았다는 말이 있습니다. 만든 시기는 공식 기록으로 확인되지 않습니다.</li></ul></div>
 <p class="warn">⚠️ 경사가 급하고 디딤돌이 고르지 않아 눈이나 비가 온 날에는 특히 미끄럽습니다.</p>
 <div class="maps"><a class="btn" href="https://map.naver.com/p/search/%EB%B6%81%EC%B4%8C8%EA%B2%BD%20%EC%82%BC%EC%B2%AD%EB%8F%99%20%EB%8F%8C%EA%B3%84%EB%8B%A8%EA%B8%B8" target="_blank" rel="noopener">네이버 지도</a><a class="btn" href="https://map.kakao.com/?q=%EB%B6%81%EC%B4%8C8%EA%B2%BD%20%EC%82%BC%EC%B2%AD%EB%8F%99%20%EB%8F%8C%EA%B3%84%EB%8B%A8%EA%B8%B8" target="_blank" rel="noopener">카카오맵</a><a class="btn" href="https://www.google.com/maps/search/?api=1&query=%EB%B6%81%EC%B4%8C8%EA%B2%BD%20%EC%82%BC%EC%B2%AD%EB%8F%99%20%EB%8F%8C%EA%B3%84%EB%8B%A8%EA%B8%B8" target="_blank" rel="noopener">구글 지도</a></div>
-<label class="chk"><input type="checkbox" data-id="6"> 다녀왔어요</label>
-</section><div class="next">↓ 다음 7. 금융연수원(번사창·북창 터) &amp; 옥호정 터까지 걸어서 약 3분 (약 250m, 추정)</div><section class="card" id="s7">
-<div class="head"><span class="num">7</span><h2>금융연수원(번사창·북창 터) &amp; 옥호정 터</h2></div>
+<label class="chk"><input type="checkbox" data-id="8"> 다녀왔어요</label>
+</section><div class="next">↓ 다음 9. 금융연수원(번사창·북창 터) &amp; 옥호정 터까지 걸어서 약 3분 (약 250m, 추정)</div><section class="card" id="s9">
+<div class="head"><span class="num">9</span><h2>금융연수원(번사창·북창 터) &amp; 옥호정 터</h2></div>
 <p class="sum">1884년 지은 조선 근대식 무기 관청 기기국의 건물 번사창이 연수원 안에 남아 있습니다. 조금 위 길가에는 순조의 장인 김조순의 별서 옥호정 터 표석이 있습니다.</p>
 <dl class="info"><dt>주소</dt><dd>번사창: 종로구 삼청로 118 한국금융연수원 안 · 옥호정 터 표석: 삼청로 131-1(삼청동 127) 보도</dd><dt>운영</dt><dd>번사창은 무료이며, 연수원 정문에서 출입 신청을 하고 들어갑니다. 내부는 볼 수 없고 바깥만 봅니다. 연수원 사정에 따라 출입이 제한될 수 있어 미리 문의하면 좋습니다(한국금융연수원 02-3700-1500). 옥호정 터 표석은 길가에 있어 언제든 볼 수 있습니다.</dd><dt>머무는 시간</dt><dd>약 20분</dd></dl>
 <h3>꼭 볼 것</h3><ul class="see"><li>회색 벽돌 벽에 붉은 벽돌 톱니 띠를 두른 번사창 외벽</li><li>화강석 아치 정문과 붉은 벽돌로 꾸민 옆문</li><li>연수원 앞 삼청로 — 옛 북창교 자리</li><li>삼청로 131-1 앞 &#x27;옥호정 터&#x27; 표석</li></ul>
@@ -109,9 +131,9 @@ footer{max-width:720px;margin:0 auto;padding:20px 16px 40px;font-size:14px;color
 <div class="legend"><h4>전해지는 이야기</h4><p class="note">이런 이야기도 전합니다. 공식 기록과 다르거나 확인되지 않은 내용입니다.</p><ul><li>번사창에서 신식 무기를 본격적으로 만들었다는 설명이 있습니다. 기술이 모자라 수입 무기와 고장 난 무기 수리가 중심이었다는 보도도 있어, 생산 실적은 공식 기록으로 확인하지 못했습니다.</li><li>〈옥호정도〉를 1815년에 그렸다는 설명이 있습니다. 기록과 다릅니다. 1815년은 그림 속 &#x27;을해벽&#x27; 각자에서 나온 조성 시기이고, 그림을 그린 해와 화가는 밝혀지지 않았습니다.</li><li>옥호정 터가 번사창 바로 길 건너라는 설명이 있습니다. 실제 표석은 연수원에서 삼청로를 따라 약 130m 북쪽 길가에 있고, 옥호정 본래 터는 삼청동 133번지 일대로 봅니다.</li><li>번사창을 &#x27;북창&#x27;이라 불렀다는 설명이 있습니다(서울신문 2018). 북창은 이 자리에 있던 선혜청 창고를 가리키는 이름으로 전하고, 번사창은 그 뒤에 들어선 기기국 건물입니다. 둘을 같은 건물로 보는 근거는 확인하지 못했습니다.</li></ul></div>
 <p class="warn">⚠️ 연수원은 교육 시설이니 출입 신청 뒤 번사창 주변만 조용히 둘러봅니다.</p>
 <div class="maps"><a class="btn" href="https://map.naver.com/p/search/%ED%95%9C%EA%B5%AD%EA%B8%88%EC%9C%B5%EC%97%B0%EC%88%98%EC%9B%90" target="_blank" rel="noopener">네이버 지도</a><a class="btn" href="https://map.kakao.com/?q=%ED%95%9C%EA%B5%AD%EA%B8%88%EC%9C%B5%EC%97%B0%EC%88%98%EC%9B%90" target="_blank" rel="noopener">카카오맵</a><a class="btn" href="https://www.google.com/maps/search/?api=1&query=%ED%95%9C%EA%B5%AD%EA%B8%88%EC%9C%B5%EC%97%B0%EC%88%98%EC%9B%90" target="_blank" rel="noopener">구글 지도</a></div>
-<label class="chk"><input type="checkbox" data-id="7"> 다녀왔어요</label>
-</section><div class="next">↓ 다음 8. 뮤지엄한미 삼청 (본관·별관)까지 걸어서 약 6분 (약 400m, 추정)</div><section class="card" id="s8">
-<div class="head"><span class="num">8</span><h2>뮤지엄한미 삼청 (본관·별관)</h2></div>
+<label class="chk"><input type="checkbox" data-id="9"> 다녀왔어요</label>
+</section><div class="next">↓ 다음 10. 뮤지엄한미 삼청 (본관·별관)까지 걸어서 약 6분 (약 400m, 추정)</div><section class="card" id="s10">
+<div class="head"><span class="num">10</span><h2>뮤지엄한미 삼청 (본관·별관)</h2></div>
 <p class="sum">2003년 국내 첫 사진 전문 미술관으로 출발한 한미사진미술관이 2022년 삼청동에 새로 연 곳입니다. 본관과 별관을 표 한 장으로 봅니다.</p>
 <dl class="info"><dt>주소</dt><dd>본관 종로구 삼청로9길 45 · 별관 삼청로11길 11</dd><dt>운영</dt><dd>화~일 10:00~18:00이고, 매주 월요일과 설·추석 연휴, 성탄절, 1월 1일에 쉽니다. 관람료는 본관·별관 통합권으로 성인 15,000원, 초중고생·만 65세 이상·종로구민(증빙 지참)·예술인패스 소지자 7,500원입니다. 미취학 아동 등은 무료이고, 매월 마지막 수요일 &#x27;문화가 있는 날&#x27;은 누구나 무료입니다. 성인 10인 이상 단체는 1인 1,000원 할인되고, 사전 예약과 당일 방문 모두 됩니다. 문의 02-733-1315.</dd><dt>머무는 시간</dt><dd>약 60분</dd></dl>
 <h3>꼭 볼 것</h3><ul class="see"><li>가운데 &#x27;물의 정원&#x27;을 세 블록이 감싸는 본관</li><li>지하 1층 멀티홀의 7m 높이 전면 벽</li><li>저온 수장고와 이어진 무반사 유리 수장고 쇼케이스</li><li>기존 3층 건물을 고친 별관과 옥상 루프탑</li></ul>
@@ -120,9 +142,9 @@ footer{max-width:720px;margin:0 auto;padding:20px 16px 40px;font-size:14px;color
 <div class="legend"><h4>전해지는 이야기</h4><p class="note">이런 이야기도 전합니다. 공식 기록과 다르거나 확인되지 않은 내용입니다.</p><ul><li>본관을 건축가 민현식이 설계했고 2022년 12월 21일 개관했다는 내용, 국내 처음으로 저온·냉장 수장고를 갖췄다는 내용은 언론 보도에 근거합니다. 미술관 공식 누리집에서는 확인하지 못했습니다.</li></ul></div>
 <p class="warn">⚠️ 월요일은 휴관이고, 배낭 크기 이상의 짐은 전시장에 가져갈 수 없어 지하 1층 사물함에 맡깁니다.</p>
 <div class="maps"><a class="btn" href="https://map.naver.com/p/search/%EB%AE%A4%EC%A7%80%EC%97%84%ED%95%9C%EB%AF%B8%20%EC%82%BC%EC%B2%AD" target="_blank" rel="noopener">네이버 지도</a><a class="btn" href="https://map.kakao.com/?q=%EB%AE%A4%EC%A7%80%EC%97%84%ED%95%9C%EB%AF%B8%20%EC%82%BC%EC%B2%AD" target="_blank" rel="noopener">카카오맵</a><a class="btn" href="https://www.google.com/maps/search/?api=1&query=%EB%AE%A4%EC%A7%80%EC%97%84%ED%95%9C%EB%AF%B8%20%EC%82%BC%EC%B2%AD" target="_blank" rel="noopener">구글 지도</a></div>
-<label class="chk"><input type="checkbox" data-id="8"> 다녀왔어요</label>
-</section><div class="next">↓ 다음 9. 삼청동천 개울가 (‘삼청동 베니스’ 물길)까지 걸어서 약 2분 (약 100m, 추정)</div><section class="card" id="s9">
-<div class="head"><span class="num">9</span><h2>삼청동천 개울가 (‘삼청동 베니스’ 물길)</h2></div>
+<label class="chk"><input type="checkbox" data-id="10"> 다녀왔어요</label>
+</section><div class="next">↓ 다음 11. 삼청동천 개울가 (‘삼청동 베니스’ 물길)까지 걸어서 약 2분 (약 100m, 추정)</div><section class="card" id="s11">
+<div class="head"><span class="num">11</span><h2>삼청동천 개울가 (‘삼청동 베니스’ 물길)</h2></div>
 <p class="sum">덮이지 않고 남은 삼청동천(중학천) 상류 물길입니다. 종로구가 2013~2015년 오수관을 분리하고 폭을 넓혀 맑은 실개천으로 정비했습니다.</p>
 <dl class="info"><dt>주소</dt><dd>종로구 삼청동 1-11 일대(운룡마을) · 삼청로11길 안쪽</dd><dt>운영</dt><dd>마을 안 물길이라 언제든 무료로 볼 수 있습니다. 주민이 사는 곳이니 조용히 둘러봅니다.</dd><dt>머무는 시간</dt><dd>약 15분</dd></dl>
 <h3>꼭 볼 것</h3><ul class="see"><li>집과 집 사이로 흐르는 실개천과 징검다리</li><li>물가의 수양버들과 조경석</li><li>물길 옆 바위에 &#x27;운룡천(雲龍泉)&#x27; 각자가 남은 샘(뮤지엄한미 별관 아래쪽, 현장 확인)</li><li>골목 어귀에서 올려다보는 북악산 능선</li></ul>
@@ -131,9 +153,9 @@ footer{max-width:720px;margin:0 auto;padding:20px 16px 40px;font-size:14px;color
 <div class="legend"><h4>전해지는 이야기</h4><p class="note">이런 이야기도 전합니다. 공식 기록과 다르거나 확인되지 않은 내용입니다.</p><ul><li>&#x27;삼청동 베니스&#x27;는 물길 양쪽에 집이 늘어선 모습을 두고 붙은 별칭입니다. 공식 명칭은 아닙니다.</li><li>운룡천 샘물을 정조 수라상에 올렸다는 이야기가 있습니다. 공식 기록으로는 확인되지 않습니다.</li><li>삼청동천이 청계천의 &#x27;본류&#x27;라는 설명이 있습니다(중앙일보 2010). 공식 기록으로는 확인되지 않습니다. 서울시는 인왕산 백운동천도 청계천이 발원하는 물길로 소개해, 삼청동천은 청계천으로 드는 여러 물길 가운데 하나로 봅니다.</li><li>삼청동천이 덮인 해를 1960년대 말로 적은 기사도 있습니다(서울신문 2018). 1957년, 1965년 등 자료마다 달라 정확한 복개 시기는 공식 기록으로 확인되지 않습니다.</li><li>운룡마을 이름이 칠보사 옆 계곡에 있던 활터 &#x27;운룡정&#x27;에서 왔다는 이야기가 있습니다(서울신문 2018). 공식 기록으로는 확인되지 않습니다.</li></ul></div>
 <p class="warn">⚠️ 비가 많이 온 뒤에는 물이 불어나니 물가와 징검다리에 가까이 가지 않습니다.</p>
 <div class="maps"><a class="btn" href="https://map.naver.com/p/search/%EC%82%BC%EC%B2%AD%EB%A1%9C11%EA%B8%B8" target="_blank" rel="noopener">네이버 지도</a><a class="btn" href="https://map.kakao.com/?q=%EC%82%BC%EC%B2%AD%EB%A1%9C11%EA%B8%B8" target="_blank" rel="noopener">카카오맵</a><a class="btn" href="https://www.google.com/maps/search/?api=1&query=%EC%82%BC%EC%B2%AD%EB%A1%9C11%EA%B8%B8" target="_blank" rel="noopener">구글 지도</a></div>
-<label class="chk"><input type="checkbox" data-id="9"> 다녀왔어요</label>
-</section><div class="next">↓ 다음 10. 칠보사 &amp; 성제우물까지 걸어서 약 2분 (약 100m, 추정)</div><section class="card" id="s10">
-<div class="head"><span class="num">10</span><h2>칠보사 &amp; 성제우물</h2></div>
+<label class="chk"><input type="checkbox" data-id="11"> 다녀왔어요</label>
+</section><div class="next">↓ 다음 12. 칠보사 &amp; 성제우물까지 걸어서 약 2분 (약 100m, 추정)</div><section class="card" id="s12">
+<div class="head"><span class="num">12</span><h2>칠보사 &amp; 성제우물</h2></div>
 <p class="sum">1958년 문을 연 작은 도심 사찰로, 1622년 왕실이 발원한 목조석가여래좌상(보물)을 모셨습니다. 절 위쪽에는 북두칠성 제사에 썼다는 성제우물이 있습니다.</p>
 <dl class="info"><dt>주소</dt><dd>칠보사: 종로구 삼청로9길 51(삼청동 4) · 성제우물: 삼청로9길 62 주택 아래(칠보사에서 약 60m 위)</dd><dt>운영</dt><dd>사찰 경내와 우물은 무료로 볼 수 있습니다. 사찰 개방 시간은 공지된 것을 찾지 못했습니다(칠보사 02-732-1424). 예불 중에는 법당 출입을 삼갑니다.</dd><dt>머무는 시간</dt><dd>약 20분</dd></dl>
 <h3>꼭 볼 것</h3><ul class="see"><li>큰법당의 보물 &#x27;서울 칠보사 목조석가여래좌상&#x27;(높이 117cm)</li><li>큰법당 옆 고목</li><li>칠보사에서 약 60m 위 성제우물과 작은 기와지붕</li><li>우물 앞에서 내려다보는 삼청동 지붕들</li></ul>
@@ -142,9 +164,9 @@ footer{max-width:720px;margin:0 auto;padding:20px 16px 40px;font-size:14px;color
 <div class="legend"><h4>전해지는 이야기</h4><p class="note">이런 이야기도 전합니다. 공식 기록과 다르거나 확인되지 않은 내용입니다.</p><ul><li>성제우물 물을 정조의 수라상에 올렸다는 이야기가 널리 전합니다. 공식 기록으로는 확인되지 않습니다. 1924년 기사도 정조가 아니라 고종 때 어수 이야기를 적었습니다.</li><li>1932년 춘성 스님이 세운 &#x27;삼각사&#x27;가 칠보사의 시작이라는 설이 있습니다. 이를 뒷받침할 사료는 전하지 않습니다.</li><li>큰법당 옆 고목은 500년 넘은 느티나무라고도, 회화나무라고도 전합니다. 수종과 수령은 확인되지 않았습니다.</li><li>성제우물 물을 도교 관청 소격서의 별 제사에 썼다는 이야기도 전합니다(채널A 2014 등). 공식 기록으로는 확인되지 않습니다. 1924년 기사는 무당의 칠성 제사를 유래로 들었습니다.</li><li>성제우물 위쪽 바위의 &#x27;기천석(祈天石)&#x27; 각자를 두고, 장동 김씨가 권력이 이어지기를 하늘에 빌며 새겼다는 이야기가 있습니다. 공식 기록으로는 확인되지 않습니다. 바위에 새긴 &#x27;함풍 3년 계축&#x27;은 1853년에 해당합니다.</li></ul></div>
 <p class="warn">⚠️ 사찰이므로 예불 시간에는 조용히 하고, 불상을 찍기 전에 사찰에 먼저 묻습니다.</p>
 <div class="maps"><a class="btn" href="https://map.naver.com/p/search/%EC%B9%A0%EB%B3%B4%EC%82%AC%20%EC%84%9C%EC%9A%B8%20%EC%A2%85%EB%A1%9C%EA%B5%AC%20%EC%82%BC%EC%B2%AD%EB%A1%9C9%EA%B8%B8%2051" target="_blank" rel="noopener">네이버 지도</a><a class="btn" href="https://map.kakao.com/?q=%EC%B9%A0%EB%B3%B4%EC%82%AC%20%EC%84%9C%EC%9A%B8%20%EC%A2%85%EB%A1%9C%EA%B5%AC%20%EC%82%BC%EC%B2%AD%EB%A1%9C9%EA%B8%B8%2051" target="_blank" rel="noopener">카카오맵</a><a class="btn" href="https://www.google.com/maps/search/?api=1&query=%EC%B9%A0%EB%B3%B4%EC%82%AC%20%EC%84%9C%EC%9A%B8%20%EC%A2%85%EB%A1%9C%EA%B5%AC%20%EC%82%BC%EC%B2%AD%EB%A1%9C9%EA%B8%B8%2051" target="_blank" rel="noopener">구글 지도</a></div>
-<label class="chk"><input type="checkbox" data-id="10"> 다녀왔어요</label>
-</section><div class="next">↓ 다음 11. 삼청공원 &amp; 숲속도서관까지 걸어서 약 6분 (약 400m, 추정)</div><section class="card" id="s11">
-<div class="head"><span class="num">11</span><h2>삼청공원 &amp; 숲속도서관</h2></div>
+<label class="chk"><input type="checkbox" data-id="12"> 다녀왔어요</label>
+</section><div class="next">↓ 다음 13. 삼청공원 &amp; 숲속도서관까지 걸어서 약 6분 (약 400m, 추정)</div><section class="card" id="s13">
+<div class="head"><span class="num">13</span><h2>삼청공원 &amp; 숲속도서관</h2></div>
 <p class="sum">1940년 3월 12일 지정된 도시계획공원 140곳 가운데 제1호입니다. 공원 입구에는 옛 매점을 고친 숲속도서관이 있습니다.</p>
 <dl class="info"><dt>주소</dt><dd>삼청공원: 종로구 북촌로 134-1 · 숲속도서관: 북촌로 134-3(공원 입구)</dd><dt>운영</dt><dd>공원은 상시 개방이고 무료입니다. 숲속도서관은 화~일 10:00~19:00이고, 매주 월요일과 1월 1일, 설·추석 연휴에 쉽니다. 장서 점검 등으로 임시 휴관할 때가 있습니다(도서관 02-734-3900, 공원 02-2148-2832). 공원 안에서는 야영·취사·불 피우기가 금지되고, 음식물 반입도 자제하도록 안내합니다.</dd><dt>머무는 시간</dt><dd>약 45분</dd></dl>
 <h3>꼭 볼 것</h3><ul class="see"><li>통창 너머로 숲이 보이는 숲속도서관 좌식 열람석</li><li>공원 입구에서 계곡을 따라 이어지는 산책로와 약수터</li><li>정몽주와 그 어머니의 시조비</li><li>봄이면 꽃을 피우는 오래된 벚나무들</li></ul>
@@ -153,20 +175,21 @@ footer{max-width:720px;margin:0 auto;padding:20px 16px 40px;font-size:14px;color
 <div class="legend"><h4>전해지는 이야기</h4><p class="note">이런 이야기도 전합니다. 공식 기록과 다르거나 확인되지 않은 내용입니다.</p><ul><li>밤에 삼청공원에 함께 온 연인은 결혼한다는 말이 전해 옵니다. 종로구 관광 안내에도 &#x27;설&#x27;로 소개되어 있습니다.</li><li>삼청공원이 &#x27;삼청동천에 공원을 만들자&#x27;는 여론에 따라 생겼다는 설명이 있습니다(서울신문 2018). 공식 기록으로는 확인되지 않습니다. 서울시는 1940년 3월 12일 공원 지정 사실만 적습니다.</li></ul></div>
 <p class="warn">⚠️ 겨울에는 17시 무렵 해가 져 산책로가 금방 어두워지니 일찍 내려옵니다.</p>
 <div class="maps"><a class="btn" href="https://map.naver.com/p/search/%EC%82%BC%EC%B2%AD%EA%B3%B5%EC%9B%90%20%EC%88%B2%EC%86%8D%EB%8F%84%EC%84%9C%EA%B4%80" target="_blank" rel="noopener">네이버 지도</a><a class="btn" href="https://map.kakao.com/?q=%EC%82%BC%EC%B2%AD%EA%B3%B5%EC%9B%90%20%EC%88%B2%EC%86%8D%EB%8F%84%EC%84%9C%EA%B4%80" target="_blank" rel="noopener">카카오맵</a><a class="btn" href="https://www.google.com/maps/search/?api=1&query=%EC%82%BC%EC%B2%AD%EA%B3%B5%EC%9B%90%20%EC%88%B2%EC%86%8D%EB%8F%84%EC%84%9C%EA%B4%80" target="_blank" rel="noopener">구글 지도</a></div>
-<label class="chk"><input type="checkbox" data-id="11"> 다녀왔어요</label>
+<label class="chk"><input type="checkbox" data-id="13"> 다녀왔어요</label>
 </section>
+<div class="next"></div><section class="card" id="extra"><h2>🚶 함께 둘러보면 좋은 곳</h2><p class="small">동선에는 넣지 않았지만 가까워서 따로 들르기 좋은 곳입니다.</p><div class="xitem"><h3>서울공예박물관 (안동별궁 터)</h3><p>세종이 아들 영응대군의 집을 지은 터에 안동별궁이 들어서 1882년과 1906년 순종의 가례를 치렀습니다. 풍문여고를 거쳐 2021년 박물관이 됐고, 가례 120주년 전시가 2027년 8월 29일까지 무료로 열립니다.</p><p class="small">위치: 감고당길 입구, 1번에서 걸어서 약 3분(추정)<br>운영: 무료, 10:00~18:00, 월요일(공휴일이면 개관)·1월 1일 휴관, 02-6450-7000</p><div class="maps"><a class="btn" href="https://map.naver.com/p/search/%EC%84%9C%EC%9A%B8%EA%B3%B5%EC%98%88%EB%B0%95%EB%AC%BC%EA%B4%80" target="_blank" rel="noopener">네이버 지도</a><a class="btn" href="https://map.kakao.com/?q=%EC%84%9C%EC%9A%B8%EA%B3%B5%EC%98%88%EB%B0%95%EB%AC%BC%EA%B4%80" target="_blank" rel="noopener">카카오맵</a><a class="btn" href="https://www.google.com/maps/search/?api=1&query=%EC%84%9C%EC%9A%B8%EA%B3%B5%EC%98%88%EB%B0%95%EB%AC%BC%EA%B4%80" target="_blank" rel="noopener">구글 지도</a></div></div><div class="xitem"><h3>안국동 윤보선가 (사적)</h3><p>1870년 지은 상류 가옥입니다. 윤보선은 대통령 재임 중에도 청와대가 아닌 이 집에서 집무를 봤고, 박영효가 잠시 머물기도 했습니다.</p><p class="small">위치: 감고당길 한 블록 동쪽 윤보선길, 1번에서 약 3분(추정)<br>운영: 후손이 사는 개인 주택이라 비공개, 대문과 담장만 볼 수 있음</p><p class="small">참고: 매입 연도는 국가유산청 1910년경, 기념사업회 1918년으로 자료가 엇갈립니다.</p><div class="maps"><a class="btn" href="https://map.naver.com/p/search/%EC%95%88%EA%B5%AD%EB%8F%99%20%EC%9C%A4%EB%B3%B4%EC%84%A0%EA%B0%80" target="_blank" rel="noopener">네이버 지도</a><a class="btn" href="https://map.kakao.com/?q=%EC%95%88%EA%B5%AD%EB%8F%99%20%EC%9C%A4%EB%B3%B4%EC%84%A0%EA%B0%80" target="_blank" rel="noopener">카카오맵</a><a class="btn" href="https://www.google.com/maps/search/?api=1&query=%EC%95%88%EA%B5%AD%EB%8F%99%20%EC%9C%A4%EB%B3%B4%EC%84%A0%EA%B0%80" target="_blank" rel="noopener">구글 지도</a></div></div><div class="xitem"><h3>복정(福井) 우물</h3><p>궁중에서만 쓰던 우물로 평소엔 자물쇠를 채우고 정월대보름에만 백성이 물을 길을 수 있었다는 이야기가 있습니다. 2011년 종로구가 복원했습니다.</p><p class="small">위치: 소격서 터에서 동쪽 골목 약 2분, 옛 목욕탕 굴뚝 아래<br>운영: 길가, 무료·상시. 마실 수 없음</p><p class="small">참고: 궁중 전용 이야기는 옛 표석 문안 수준이며 현행 공식 설명은 확인하지 못했습니다.</p><div class="maps"><a class="btn" href="https://map.naver.com/p/search/%EB%B3%B5%EC%A0%95%EC%9A%B0%EB%AC%BC" target="_blank" rel="noopener">네이버 지도</a><a class="btn" href="https://map.kakao.com/?q=%EB%B3%B5%EC%A0%95%EC%9A%B0%EB%AC%BC" target="_blank" rel="noopener">카카오맵</a><a class="btn" href="https://www.google.com/maps/search/?api=1&query=%EB%B3%B5%EC%A0%95%EC%9A%B0%EB%AC%BC" target="_blank" rel="noopener">구글 지도</a></div></div><div class="xitem"><h3>북촌 8경 한옥 골목 (가회동 31번지 일대)</h3><p>1930년대 정세권 등이 지어 분양한 도시한옥이 모인 곳입니다. 기와지붕 너머로 도심이 보이는 북촌의 대표 풍경이고, 6번 돌계단길과 짝을 이룹니다.</p><p class="small">위치: 6번 돌계단길 위쪽, 걸어서 3~5분 오르막(추정)<br>운영: 무료. 관광 방문은 10:00~17:00만 가능(그 밖 시간 과태료 10만 원)</p><p class="small">참고: 5경·6경의 &#x27;오름·내림&#x27; 이름은 자료마다 반대로 적혀 있습니다.</p><div class="maps"><a class="btn" href="https://map.naver.com/p/search/%EA%B0%80%ED%9A%8C%EB%8F%99%2031%EB%B2%88%EC%A7%80" target="_blank" rel="noopener">네이버 지도</a><a class="btn" href="https://map.kakao.com/?q=%EA%B0%80%ED%9A%8C%EB%8F%99%2031%EB%B2%88%EC%A7%80" target="_blank" rel="noopener">카카오맵</a><a class="btn" href="https://www.google.com/maps/search/?api=1&query=%EA%B0%80%ED%9A%8C%EB%8F%99%2031%EB%B2%88%EC%A7%80" target="_blank" rel="noopener">구글 지도</a></div></div><div class="xitem"><h3>가회동 백인제가옥</h3><p>1913년 한상룡이 압록강 흑송으로 지은 근대 한옥입니다. 사랑채 일부가 2층입니다. 1944년 외과의사 백인제가 사들였고 2015년 박물관으로 열렸습니다.</p><p class="small">위치: 정독도서관 동쪽, 북촌로를 돌아 약 6~8분(추정)<br>운영: 무료, 09:00~18:00(입장 17:30), 월요일·1월 1일 휴관. 내부는 해설 예약자만, 02-724-0200</p><div class="maps"><a class="btn" href="https://map.naver.com/p/search/%EB%B0%B1%EC%9D%B8%EC%A0%9C%EA%B0%80%EC%98%A5" target="_blank" rel="noopener">네이버 지도</a><a class="btn" href="https://map.kakao.com/?q=%EB%B0%B1%EC%9D%B8%EC%A0%9C%EA%B0%80%EC%98%A5" target="_blank" rel="noopener">카카오맵</a><a class="btn" href="https://www.google.com/maps/search/?api=1&query=%EB%B0%B1%EC%9D%B8%EC%A0%9C%EA%B0%80%EC%98%A5" target="_blank" rel="noopener">구글 지도</a></div></div><div class="xitem"><h3>말바위 전망대 (한양도성 백악구간)</h3><p>한양도성 성곽과 서울 도심이 한눈에 내려다보이는 전망 지점입니다. 이름은 &#x27;끝(末) 바위&#x27;설과 말을 매던 바위설이 있습니다.</p><p class="small">위치: 삼청공원 숲속도서관에서 숲길 오르막 편도 약 20분(추정)<br>운영: 무료, 자율 입산. 겨울 권장 09:00~17:00</p><p class="small">참고: 2025~2026년 보수 통제 공지가 있었으니 출발 전 한양도성 누리집을 확인하세요.</p><div class="maps"><a class="btn" href="https://map.naver.com/p/search/%EB%A7%90%EB%B0%94%EC%9C%84%20%EC%A0%84%EB%A7%9D%EB%8C%80" target="_blank" rel="noopener">네이버 지도</a><a class="btn" href="https://map.kakao.com/?q=%EB%A7%90%EB%B0%94%EC%9C%84%20%EC%A0%84%EB%A7%9D%EB%8C%80" target="_blank" rel="noopener">카카오맵</a><a class="btn" href="https://www.google.com/maps/search/?api=1&query=%EB%A7%90%EB%B0%94%EC%9C%84%20%EC%A0%84%EB%A7%9D%EB%8C%80" target="_blank" rel="noopener">구글 지도</a></div></div></section><div class="next"></div>
 <section class="card routemap" id="route"><h2>🗺️ 전체 동선 지도</h2>
-<p class="small">번호 핀이 걷는 순서입니다. 선은 지점끼리 이은 순서일 뿐 실제 골목길과는 다릅니다. 지점 사이 직선거리를 합하면 약 2.3km(추정)입니다. 핀을 누르면 이름이 보입니다.</p>
+<p class="small">번호 핀이 걷는 순서입니다. 선은 지점끼리 이은 순서일 뿐 실제 골목길과는 다릅니다. 지점 사이 직선거리를 합하면 약 2.9km(추정)입니다. 핀을 누르면 이름이 보입니다.</p>
 <div id="map"></div>
 </section>
 </main>
 <footer>사실 설명은 국가유산포털·한국민족문화대백과·서울시 등 공식 자료를 우선으로 했고, 공식 자료가 없는 부분은 언론 보도로 보완했습니다. 확인되지 않은 이야기는 '전해지는 이야기'로 따로 적었습니다. 운영 정보는 바뀔 수 있으니 방문 전 확인하세요. 걷는 시간은 직선거리로 계산한 추정치입니다. 지도 © OpenStreetMap 기여자</footer>
 <script src="https://unpkg.com/leaflet@1.9.4/dist/leaflet.js"></script>
 <script>
-const K='sc11-visited';let v=JSON.parse(localStorage.getItem(K)||'{}');
-function upd(){const n=Object.values(v).filter(Boolean).length;document.getElementById('prog').textContent='다녀온 곳 '+n+' / 11';}
+const K='sc13-visited';let v=JSON.parse(localStorage.getItem(K)||'{}');
+function upd(){const n=Object.values(v).filter(Boolean).length;document.getElementById('prog').textContent='다녀온 곳 '+n+' / 13';}
 document.querySelectorAll('.chk input').forEach(b=>{b.checked=!!v[b.dataset.id];b.addEventListener('change',()=>{v[b.dataset.id]=b.checked;localStorage.setItem(K,JSON.stringify(v));upd();});});upd();
-const P=[[37.577885, 126.982451, "감고당길 & 감고당 터"], [37.5807507, 126.9829621, "정독도서관 & 서울교육박물관"], [37.581451, 126.981158, "소격서(昭格署) 터"], [37.5829525, 126.9809839, "팔판동 팔판길"], [37.5837541, 126.9822294, "삼청동문 암각서 & 국무총리 서울공관 앞"], [37.5845117, 126.9824639, "삼청동 돌계단길 (북촌 8경)"], [37.5860605, 126.9826773, "금융연수원(번사창·북창 터) & 옥호정 터"], [37.588281, 126.9808789, "뮤지엄한미 삼청 (본관·별관)"], [37.5889656, 126.9805566, "삼청동천 개울가 (‘삼청동 베니스’ 물길)"], [37.588398, 126.980572, "칠보사 & 성제우물"], [37.5885914, 126.9839565, "삼청공원 & 숲속도서관"]];
+const P=[[37.577885, 126.982451, "감고당길 & 감고당 터"], [37.5807507, 126.9829621, "정독도서관 & 서울교육박물관"], [37.5797, 126.9833, "조선어학회 터"], [37.57906, 126.98135, "종친부 경근당·옥첩당 (국립현대미술관 서울)"], [37.581451, 126.981158, "소격서(昭格署) 터"], [37.5829525, 126.9809839, "팔판동 팔판길"], [37.5837541, 126.9822294, "삼청동문 암각서 & 국무총리 서울공관 앞"], [37.5845117, 126.9824639, "삼청동 돌계단길 (북촌 8경)"], [37.5860605, 126.9826773, "금융연수원(번사창·북창 터) & 옥호정 터"], [37.588281, 126.9808789, "뮤지엄한미 삼청 (본관·별관)"], [37.5889656, 126.9805566, "삼청동천 개울가 (‘삼청동 베니스’ 물길)"], [37.588398, 126.980572, "칠보사 & 성제우물"], [37.5885914, 126.9839565, "삼청공원 & 숲속도서관"]];
 try{const m=L.map('map',{scrollWheelZoom:false});
 L.tileLayer('https://{s}.tile.openstreetmap.org/{z}/{x}/{y}.png',{maxZoom:19,attribution:'© OpenStreetMap'}).addTo(m);
 const ll=P.map(p=>[p[0],p[1]]);
