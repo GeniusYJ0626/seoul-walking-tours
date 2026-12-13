@@ -5,12 +5,13 @@
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <title>삼청동 물길 답사 · 골라 걷기</title>
 <meta name="description" content="삼청동 일대 19곳 가운데 가고 싶은 곳을 고르면 동선과 설명을 보여 주는 도보 답사 앱">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Noto+Sans+KR:wght@400;700&display=swap">
 <link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/orioncactus/pretendard@v1.3.9/dist/web/variable/pretendardvariable-dynamic-subset.min.css">
 <link rel="stylesheet" href="https://unpkg.com/leaflet@1.9.4/dist/leaflet.css">
 <style>
 :root{--bg:#faf7f2;--card:#fff;--ink:#22201c;--muted:#6b645a;--line:#e6dfd3;--accent:#c85a32;--water:#2f6f8f}
 *{box-sizing:border-box}
-body{margin:0;font-family:"Pretendard Variable",Pretendard,-apple-system,"Apple SD Gothic Neo","Noto Sans KR",sans-serif;background:var(--bg);color:var(--ink);font-size:18px;line-height:1.7;word-break:keep-all}
+body{margin:0;font-family:"Pretendard Variable",Pretendard,"Noto Sans KR",-apple-system,"Apple SD Gothic Neo",sans-serif;background:var(--bg);color:var(--ink);font-size:18px;line-height:1.7;word-break:keep-all}
 header{padding:28px 20px 12px;max-width:760px;margin:0 auto}
 header h1{font-size:28px;line-height:1.3;margin:0 0 8px}
 header p{margin:0;color:var(--muted);font-size:16px}
@@ -23,7 +24,7 @@ h2{font-size:21px;margin:28px 4px 10px}
 .item.on{border-color:var(--accent);box-shadow:0 0 0 1px var(--accent) inset}
 .item input{width:26px;height:26px;margin-top:3px;accent-color:var(--accent);flex:0 0 auto}
 .item .t{flex:1;min-width:0}
-.item .nm,.route button{font:inherit;font-weight:700;font-size:18px;color:#1d5fa8;background:none;border:0;padding:0;text-align:left;text-decoration:underline;text-decoration-color:#9dbbe0;text-decoration-thickness:2px;text-underline-offset:4px;cursor:pointer}
+.item .nm{font:inherit;font-weight:700;font-size:18px;color:#1d5fa8;background:none;border:0;padding:0;text-align:left;text-decoration:underline;text-decoration-color:#9dbbe0;text-decoration-thickness:2px;text-underline-offset:4px;cursor:pointer}
 .more{display:inline-block;margin-left:6px;padding:1px 8px;border-radius:999px;background:#e6eef9;color:#1d5fa8;font-size:13.5px;font-weight:700;text-decoration:none;vertical-align:2px;white-space:nowrap}
 .item .sm{font-size:15.5px;color:var(--muted);margin-top:4px}
 .item .no{flex:0 0 auto;width:30px;height:30px;border-radius:50%;background:var(--accent);color:#fff;font-weight:700;font-size:15px;display:flex;align-items:center;justify-content:center;visibility:hidden}
@@ -55,6 +56,12 @@ h2{font-size:21px;margin:28px 4px 10px}
 .sheetbtns{display:flex;gap:8px;flex-wrap:wrap;margin-top:12px}
 .sheetbtns a,.sheetbtns button{font:inherit;font-size:15px;font-weight:700;padding:8px 14px;border-radius:10px;border:1px solid var(--line);background:#fff;color:var(--ink);text-decoration:none}
 .sheetbtns .pri{background:var(--accent);color:#fff;border-color:var(--accent)}
+.route li.stopli{padding:0;border:2px solid #9dbbe0;background:#f4f8fd}
+.route .stop{display:flex;align-items:center;gap:8px;width:100%;font:inherit;font-weight:700;font-size:18px;color:var(--ink);background:none;border:0;padding:14px;text-align:left;cursor:pointer;text-decoration:none}
+.route .stop .sn{flex:1;min-width:0}
+.route .stop .go{flex:0 0 auto;font-size:14.5px;color:#fff;background:#1d5fa8;border-radius:999px;padding:5px 11px;white-space:nowrap}
+.route .stop:active{background:#e6eef9}
+.hint{margin:-4px 4px 10px;color:#1d5fa8;font-weight:700;font-size:16px}
 </style>
 </head>
 <body>
@@ -68,8 +75,10 @@ h2{font-size:21px;margin:28px 4px 10px}
 <ul class="list" id="list"></ul>
 
 <h2 id="maph">2. 지도에서 동선 보기</h2>
+<p class="hint">👆 번호 핀을 눌러도 설명이 열립니다.</p>
 <div id="map"></div>
 <h2>3. 걷는 순서</h2>
+<p class="hint">👆 장소를 누르면 자세한 이야기가 열립니다.</p>
 <div id="route"></div>
 <p class="total" style="font-size:14px">걷는 시간은 직선거리에 1.3을 곱해 1분에 70m로 잡은 추정치입니다. 오르막과 골목은 반영하지 않았습니다.</p>
 </main>
@@ -128,7 +137,7 @@ function update(){
   if(!R.length){rt.innerHTML='<p class="empty">아직 고른 곳이 없습니다. 위 목록에서 체크해 주세요.</p>';return}
   let tot=0,out='<ul class="route">';
   R.forEach((p,i)=>{
-    out+=`<li><span class="n">${i+1}</span><button data-id="${p.id}">${h(p.name)}<span class="more">설명 ›</span></button></li>`;
+    out+=`<li class="stopli"><button class="stop" data-id="${p.id}"><span class="n">${i+1}</span><span class="sn">${h(p.name)}</span><span class="go">설명 보기 ›</span></button></li>`;
     if(i<R.length-1){const m=mins(p,R[i+1]);tot+=m;out+=`<li class="leg">↓ 걸어서 약 ${m}분 (추정) · <a href="https://map.kakao.com/link/by/walk/${encodeURIComponent(p.name)},${p.lat},${p.lng}/${encodeURIComponent(R[i+1].name)},${R[i+1].lat},${R[i+1].lng}" target="_blank" rel="noopener">길찾기(카카오맵)</a></li>`}
   });
   out+='</ul>';
