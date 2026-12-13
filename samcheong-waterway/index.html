@@ -166,7 +166,7 @@ function openSheet(id){
   const p=P[id];const on=sel.has(id);
   document.getElementById('sheetin').innerHTML=`<div class="sheettop"><button class="x2" onclick="closeSheet()">✕ 닫기</button></div>
   <h3>${h(p.name)}</h3><div class="meta">${h(p.addr)}${p.stay?' · 머무는 시간 '+h(p.stay):''}</div>
-  <div class="sheetbtns"><button class="${on?'':'pri'}" onclick="toggle(${id})">${on?'동선에서 빼기':'동선에 넣기'}</button><a href="#" onclick="openKmap(${id});return false">카카오맵</a><a href="https://map.naver.com/p/search/${encodeURIComponent(p.name)}" target="_blank" rel="noopener">네이버 지도(앱)</a></div>
+  <div class="sheetbtns"><button class="${on?'':'pri'}" onclick="toggle(${id})">${on?'동선에서 빼기':'동선에 넣기'}</button><a href="#" onclick="openKmap(${id});return false">카카오맵</a></div>
   <p style="margin-top:16px">${h(p.summary)}</p>
   ${sec('📖 자세한 이야기',ps(p.story))}
   ${p.legend&&p.legend.length?`<h4>💬 전해지는 이야기</h4><div class="legend">${ps(p.legend)}</div>`:''}
