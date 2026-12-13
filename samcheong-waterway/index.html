@@ -79,6 +79,16 @@ h2{font-size:21px;margin:28px 4px 10px}
 .maphead{display:flex;align-items:center;justify-content:space-between;gap:8px}
 .maphead h2{margin-right:0}
 .bar button{cursor:pointer}
+.day{display:flex;gap:10px;flex-wrap:wrap;align-items:flex-end;background:#fff;border:1px solid var(--line);border-radius:14px;padding:14px;margin:0 0 6px}
+.day label{display:flex;flex-direction:column;font-size:14.5px;color:var(--muted);gap:4px}
+.day input{font:inherit;font-size:17px;padding:8px 10px;border:1px solid var(--line);border-radius:10px;background:#fff;color:var(--ink)}
+.day button{font:inherit;font-size:15px;padding:9px 14px;border-radius:999px;border:1px solid var(--line);background:#fff;color:var(--ink)}
+.dsum{margin:6px 4px 0;font-size:15.5px;color:var(--muted)}
+.st{display:inline-block;margin-top:6px;padding:3px 10px;border-radius:8px;font-size:14.5px;font-weight:700;line-height:1.45}
+.st.ok{background:#e5f4e8;color:#1f6b33}.st.no{background:#fde4e1;color:#b3261e}.st.warn{background:#fff1d6;color:#8a5300}.st.info{background:#eef0f3;color:#4a4f57}
+.route .stop .st{margin:4px 0 0;font-size:13.5px}
+.route .stop .sn small{display:block;font-weight:400;font-size:14px;color:var(--muted)}
+.dnote{font-size:13.5px;color:var(--muted);margin:6px 4px 0}
 </style>
 </head>
 <body>
@@ -87,6 +97,9 @@ h2{font-size:21px;margin:28px 4px 10px}
 <p>안국역에서 삼청공원까지 삼청동 일대 19곳입니다. 가고 싶은 곳을 고르면 지도에 순서대로 길이 그려집니다. 이름을 누르면 설명이 나옵니다.</p>
 </header>
 <main>
+<h2 id="dayh">📅 가는 날 확인 <span style="font-size:15px;font-weight:400;color:var(--muted)">(선택)</span></h2>
+<div class="day"><label>날짜<input type="date" id="dd"></label><label>출발 시각<input type="time" id="dt" value="10:00" step="600"></label><button id="dclr">지우기</button></div>
+<p class="dsum" id="dsum">날짜를 고르면 곳마다 그날 볼 수 있는지, 몇 시까지 들어가야 하는지 표시합니다.</p>
 <h2 id="listh">1. 가고 싶은 곳 고르기</h2>
 <div class="tools"><button id="all">모두 고르기</button><button id="none">모두 지우기</button></div>
 <ul class="list" id="list"></ul>
@@ -127,8 +140,71 @@ function ordered(){return P.filter(p=>sel.has(p.id))}
 function dist(a,b){const R=6371000,t=Math.PI/180,dl=(b.lat-a.lat)*t,dn=(b.lng-a.lng)*t;const x=Math.sin(dl/2)**2+Math.cos(a.lat*t)*Math.cos(b.lat*t)*Math.sin(dn/2)**2;return 2*R*Math.asin(Math.sqrt(x))}
 function mins(a,b){return Math.max(1,Math.round(dist(a,b)*1.3/70))}
 
+
+const HRS={"0":{"k":"any"},
+"1":{"k":"hrs","o":"10:00","c":"18:00","l":"17:30","off":[1],"holOpen":1,"offMD":["01-01"]},
+"2":{"k":"out","n":"개인 주택이라 대문과 담장만 볼 수 있습니다"},
+"3":{"k":"hrs","o":"09:00","c":"18:00","wkend":"17:00","offNth":[[3,1],[3,3]],"offHol":1,"base":"any","what":"도서관·교육박물관"},
+"4":{"k":"hrs","o":"09:00","c":"18:00","l":"17:30","off":[1],"holOpen":1,"offMD":["01-01"],"what":"바깥 자유관람"},
+"5":{"k":"any"},
+"6":{"k":"hrs","o":"10:00","c":"18:00","late":{"3":"21:00","6":"21:00"},"offMD":["01-01"],"offSC":1},
+"7":{"k":"any"},"8":{"k":"any"},
+"9":{"k":"any","n":"주민 사는 골목이라 이른 아침·밤엔 조용히"},
+"10":{"k":"out","n":"공관은 담장 밖에서만 봅니다"},
+"11":{"k":"any"},
+"12":{"k":"win","o":"10:00","c":"17:00","n":"관광 방문은 10:00~17:00만 됩니다(어기면 과태료)"},
+"13":{"k":"ask","n":"연수원 정문 출입 신청, 미리 문의(02-3700-1500)"},
+"14":{"k":"hrs","o":"10:00","c":"18:00","off":[1],"offSC":1,"offMD":["12-25","01-01"]},
+"15":{"k":"any"},
+"16":{"k":"any","n":"개방 시간 공지 없음, 예불 중엔 법당 출입 삼가기"},
+"17":{"k":"hrs","o":"10:00","c":"19:00","off":[1],"offMD":["01-01"],"offSC":1,"base":"any","what":"숲속도서관"},
+"18":{"k":"rec","m":[11,12,1,2],"o":"09:00","c":"17:00","n":"겨울(11~2월) 권장 시간 09:00~17:00"}}
+;
+const HOL={"2026-12-25":"성탄절","2027-01-01":"1월 1일","2027-02-06":"설 연휴","2027-02-07":"설날","2027-02-08":"설 연휴","2027-02-09":"대체공휴일","2027-03-01":"삼일절","2027-05-05":"어린이날","2027-05-13":"부처님오신날","2027-06-06":"현충일","2027-07-17":"제헌절","2027-07-19":"대체공휴일","2027-08-15":"광복절","2027-08-16":"대체공휴일","2027-09-14":"추석 연휴","2027-09-15":"추석","2027-09-16":"추석 연휴","2027-10-03":"개천절","2027-10-04":"대체공휴일","2027-10-09":"한글날","2027-10-11":"대체공휴일","2027-12-25":"성탄절","2027-12-27":"대체공휴일"};
+const SC=["2027-02-06","2027-02-07","2027-02-08","2027-09-14","2027-09-15","2027-09-16"];
+const WD='일월화수목금토';
+let DAY=null,T0=600;
+const ymd=d=>d.toISOString().slice(0,10);
+const tm=s=>{const[a,b]=s.split(':').map(Number);return a*60+b};
+const hm=m=>String(Math.floor(m/60)%24).padStart(2,'0')+':'+String(m%60).padStart(2,'0');
+function dParse(s){const[y,m,d]=s.split('-').map(Number);return new Date(Date.UTC(y,m-1,d))}
+function isHol(d){return !!HOL[ymd(d)]}
+function stayMin(p){const s=String(p.stay||'');let m=s.match(/(\d+)\s*시간/);if(m)return +m[1]*60;m=s.match(/(\d+)/);return m?Math.min(+m[1],120):20}
+function closedOn(r,d){
+  const w=d.getUTCDay(),k=ymd(d),md=k.slice(5),hol=isHol(d);
+  if(r.offMD&&r.offMD.includes(md))return HOL[k]||md.replace('-','월 ')+'일';
+  if(r.offSC&&SC.includes(k))return HOL[k];
+  if(r.offHol&&hol)return HOL[k];
+  if(r.off&&r.off.includes(w)){if(!(r.holOpen&&hol))return WD[w]+'요일'}
+  if(r.offNth){for(const[x,n]of r.offNth){if(w===x&&Math.ceil(d.getUTCDate()/7)===n)return n+'째 '+WD[x]+'요일'}}
+  if(r.holOpen&&!hol&&r.off){let q=new Date(d),back=0;do{q=new Date(q.getTime()-864e5);back++}while(isHol(q)&&!r.off.includes(q.getUTCDay())&&back<6);if(back>=1&&isHol(q)&&r.off.includes(q.getUTCDay()))return '공휴일 다음 날'}
+  return null}
+function status(p,arr){
+  const r=HRS[p.id];if(!r||!DAY)return null;
+  const d=DAY,w=d.getUTCDay(),mo=d.getUTCMonth()+1,n=r.n?' · '+r.n:'';
+  if(r.k==='any')return{c:'ok',t:'언제든 볼 수 있음'+n};
+  if(r.k==='out')return{c:'info',t:'바깥만 볼 수 있음'+n};
+  if(r.k==='ask'){if(r.off&&r.off.includes(w))return{c:'no',t:WD[w]+'요일 쉼'+n};return{c:'warn',t:'미리 확인 필요'+n}}
+  if(r.k==='win'){const o=tm(r.o),c=tm(r.c);if(arr!=null&&(arr<o||arr>=c))return{c:'no',t:'도착 약 '+hm(arr)+', 시간 밖'+n};return{c:'warn',t:r.o+'~'+r.c+'만 관광 방문'+n}}
+  if(r.k==='rec'){if(r.m.includes(mo)){if(arr!=null&&(arr<tm(r.o)||arr>=tm(r.c)))return{c:'warn',t:'도착 약 '+hm(arr)+', 권장 시간('+r.o+'~'+r.c+') 밖'};return{c:'ok',t:'볼 수 있음 · '+r.n}}return{c:'ok',t:'언제든 볼 수 있음'}}
+  const what=r.what?r.what+' ':'',base=r.base==='any'?' (밖은 언제든)':r.base==='out'?' (밖에서는 언제든)':'';
+  const cl=closedOn(r,d);if(cl)return{c:r.base?'warn':'no',t:what+'휴관('+cl+')'+base+n};
+  let c=r.c,l=r.l;if(r.late&&r.late[w])c=r.late[w];if(r.wkend&&(w===0||w===6||isHol(d)))c=r.wkend;
+  if(r.win&&r.win.m.includes(mo)){c=r.win.c;l=r.win.l}
+  const last=l||c,ch=r.chk?' · '+r.chk:'';
+  if(arr!=null){if(arr>=tm(last))return{c:r.base?'warn':'no',t:'도착 약 '+hm(arr)+', '+what+'입장 '+last+' 마감 지남'+base+ch};
+    if(arr<tm(r.o))return{c:'warn',t:'도착 약 '+hm(arr)+', '+what+r.o+' 개관'+ch};
+    return{c:'ok',t:'도착 약 '+hm(arr)+' · '+what+last+'까지 입장'+ch+n}}
+  return{c:'ok',t:what+r.o+'~'+c+(l?' · 입장 '+l+'까지':'')+ch+n}}
+function chip(s){return s?`<span class="st ${s.c}">${h(s.t)}</span>`:''}
+function arrivals(R){const a={};let t=T0;R.forEach((p,i)=>{if(i>0)t+=mins(R[i-1],p);a[p.id]=t;t+=stayMin(p)});return a}
+function loadDay(){try{const v=JSON.parse(localStorage.getItem(KEY+'-day')||'{}');if(v.d){dd.value=v.d}if(v.t)dt.value=v.t}catch(e){}readDay()}
+function readDay(){DAY=dd.value?dParse(dd.value):null;T0=tm(dt.value||'10:00');try{localStorage.setItem(KEY+'-day',JSON.stringify({d:dd.value,t:dt.value}))}catch(e){}
+  const ds=document.getElementById('dsum');
+  if(!DAY){ds.textContent='날짜를 고르면 곳마다 그날 볼 수 있는지, 몇 시까지 들어가야 하는지 표시합니다.';return}
+  const k=ymd(DAY);ds.textContent=`${DAY.getUTCFullYear()}년 ${DAY.getUTCMonth()+1}월 ${DAY.getUTCDate()}일 ${WD[DAY.getUTCDay()]}요일${HOL[k]?' ('+HOL[k]+')':''} · ${dt.value} 출발 기준입니다. 고른 곳은 걷는 순서대로 도착 시각(추정)도 봅니다.`}
 const list=document.getElementById('list');
-list.innerHTML=P.map(p=>`<li class="item" id="it${p.id}"><input type="checkbox" id="c${p.id}" aria-label="${h(p.name)} 고르기"><div class="t"><button class="nm" data-id="${p.id}">${h(p.name)}</button><div class="sm">${h(p.summary)}</div></div>${p.img?`<img class="th" src="${p.img}" alt="" loading="lazy">`:''}<span class="no" id="no${p.id}"></span></li>`).join('');
+list.innerHTML=P.map(p=>`<li class="item" id="it${p.id}"><input type="checkbox" id="c${p.id}" aria-label="${h(p.name)} 고르기"><div class="t"><button class="nm" data-id="${p.id}">${h(p.name)}</button><div class="sm">${h(p.summary)}</div><div id="st${p.id}"></div></div>${p.img?`<img class="th" src="${p.img}" alt="" loading="lazy">`:''}<span class="no" id="no${p.id}"></span></li>`).join('');
 list.addEventListener('change',e=>{if(e.target.type!=='checkbox')return;const id=+e.target.id.slice(1);e.target.checked?sel.add(id):sel.delete(id);update()});
 document.addEventListener('click',e=>{const b=e.target.closest('[data-id]');if(b){openSheet(+b.dataset.id)}});
 document.getElementById('all').onclick=()=>{P.forEach(p=>sel.add(p.id));update()};
@@ -144,6 +220,7 @@ function update(){
   const R=ordered();
   P.forEach(p=>{const on=sel.has(p.id);document.getElementById('c'+p.id).checked=on;document.getElementById('it'+p.id).classList.toggle('on',on)});
   R.forEach((p,i)=>document.getElementById('no'+p.id).textContent=i+1);
+  const AR=arrivals(R);P.forEach(p=>{document.getElementById('st'+p.id).innerHTML=chip(status(p,sel.has(p.id)?AR[p.id]:null))});
   layer.clearLayers();
   P.filter(p=>!sel.has(p.id)).forEach(p=>{
     L.marker([p.lat,p.lng],{icon:L.divIcon({className:'',html:'<div class="dot"></div>',iconSize:[14,14],iconAnchor:[7,7]})})
@@ -157,11 +234,11 @@ function update(){
   if(!R.length){rt.innerHTML='<p class="empty">아직 고른 곳이 없습니다. 위 목록에서 체크해 주세요.</p>';return}
   let tot=0,out='<ul class="route">';
   R.forEach((p,i)=>{
-    out+=`<li class="stopli"><button class="stop" data-id="${p.id}"><span class="n">${i+1}</span><span class="sn">${h(p.name)}</span><span class="go">›</span></button></li>`;
+    out+=`<li class="stopli"><button class="stop" data-id="${p.id}"><span class="n">${i+1}</span><span class="sn">${h(p.name)}${DAY?chip(status(p,AR[p.id])):''}</span><span class="go">›</span></button></li>`;
     if(i<R.length-1){const m=mins(p,R[i+1]);tot+=m;out+=`<li class="leg">↓ 걸어서 약 ${m}분 (추정) · <a href="#" onclick="openWalk(${p.id},${R[i+1].id});return false">길찾기(카카오맵)</a></li>`}
   });
   out+='</ul>';
-  rt.innerHTML=out+`<p class="total">${R.length}곳 · 지점 사이 걷는 시간 합계 약 ${tot}분 (추정, 관람 시간 제외)</p>`;
+  rt.innerHTML=out+`<p class="total">${R.length}곳 · 지점 사이 걷는 시간 합계 약 ${tot}분 (추정, 관람 시간 제외)</p>`+(DAY?`<p class="dnote">도착 시각은 출발 시각에 걷는 시간과 곳마다 머무는 시간(안내가 없으면 20분)을 더한 추정입니다. 공휴일은 2027년 12월까지 넣었고, 운영 정보는 바뀔 수 있으니 방문 전 확인하세요.</p>`:'');
 }
 
 function sec(t,b){return b?`<h4>${t}</h4>${b}`:''}
@@ -177,7 +254,7 @@ function openSheet(id){
   ${p.legend&&p.legend.length?`<h4>💬 전해지는 이야기</h4><div class="legend">${ps(p.legend)}</div>`:''}
   ${sec('📷 사진 찍기 좋은 곳',ul(p.photo))}
   ${sec('👀 꼭 볼 것',ul(p.see))}
-  ${sec('🕘 관람 정보',p.ops?`<p>${h(p.ops)}</p>`:'')}
+  ${sec('🕘 관람 정보',(DAY?`<p>${chip(status(p,sel.has(id)?arrivals(ordered())[id]:null))}</p>`:'')+(p.ops?`<p>${h(p.ops)}</p>`:''))}
   ${p.warn?`<h4>⚠️ 주의</h4><div class="warn">${h(p.warn)}</div>`:''}
   ${p.src?`<div class="src">자료: ${h(p.src)}</div>`:''}`;
   document.getElementById('sheet').classList.add('open');
@@ -199,7 +276,10 @@ document.getElementById('share').onclick=async()=>{
   if(navigator.share){try{await navigator.share({title:'삼청동 물길 답사 내 코스',url});return}catch(e){}}
   try{await navigator.clipboard.writeText(url);alert('내 코스 링크를 복사했습니다.')}catch(e){prompt('이 링크를 복사하세요',url)}
 };
-load();update();
+const dd=document.getElementById('dd'),dt=document.getElementById('dt');
+[dd,dt].forEach(x=>x.addEventListener('change',()=>{readDay();update()}));
+document.getElementById('dclr').onclick=()=>{dd.value='';readDay();update()};
+load();loadDay();update();
 </script>
 </body>
 </html>
