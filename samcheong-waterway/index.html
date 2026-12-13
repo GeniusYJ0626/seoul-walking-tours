@@ -23,7 +23,8 @@ h2{font-size:21px;margin:28px 4px 10px}
 .item.on{border-color:var(--accent);box-shadow:0 0 0 1px var(--accent) inset}
 .item input{width:26px;height:26px;margin-top:3px;accent-color:var(--accent);flex:0 0 auto}
 .item .t{flex:1;min-width:0}
-.item .nm{font:inherit;font-weight:700;font-size:18px;color:var(--ink);background:none;border:0;padding:0;text-align:left;text-decoration:underline;text-decoration-color:var(--line);text-underline-offset:4px}
+.item .nm,.route button{font:inherit;font-weight:700;font-size:18px;color:#1d5fa8;background:none;border:0;padding:0;text-align:left;text-decoration:underline;text-decoration-color:#9dbbe0;text-decoration-thickness:2px;text-underline-offset:4px;cursor:pointer}
+.more{display:inline-block;margin-left:6px;padding:1px 8px;border-radius:999px;background:#e6eef9;color:#1d5fa8;font-size:13.5px;font-weight:700;text-decoration:none;vertical-align:2px;white-space:nowrap}
 .item .sm{font-size:15.5px;color:var(--muted);margin-top:4px}
 .item .no{flex:0 0 auto;width:30px;height:30px;border-radius:50%;background:var(--accent);color:#fff;font-weight:700;font-size:15px;display:flex;align-items:center;justify-content:center;visibility:hidden}
 .item.on .no{visibility:visible}
@@ -33,7 +34,6 @@ h2{font-size:21px;margin:28px 4px 10px}
 .route{list-style:none;margin:12px 0 0;padding:0}
 .route li{background:#fff;border:1px solid var(--line);border-radius:12px;padding:10px 14px;margin-bottom:6px}
 .route .leg{font-size:14.5px;color:var(--muted);padding:2px 14px 8px 44px;background:none;border:0}
-.route button{font:inherit;font-weight:700;background:none;border:0;padding:0;color:var(--ink);text-align:left}
 .route .n{display:inline-flex;width:26px;height:26px;border-radius:50%;background:var(--accent);color:#fff;font-size:14px;align-items:center;justify-content:center;margin-right:8px}
 .total{margin:10px 4px;color:var(--muted);font-size:15.5px}
 .empty{color:var(--muted);margin:8px 4px}
@@ -100,7 +100,7 @@ function dist(a,b){const R=6371000,t=Math.PI/180,dl=(b.lat-a.lat)*t,dn=(b.lng-a.
 function mins(a,b){return Math.max(1,Math.round(dist(a,b)*1.3/70))}
 
 const list=document.getElementById('list');
-list.innerHTML=P.map(p=>`<li class="item" id="it${p.id}"><input type="checkbox" id="c${p.id}" aria-label="${h(p.name)} 고르기"><div class="t"><button class="nm" data-id="${p.id}">${h(p.name)}</button><div class="sm">${h(p.summary)}</div></div><span class="no" id="no${p.id}"></span></li>`).join('');
+list.innerHTML=P.map(p=>`<li class="item" id="it${p.id}"><input type="checkbox" id="c${p.id}" aria-label="${h(p.name)} 고르기"><div class="t"><button class="nm" data-id="${p.id}">${h(p.name)}<span class="more">설명 ›</span></button><div class="sm">${h(p.summary)}</div></div><span class="no" id="no${p.id}"></span></li>`).join('');
 list.addEventListener('change',e=>{if(e.target.type!=='checkbox')return;const id=+e.target.id.slice(1);e.target.checked?sel.add(id):sel.delete(id);update()});
 document.addEventListener('click',e=>{const b=e.target.closest('[data-id]');if(b){openSheet(+b.dataset.id)}});
 document.getElementById('all').onclick=()=>{P.forEach(p=>sel.add(p.id));update()};
@@ -128,8 +128,8 @@ function update(){
   if(!R.length){rt.innerHTML='<p class="empty">아직 고른 곳이 없습니다. 위 목록에서 체크해 주세요.</p>';return}
   let tot=0,out='<ul class="route">';
   R.forEach((p,i)=>{
-    out+=`<li><span class="n">${i+1}</span><button data-id="${p.id}">${h(p.name)}</button></li>`;
-    if(i<R.length-1){const m=mins(p,R[i+1]);tot+=m;out+=`<li class="leg">↓ 걸어서 약 ${m}분 (추정) · <a href="https://www.google.com/maps/dir/?api=1&origin=${p.lat},${p.lng}&destination=${R[i+1].lat},${R[i+1].lng}&travelmode=walking" target="_blank" rel="noopener">길찾기</a></li>`}
+    out+=`<li><span class="n">${i+1}</span><button data-id="${p.id}">${h(p.name)}<span class="more">설명 ›</span></button></li>`;
+    if(i<R.length-1){const m=mins(p,R[i+1]);tot+=m;out+=`<li class="leg">↓ 걸어서 약 ${m}분 (추정) · <a href="https://map.kakao.com/link/by/walk/${encodeURIComponent(p.name)},${p.lat},${p.lng}/${encodeURIComponent(R[i+1].name)},${R[i+1].lat},${R[i+1].lng}" target="_blank" rel="noopener">길찾기(카카오맵)</a></li>`}
   });
   out+='</ul>';
   rt.innerHTML=out+`<p class="total">${R.length}곳 · 지점 사이 걷는 시간 합계 약 ${tot}분 (추정, 관람 시간 제외)</p>`;
@@ -142,7 +142,7 @@ function openSheet(id){
   const p=P[id];const on=sel.has(id);
   document.getElementById('sheetin').innerHTML=`<button class="x" aria-label="닫기" onclick="closeSheet()">×</button>
   <h3>${h(p.name)}</h3><div class="meta">${h(p.addr)}${p.stay?' · 머무는 시간 '+h(p.stay):''}</div>
-  <div class="sheetbtns"><button class="${on?'':'pri'}" onclick="toggle(${id})">${on?'동선에서 빼기':'동선에 넣기'}</button><a href="https://www.google.com/maps/search/?api=1&query=${p.lat},${p.lng}" target="_blank" rel="noopener">지도 앱에서 열기</a></div>
+  <div class="sheetbtns"><button class="${on?'':'pri'}" onclick="toggle(${id})">${on?'동선에서 빼기':'동선에 넣기'}</button><a href="https://map.kakao.com/link/map/${encodeURIComponent(p.name)},${p.lat},${p.lng}" target="_blank" rel="noopener">카카오맵</a><a href="https://map.naver.com/p/search/${encodeURIComponent(p.name)}" target="_blank" rel="noopener">네이버 지도</a></div>
   <p style="margin-top:16px">${h(p.summary)}</p>
   ${sec('🕘 관람 정보',p.ops?`<p>${h(p.ops)}</p>`:'')}
   ${sec('👀 꼭 볼 것',ul(p.see))}
