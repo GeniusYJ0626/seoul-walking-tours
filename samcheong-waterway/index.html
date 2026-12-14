@@ -89,6 +89,17 @@ h2{font-size:21px;margin:28px 4px 10px}
 .route .stop .st{margin:4px 0 0;font-size:13.5px}
 .route .stop .sn small{display:block;font-weight:400;font-size:14px;color:var(--muted)}
 .dnote{font-size:13.5px;color:var(--muted);margin:6px 4px 0}
+
+/* 목록 카드: 이름 줄 오른쪽에 작은 사진, 요약은 전체 폭 두 줄 */
+.item{display:grid!important;grid-template-columns:auto 1fr auto;grid-template-areas:"cb nm r" "sm sm sm" "sw sw sw";column-gap:12px;row-gap:6px;align-items:center}
+.item input{grid-area:cb;margin-top:0}
+.item .nm{grid-area:nm;min-width:0}
+.item .r{grid-area:r;position:relative;display:flex;align-items:center}
+.item .th{width:56px;height:56px}
+.item .r .th+.no{position:absolute;top:-8px;left:-8px;box-shadow:0 0 0 2px #fff}
+.item .sm{grid-area:sm;margin-top:0;display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden}
+.item .sw{grid-area:sw}
+.item .sw:empty{display:none}
 </style>
 </head>
 <body>
@@ -204,7 +215,7 @@ function readDay(){DAY=dd.value?dParse(dd.value):null;T0=tm(dt.value||'10:00');t
   if(!DAY){ds.textContent='날짜를 고르면 곳마다 그날 볼 수 있는지, 몇 시까지 들어가야 하는지 표시합니다.';return}
   const k=ymd(DAY);ds.textContent=`${DAY.getUTCFullYear()}년 ${DAY.getUTCMonth()+1}월 ${DAY.getUTCDate()}일 ${WD[DAY.getUTCDay()]}요일${HOL[k]?' ('+HOL[k]+')':''} · ${dt.value} 출발 기준입니다. 고른 곳은 걷는 순서대로 도착 시각(추정)도 봅니다.`}
 const list=document.getElementById('list');
-list.innerHTML=P.map(p=>`<li class="item" id="it${p.id}"><input type="checkbox" id="c${p.id}" aria-label="${h(p.name)} 고르기"><div class="t"><button class="nm" data-id="${p.id}">${h(p.name)}</button><div class="sm">${h(p.summary)}</div><div id="st${p.id}"></div></div>${p.img?`<img class="th" src="${p.img}" alt="" loading="lazy">`:''}<span class="no" id="no${p.id}"></span></li>`).join('');
+list.innerHTML=P.map(p=>`<li class="item" id="it${p.id}"><input type="checkbox" id="c${p.id}" aria-label="${h(p.name)} 고르기"><button class="nm" data-id="${p.id}">${h(p.name)}</button><div class="r">${p.img?`<img class="th" src="${p.img}" alt="" loading="lazy">`:''}<span class="no" id="no${p.id}"></span></div><div class="sm">${h(p.summary)}</div><div class="sw" id="st${p.id}"></div></li>`).join('');
 list.addEventListener('change',e=>{if(e.target.type!=='checkbox')return;const id=+e.target.id.slice(1);e.target.checked?sel.add(id):sel.delete(id);update()});
 document.addEventListener('click',e=>{const b=e.target.closest('[data-id]');if(b){openSheet(+b.dataset.id)}});
 document.getElementById('all').onclick=()=>{P.forEach(p=>sel.add(p.id));update()};
