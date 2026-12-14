@@ -14,7 +14,7 @@
 18곳 · [페이지 열기](https://geniusyj0626.github.io/seoul-walking-tours/chungjeongno-sungnyemun/)
 
 ### 🏛️ 경희궁에서 경교장까지
-7곳, 약 3.5km · [페이지 열기](https://geniusyj0626.github.io/seoul-walking-tours/gyeonghuigung-gyeonggyojang/)
+29곳 골라 걷기 · [페이지 열기](https://geniusyj0626.github.io/seoul-walking-tours/gyeonghuigung-gyeonggyojang/)
 
 ### ⛰️ 북한산 우이동 · 수유 4.19로 · 방학동 인문 답사
 13곳, 1박 2일 · [페이지 열기](https://geniusyj0626.github.io/seoul-walking-tours/bukhansan-ui-banghak/)
@@ -36,7 +36,7 @@ index.html                          코스 목록 페이지
 chungjeongno-sungnyemun/index.html  충정로에서 숭례문까지 18곳 도보 답사
 france-embassy-13/index.html        (새 주소로 이동하는 안내 페이지)
 france-embassy-10/index.html        (새 주소로 이동하는 안내 페이지)
-gyeonghuigung-gyeonggyojang/        경희궁에서 경교장까지 (7곳)
+gyeonghuigung-gyeonggyojang/        경희궁에서 경교장까지 (29곳 골라 걷기)
 bukhansan-ui-banghak/               북한산 우이동 · 수유 4.19로 · 방학동 (13곳, 1박 2일)
 samcheong-waterway/                 삼청동 물길 답사 (19곳 골라 걷기)
 .nojekyll                           GitHub Pages에서 그대로 정적 파일로 서비스
