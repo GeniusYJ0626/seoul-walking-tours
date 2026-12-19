@@ -1961,9 +1961,10 @@
       hideBanner();
       applyStaticI18n();
 
-      const modeLabel = payload.mode === "sample" ? "서초 5대 권역 20곳" : "공공데이터 실수집";
+      const totalCount = state.places.length;
+      const photoCount = state.places.filter((p) => Boolean(normalizeImageUrl(p.imageUrl))).length;
       const updated = payload.generatedAt || "";
-      dom.dataMeta.textContent = `데이터 기준: ${modeLabel} · 총 ${payload.totalCount ?? state.places.length}곳 · 갱신 ${updated}`;
+      dom.dataMeta.textContent = `데이터 기준: 공공데이터 정제본 · 총 ${totalCount}곳 (실사진 ${photoCount}곳) · 갱신 ${updated}`;
 
       renderCoursePresets();
       state.selectedIds = readSelectedIdsFromHash();

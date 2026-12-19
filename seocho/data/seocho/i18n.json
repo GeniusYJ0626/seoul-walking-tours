@@ -383,17 +383,17 @@
       "ja": { "code": "文化ベルト", "title": "盤浦大路直線5区間 (芸術の殿堂 → セビッソム)" },
       "zh": { "code": "文化带", "title": "盘浦大路直线5段 (艺术殿堂 → 三光岛)" }
     },
-    "seocho-course-2": {
+    "seocho-course-1": {
       "en": { "code": "Course 1", "title": "Samsung Town · Gangnam Underground Mall" },
       "ja": { "code": "1コース", "title": "サムスンタウン・江南地下ショッピングセンター" },
       "zh": { "code": "路线1", "title": "三星城 · 江南地下购物中心" }
     },
-    "seocho-course-5": {
-      "en": { "code": "Course 2", "title": "Bangbae Cafe Street · Bangbae Saigil" },
-      "ja": { "code": "2コース", "title": "方背洞カフェ通り・方背サイギル" },
-      "zh": { "code": "路线2", "title": "方背洞咖啡街 · 方背42街" }
+    "seocho-course-2": {
+      "en": { "code": "Course 2", "title": "Bangbae Cafe Street · Bangbae Saigil · Cheonggwonsa" },
+      "ja": { "code": "2コース", "title": "方背洞カフェ通り・方背サイギル・清権祠" },
+      "zh": { "code": "路线2", "title": "方背洞咖啡街 · 方背42街 · 清权祠" }
     },
-    "seocho-course-6": {
+    "seocho-course-3": {
       "en": { "code": "Course 3", "title": "Yangjaecheon Lovers Street · Maeheon Citizens' Forest" },
       "ja": { "code": "3コース", "title": "良才川恋人の通り・梅軒市民の森" },
       "zh": { "code": "路线3", "title": "良才川恋人街 · 梅轩市民之林" }
