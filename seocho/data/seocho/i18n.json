@@ -384,7 +384,9 @@
     "쇼핑": { "en": "Shopping", "ja": "ショッピング", "zh": "购物" },
     "시도기념물": { "en": "Monument", "ja": "市記念物", "zh": "市纪念物" },
     "역사유적": { "en": "Heritage", "ja": "歴史遺跡", "zh": "历史遗迹" },
-    "향토유산": { "en": "Local Heritage", "ja": "郷土遺産", "zh": "乡土遗产" }
+    "향토유산": { "en": "Local Heritage", "ja": "郷土遺産", "zh": "乡土遗产" },
+    "자연유산": { "en": "Natural Heritage", "ja": "自然遺産", "zh": "自然遗产" },
+    "유형문화유산": { "en": "Tangible Heritage", "ja": "有形文化遺産", "zh": "有形文化遗产" }
   },
   "sources": {
     "한국관광공사 TourAPI": { "en": "KTO TourAPI", "ja": "韓国観光公社 TourAPI", "zh": "韩国观光公社 TourAPI" },
