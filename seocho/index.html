@@ -141,31 +141,24 @@
 
         <div id="planner-body" class="accordion-body" hidden>
           <div class="planner-controls">
+            <label class="control-field" for="visit-date">
+              <span class="control-label" data-i18n="visitDate">방문 날짜</span>
+              <input type="date" id="visit-date" />
+            </label>
+
             <label class="control-field" for="start-time">
               <span class="control-label" data-i18n="startTime">출발 시각</span>
               <input type="time" id="start-time" value="10:00" />
             </label>
-
-            <div class="control-field">
-              <span class="control-label" data-i18n="pace">관람 속도</span>
-              <div class="pace-group" role="group" aria-label="관람 속도 선택">
-                <button type="button" class="pace-btn" data-pace="slow" aria-pressed="false">
-                  <span data-i18n="paceSlow">여유</span> <small>×1.25</small>
-                </button>
-                <button type="button" class="pace-btn is-active" data-pace="normal" aria-pressed="true">
-                  <span data-i18n="paceNormal">보통</span> <small>×1.0</small>
-                </button>
-                <button type="button" class="pace-btn" data-pace="fast" aria-pressed="false">
-                  <span data-i18n="paceFast">빠름</span> <small>×0.8</small>
-                </button>
-              </div>
-            </div>
           </div>
 
+          <p class="schedule-date-notice" id="schedule-date-notice" data-i18n="scheduleDateNotice">
+            요일 기준 안내 · 공휴일/임시휴무는 네이버 지도에서 확인
+          </p>
           <div id="schedule-summary" class="schedule-summary" hidden></div>
           <div id="schedule-list" class="schedule-list">
             <p class="empty-hint">
-              아래 장소 카드에서 '내 동선에 담기'를 체크하면 출발 시각과 관람 속도에 맞춘 시간표가 자동으로 계산됩니다.
+              아래 장소 카드에서 '내 동선에 담기'를 체크하면 방문 날짜의 휴무 여부와 출발 시각에 맞춘 시간표가 자동으로 계산됩니다.
             </p>
           </div>
         </div>
@@ -216,8 +209,8 @@
 
         <div id="advanced-filters-body" class="advanced-filters-body" hidden>
           <div class="filter-group">
-            <span class="filter-label" data-i18n="coursesLabel">서초 공식 코스 · 문화벨트 바로 담기</span>
-            <div id="course-presets" class="course-presets" role="group" aria-label="서초구청 공식 코스 및 문화벨트 프리셋"></div>
+            <span class="filter-label" data-i18n="coursesLabel">서초 문화벨트 · 추천 도보길 바로 담기</span>
+            <div id="course-presets" class="course-presets" role="group" aria-label="서초 문화벨트 및 추천 도보길 프리셋"></div>
           </div>
 
           <div class="filter-group">
@@ -266,15 +259,20 @@
   <div id="detail-modal" class="detail-modal" hidden role="dialog" aria-modal="true" aria-labelledby="detail-title">
     <div id="detail-backdrop" class="detail-backdrop"></div>
     <article class="detail-sheet">
+      <div class="detail-topbar">
+        <button type="button" class="detail-back-btn" id="btn-back-detail" aria-label="목록으로 돌아가기">
+          <span aria-hidden="true">←</span> <span data-i18n="backToList">목록으로</span>
+        </button>
+        <button type="button" class="detail-close-btn" id="btn-close-detail" aria-label="상세 해설 닫기">
+          <span aria-hidden="true">✕</span> <span data-i18n="closeDetail">닫기</span>
+        </button>
+      </div>
       <header class="detail-header">
         <div class="detail-header-copy">
           <div id="detail-badges" class="place-tags"></div>
           <h2 id="detail-title" class="detail-title"></h2>
           <p id="detail-address" class="detail-address"></p>
         </div>
-        <button type="button" class="detail-close" id="btn-close-detail" aria-label="상세 해설 닫기">
-          ✕
-        </button>
       </header>
       <div id="detail-body" class="detail-body"></div>
       <footer class="detail-footer">

@@ -1,5 +1,5 @@
 {
-  "generatedAt": "2026-12-19T15:26:21+09:00",
+  "generatedAt": "2026-12-19T22:23:47+09:00",
   "region": {
     "sido": "서울특별시",
     "sigungu": "서초구",
@@ -13,7 +13,7 @@
     "서초구 향토유산 · 문헌 고증",
     "문헌 고증 (《서울 洞의 역사》 3권)",
     "국가유산청 · 문헌 고증 (《서울 洞의 역사》 4권)",
-    "서초구청 공식 6코스 (샘플)",
+    "서초구 추천 도보길 (샘플)",
     "국가유산청 (샘플)",
     "한국관광공사 TourAPI (샘플)"
   ],
@@ -56,7 +56,12 @@
       "imageUrl": "https://tong.visitkorea.or.kr/cms/resource/03/3393103_image2_1.JPG",
       "imageCredit": "한국관광공사 · 공공누리 1유형",
       "source": "한국관광공사 TourAPI",
-      "updatedAt": "2026-12-19T15:26:21+09:00"
+      "updatedAt": "2026-12-19T15:26:21+09:00",
+      "officialUrl": "",
+      "tel": "02-3460-5300",
+      "officialHours": "프로그램 별로 상이함",
+      "officialClosed": "연중무휴",
+      "officialFee": ""
     },
     {
       "stopId": "tourapi-2357761",
@@ -71,7 +76,12 @@
       "imageUrl": "https://tong.visitkorea.or.kr/cms/resource/90/3530390_image2_1.jpg",
       "imageCredit": "한국관광공사 · 공공누리 1유형",
       "source": "한국관광공사 TourAPI",
-      "updatedAt": "2026-12-19T15:26:21+09:00"
+      "updatedAt": "2026-12-19T15:26:21+09:00",
+      "officialUrl": "https://www.seocho.go.kr",
+      "tel": "서초구청 푸른도시과 02-2155-6889",
+      "officialHours": "상시 개방",
+      "officialClosed": "연중무휴",
+      "officialFee": ""
     },
     {
       "stopId": "tourapi-300076",
@@ -86,7 +96,12 @@
       "imageUrl": "https://tong.visitkorea.or.kr/cms/resource/09/3540509_image2_1.jpg",
       "imageCredit": "한국관광공사 · 공공누리 1유형",
       "source": "한국관광공사 TourAPI",
-      "updatedAt": "2026-12-19T15:26:21+09:00"
+      "updatedAt": "2026-12-19T15:26:21+09:00",
+      "officialUrl": "https://www.daeseongsa.org",
+      "tel": "02-583-1475",
+      "officialHours": "09:00~18:00",
+      "officialClosed": "연중무휴",
+      "officialFee": ""
     },
     {
       "stopId": "tourapi-1131275",
@@ -101,7 +116,12 @@
       "imageUrl": "https://tong.visitkorea.or.kr/cms/resource/02/3571602_image2_1.jpg",
       "imageCredit": "한국관광공사 · 공공누리 1유형",
       "source": "한국관광공사 TourAPI",
-      "updatedAt": "2026-12-19T15:26:21+09:00"
+      "updatedAt": "2026-12-19T15:26:21+09:00",
+      "officialUrl": "https://parks.seoul.go.kr",
+      "tel": "02-575-3895",
+      "officialHours": "상시 개방",
+      "officialClosed": "연중무휴",
+      "officialFee": ""
     },
     {
       "stopId": "tourapi-753981",
@@ -116,7 +136,12 @@
       "imageUrl": "",
       "imageCredit": "",
       "source": "한국관광공사 TourAPI",
-      "updatedAt": "2026-12-19T15:26:21+09:00"
+      "updatedAt": "2026-12-19T15:26:21+09:00",
+      "officialUrl": "",
+      "tel": "서초구청 푸른도시과 02-2155-5483",
+      "officialHours": "상시 개방",
+      "officialClosed": "연중무휴",
+      "officialFee": ""
     },
     {
       "stopId": "tourapi-753983",
@@ -131,7 +156,12 @@
       "imageUrl": "https://tong.visitkorea.or.kr/cms/resource/23/3515023_image2_1.jpg",
       "imageCredit": "한국관광공사 · 공공누리 1유형",
       "source": "한국관광공사 TourAPI",
-      "updatedAt": "2026-12-19T15:26:21+09:00"
+      "updatedAt": "2026-12-19T15:26:21+09:00",
+      "officialUrl": "https://www.seocho.go.kr/",
+      "tel": "서울시청 공원여가과 02-3780-0838",
+      "officialHours": "상시 개방",
+      "officialClosed": "연중무휴",
+      "officialFee": ""
     },
     {
       "stopId": "tourapi-729167",
@@ -146,7 +176,12 @@
       "imageUrl": "https://tong.visitkorea.or.kr/cms/resource/46/3515046_image2_1.jpg",
       "imageCredit": "한국관광공사 · 공공누리 1유형",
       "source": "한국관광공사 TourAPI",
-      "updatedAt": "2026-12-19T15:26:21+09:00"
+      "updatedAt": "2026-12-19T15:26:21+09:00",
+      "officialUrl": "https://hangang.seoul.go.kr",
+      "tel": "무지개분수 운영사무실 02-3780-0578~9",
+      "officialHours": "[비수기(3월 15일~6월, 9~10월)] 12:00 / 19:30 / 20:00 / 20:30 / 21:00 [성수기(7월~8월)] 12:00 / 19:30 / 20:00 / 20:30 / 21:00 / 21:30 ※ 매회 20분 가동",
+      "officialClosed": "1월~3월 14일 / 11~12월 ※ 기상상황에 따라 분수 가동 중지될 수 있음",
+      "officialFee": ""
     },
     {
       "stopId": "tourapi-970138",
@@ -161,7 +196,12 @@
       "imageUrl": "https://tong.visitkorea.or.kr/cms/resource/07/4061307_image2_1.jpg",
       "imageCredit": "한국관광공사 · 공공누리 1유형",
       "source": "한국관광공사 TourAPI",
-      "updatedAt": "2026-12-19T15:26:21+09:00"
+      "updatedAt": "2026-12-19T15:26:21+09:00",
+      "officialUrl": "https://hangang.seoul.go.kr",
+      "tel": "02-3780-0541~4",
+      "officialHours": "상시 개방",
+      "officialClosed": "연중 무휴",
+      "officialFee": ""
     },
     {
       "stopId": "tourapi-1021339",
@@ -176,7 +216,12 @@
       "imageUrl": "https://tong.visitkorea.or.kr/cms/resource/59/3571659_image2_1.jpg",
       "imageCredit": "한국관광공사 · 공공누리 1유형",
       "source": "한국관광공사 TourAPI",
-      "updatedAt": "2026-12-19T15:26:21+09:00"
+      "updatedAt": "2026-12-19T15:26:21+09:00",
+      "officialUrl": "https://korean.visitseoul.net",
+      "tel": "02-120",
+      "officialHours": "상시 개방※ 단, 매장 이용 시 매장 별로 상이할 수 있음",
+      "officialClosed": "연중무휴※ 단, 매장 이용 시 매장 별로 상이할 수 있음",
+      "officialFee": ""
     },
     {
       "stopId": "tourapi-2773409",
@@ -191,7 +236,12 @@
       "imageUrl": "https://tong.visitkorea.or.kr/cms/resource/16/3540716_image2_1.jpg",
       "imageCredit": "한국관광공사 · 공공누리 1유형",
       "source": "한국관광공사 TourAPI",
-      "updatedAt": "2026-12-19T15:26:21+09:00"
+      "updatedAt": "2026-12-19T15:26:21+09:00",
+      "officialUrl": "",
+      "tel": "서초구청 푸른도시과 전화번호 02-2155-6861",
+      "officialHours": "상시 개방",
+      "officialClosed": "연중무휴",
+      "officialFee": ""
     },
     {
       "stopId": "tourapi-3351700",
@@ -206,7 +256,12 @@
       "imageUrl": "https://tong.visitkorea.or.kr/cms/resource/16/3515016_image2_1.jpg",
       "imageCredit": "한국관광공사 · 공공누리 1유형",
       "source": "한국관광공사 TourAPI",
-      "updatedAt": "2026-12-19T15:26:21+09:00"
+      "updatedAt": "2026-12-19T15:26:21+09:00",
+      "officialUrl": "https://www.seocho.go.kr",
+      "tel": "서초문화예술공원 관리사무소 02-2155-8601",
+      "officialHours": "상시 개방",
+      "officialClosed": "연중무휴",
+      "officialFee": ""
     },
     {
       "stopId": "tourapi-970052",
@@ -221,7 +276,12 @@
       "imageUrl": "https://tong.visitkorea.or.kr/cms/resource/10/3515810_image2_1.jpg",
       "imageCredit": "한국관광공사 · 공공누리 1유형",
       "source": "한국관광공사 TourAPI",
-      "updatedAt": "2026-12-19T15:26:21+09:00"
+      "updatedAt": "2026-12-19T15:26:21+09:00",
+      "officialUrl": "https://www.somesevit.co.kr",
+      "tel": "1566-3433",
+      "officialHours": "시설 별로 상이함",
+      "officialClosed": "시설 별로 상이함",
+      "officialFee": ""
     },
     {
       "stopId": "tourapi-2773271",
@@ -236,7 +296,12 @@
       "imageUrl": "https://tong.visitkorea.or.kr/cms/resource/05/3540705_image2_1.jpg",
       "imageCredit": "한국관광공사 · 공공누리 1유형",
       "source": "한국관광공사 TourAPI",
-      "updatedAt": "2026-12-19T15:26:21+09:00"
+      "updatedAt": "2026-12-19T15:26:21+09:00",
+      "officialUrl": "",
+      "tel": "서초구청 푸른도시과 02-2155-6865",
+      "officialHours": "상시 개방",
+      "officialClosed": "연중무휴",
+      "officialFee": ""
     },
     {
       "stopId": "tourapi-2391348",
@@ -251,7 +316,12 @@
       "imageUrl": "https://tong.visitkorea.or.kr/cms/resource/49/3540649_image2_1.jpg",
       "imageCredit": "한국관광공사 · 공공누리 1유형",
       "source": "한국관광공사 TourAPI",
-      "updatedAt": "2026-12-19T15:26:21+09:00"
+      "updatedAt": "2026-12-19T15:26:21+09:00",
+      "officialUrl": "",
+      "tel": "서초구청 정원여가과 02-2155-7167",
+      "officialHours": "상시 개방",
+      "officialClosed": "연중무휴",
+      "officialFee": ""
     },
     {
       "stopId": "tourapi-2779508",
@@ -266,7 +336,12 @@
       "imageUrl": "https://tong.visitkorea.or.kr/cms/resource/59/3467859_image2_1.jpg",
       "imageCredit": "한국관광공사 · 공공누리 1유형",
       "source": "한국관광공사 TourAPI",
-      "updatedAt": "2026-12-19T15:26:21+09:00"
+      "updatedAt": "2026-12-19T15:26:21+09:00",
+      "officialUrl": "https://www.seocho.go.kr/",
+      "tel": "서초구 푸른도시과 02-2155-6883",
+      "officialHours": "상시 개방",
+      "officialClosed": "연중무휴",
+      "officialFee": ""
     },
     {
       "stopId": "tourapi-2757831",
@@ -281,7 +356,12 @@
       "imageUrl": "https://tong.visitkorea.or.kr/cms/resource/96/3540696_image2_1.jpg",
       "imageCredit": "한국관광공사 · 공공누리 1유형",
       "source": "한국관광공사 TourAPI",
-      "updatedAt": "2026-12-19T15:26:21+09:00"
+      "updatedAt": "2026-12-19T15:26:21+09:00",
+      "officialUrl": "https://www.seocho.go.kr",
+      "tel": "서초구청 푸른도시과 02-2155-6883",
+      "officialHours": "상시 개방",
+      "officialClosed": "연중무휴",
+      "officialFee": ""
     },
     {
       "stopId": "tourapi-970342",
@@ -296,7 +376,12 @@
       "imageUrl": "https://tong.visitkorea.or.kr/cms/resource/29/3515029_image2_1.jpg",
       "imageCredit": "한국관광공사 · 공공누리 1유형",
       "source": "한국관광공사 TourAPI",
-      "updatedAt": "2026-12-19T15:26:21+09:00"
+      "updatedAt": "2026-12-19T15:26:21+09:00",
+      "officialUrl": "https://hangang.seoul.go.kr/",
+      "tel": "02-3780-0531~3",
+      "officialHours": "상시 개방",
+      "officialClosed": "연중 무휴",
+      "officialFee": ""
     },
     {
       "stopId": "tourapi-4001148",
@@ -311,7 +396,12 @@
       "imageUrl": "https://tong.visitkorea.or.kr/cms/resource/72/4061272_image2_1.jpg",
       "imageCredit": "한국관광공사 · 공공누리 1유형",
       "source": "한국관광공사 TourAPI",
-      "updatedAt": "2026-12-19T15:26:21+09:00"
+      "updatedAt": "2026-12-19T15:26:21+09:00",
+      "officialUrl": "",
+      "tel": "고터세빛 관광안내센터 02-536-9472",
+      "officialHours": "상시 개방",
+      "officialClosed": "",
+      "officialFee": ""
     },
     {
       "stopId": "tourapi-753986",
@@ -326,7 +416,12 @@
       "imageUrl": "https://tong.visitkorea.or.kr/cms/resource/17/3515817_image2_1.jpg",
       "imageCredit": "한국관광공사 · 공공누리 1유형",
       "source": "한국관광공사 TourAPI",
-      "updatedAt": "2026-12-19T15:26:21+09:00"
+      "updatedAt": "2026-12-19T15:26:21+09:00",
+      "officialUrl": "https://note.hyor.or.kr/",
+      "tel": "청권사 02-584-3121~4",
+      "officialHours": "10:00~16:00",
+      "officialClosed": "매주 토요일~일요일 / 법정공휴일",
+      "officialFee": ""
     },
     {
       "stopId": "tourapi-3526332",
@@ -341,7 +436,12 @@
       "imageUrl": "https://tong.visitkorea.or.kr/cms/resource/45/3526145_image2_1.jpg",
       "imageCredit": "한국관광공사 · 공공누리 1유형",
       "source": "한국관광공사 TourAPI",
-      "updatedAt": "2026-12-19T15:26:21+09:00"
+      "updatedAt": "2026-12-19T15:26:21+09:00",
+      "officialUrl": "https://gil.seoul.go.kr/gil",
+      "tel": "02-779-7902~4",
+      "officialHours": "상시 개방",
+      "officialClosed": "연중무휴",
+      "officialFee": ""
     },
     {
       "stopId": "tourapi-130124",
@@ -356,7 +456,12 @@
       "imageUrl": "https://tong.visitkorea.or.kr/cms/resource/46/3540546_image2_1.jpg",
       "imageCredit": "한국관광공사 · 공공누리 1유형",
       "source": "한국관광공사 TourAPI",
-      "updatedAt": "2026-12-19T15:26:21+09:00"
+      "updatedAt": "2026-12-19T15:26:21+09:00",
+      "officialUrl": "https://www.gugak.go.kr",
+      "tel": "02-580-3300",
+      "officialHours": "09:00~18:00",
+      "officialClosed": "매주 일요일",
+      "officialFee": "공연 별로 상이함"
     },
     {
       "stopId": "tourapi-130303",
@@ -371,7 +476,12 @@
       "imageUrl": "https://tong.visitkorea.or.kr/cms/resource/72/3491272_image2_1.jpg",
       "imageCredit": "한국관광공사 · 공공누리 1유형",
       "source": "한국관광공사 TourAPI",
-      "updatedAt": "2026-12-19T15:26:21+09:00"
+      "updatedAt": "2026-12-19T15:26:21+09:00",
+      "officialUrl": "https://www.nl.go.kr",
+      "tel": "02-590-0500",
+      "officialHours": "- 목요일~화요일 09:00~18:00- 수요일 09:00~21:00)",
+      "officialClosed": "매월 둘째, 넷째 월요일 / 일요일을 제외한 관공서의 공휴일",
+      "officialFee": "무료"
     },
     {
       "stopId": "tourapi-753972",
@@ -386,7 +496,12 @@
       "imageUrl": "https://tong.visitkorea.or.kr/cms/resource/39/3521639_image2_1.jpg",
       "imageCredit": "한국관광공사 · 공공누리 1유형",
       "source": "한국관광공사 TourAPI",
-      "updatedAt": "2026-12-19T15:26:21+09:00"
+      "updatedAt": "2026-12-19T15:26:21+09:00",
+      "officialUrl": "https://www.yunbonggil.or.kr/_memorial_hall",
+      "tel": "02-578-3388",
+      "officialHours": "- 하절기(3월~10월) 10:00~18:00 (입장 마감 17:30)- 동절기(11월~2월) 10:00~17:00 (입장 마감 16:30)",
+      "officialClosed": "매주 월요일 (단, 월요일이 공휴일인 경우 개관하며, 그 다음날 휴관) / 1월 1일 / 설·추석 연휴 / 근로자의 날(5월 1일)",
+      "officialFee": "무료"
     },
     {
       "stopId": "tourapi-2718257",
@@ -401,7 +516,12 @@
       "imageUrl": "https://tong.visitkorea.or.kr/cms/resource/09/4168009_image2_1.jpg",
       "imageCredit": "한국관광공사 · 공공누리 1유형",
       "source": "한국관광공사 TourAPI",
-      "updatedAt": "2026-12-19T15:26:21+09:00"
+      "updatedAt": "2026-12-19T15:26:21+09:00",
+      "officialUrl": "",
+      "tel": "02-534-5577",
+      "officialHours": "매장 별 상이",
+      "officialClosed": "매장 별 상이",
+      "officialFee": "매장 별 상이"
     },
     {
       "stopId": "tourapi-2363243",
@@ -416,7 +536,12 @@
       "imageUrl": "https://tong.visitkorea.or.kr/cms/resource/69/3573069_image2_1.jpg",
       "imageCredit": "한국관광공사 · 공공누리 1유형",
       "source": "한국관광공사 TourAPI",
-      "updatedAt": "2026-12-19T15:26:21+09:00"
+      "updatedAt": "2026-12-19T15:26:21+09:00",
+      "officialUrl": "https://www.seocholib.or.kr",
+      "tel": "02-520-8700",
+      "officialHours": "- 평일 09:00~22:00- 주말 09:00~18:00",
+      "officialClosed": "매주 월요일 / 법정공휴일 / 임시 공휴일 / 도서관장이 필요하다고 인정한 경우",
+      "officialFee": "무료"
     },
     {
       "stopId": "tourapi-1245865",
@@ -431,7 +556,12 @@
       "imageUrl": "https://tong.visitkorea.or.kr/cms/resource/88/3540488_image2_1.jpg",
       "imageCredit": "한국관광공사 · 공공누리 1유형",
       "source": "한국관광공사 TourAPI",
-      "updatedAt": "2026-12-19T15:26:21+09:00"
+      "updatedAt": "2026-12-19T15:26:21+09:00",
+      "officialUrl": "https://seochocf.or.kr",
+      "tel": "02-3477-2461",
+      "officialHours": "심산기념문화센터09:00~18:00독서실09:00~23:00※ 시설 별로 상이함",
+      "officialClosed": "연중무휴",
+      "officialFee": "시설 별로 상이함"
     },
     {
       "stopId": "tourapi-129747",
@@ -446,7 +576,12 @@
       "imageUrl": "https://thumb.wikimedia.org/wikipedia/commons/thumb/1/1f/Seoul_Arts_Center_20.JPG/960px-Seoul_Arts_Center_20.JPG?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
       "imageCredit": "Wikimedia Commons · CC BY-SA 3.0",
       "source": "한국관광공사 TourAPI",
-      "updatedAt": "2026-12-19T15:26:21+09:00"
+      "updatedAt": "2026-12-19T15:26:21+09:00",
+      "officialUrl": "https://www.sac.or.kr",
+      "tel": "1668-1352",
+      "officialHours": "공연/전시별로 상이함",
+      "officialClosed": "공연/전시별로 상이함",
+      "officialFee": "공연/전시별로 상이함"
     },
     {
       "stopId": "tourapi-130156",
@@ -461,7 +596,12 @@
       "imageUrl": "https://tong.visitkorea.or.kr/cms/resource/21/3540521_image2_1.jpg",
       "imageCredit": "한국관광공사 · 공공누리 1유형",
       "source": "한국관광공사 TourAPI",
-      "updatedAt": "2026-12-19T15:26:21+09:00"
+      "updatedAt": "2026-12-19T15:26:21+09:00",
+      "officialUrl": "https://diplomaticarchives.mofa.go.kr",
+      "tel": "02-3497-8700",
+      "officialHours": "[외교사전시실 / 외교체험실 / 기획전시실]- 월요일~금요일 09:30~17:00- 점심시간 12:00~13:00- 오전 입장마감 11:00- 오후 입장마감 16:00※ 외교사료관 입장 시 본인 확인을 위해 신분증 제시 필수(성인만 해당)※ 부처일정 및 여건에 따라 변동될 수 있음[외교문서열람실]월요일~금요일 09:30~17:00 (점심시간 12:00~13:00)",
+      "officialClosed": "[외교사전시실 / 외교체험실 / 기획전시실]프로그램이 없는 토요일~일요일 / 법정공휴일[외교문서열람실]매주 토요일~일요일 / 법정공휴일",
+      "officialFee": "무료"
     },
     {
       "stopId": "tourapi-130951",
@@ -476,7 +616,12 @@
       "imageUrl": "https://tong.visitkorea.or.kr/cms/resource/11/3540611_image2_1.jpg",
       "imageCredit": "한국관광공사 · 공공누리 1유형",
       "source": "한국관광공사 TourAPI",
-      "updatedAt": "2026-12-19T15:26:21+09:00"
+      "updatedAt": "2026-12-19T15:26:21+09:00",
+      "officialUrl": "https://www.kepco.co.kr/art",
+      "tel": "02-2105-8190",
+      "officialHours": "화요일~토요일 10:00~17:30",
+      "officialClosed": "매주 일요일~월요일 / 법정공휴일",
+      "officialFee": "무료"
     },
     {
       "stopId": "tourapi-129763",
@@ -491,7 +636,12 @@
       "imageUrl": "https://tong.visitkorea.or.kr/cms/resource/55/3527455_image2_1.JPG",
       "imageCredit": "한국관광공사 · 공공누리 1유형",
       "source": "한국관광공사 TourAPI",
-      "updatedAt": "2026-12-19T15:26:21+09:00"
+      "updatedAt": "2026-12-19T15:26:21+09:00",
+      "officialUrl": "https://www.hanwon.org",
+      "tel": "0507-1402-5642",
+      "officialHours": "10:00~18:00 (입장 마감 17:30)",
+      "officialClosed": "매주 일요일, 월요일 / 법정공휴일",
+      "officialFee": "무료"
     },
     {
       "stopId": "tourapi-2501597",
@@ -506,7 +656,12 @@
       "imageUrl": "https://tong.visitkorea.or.kr/cms/resource/04/3485604_image2_1.jpg",
       "imageCredit": "한국관광공사 · 공공누리 1유형",
       "source": "한국관광공사 TourAPI",
-      "updatedAt": "2026-12-19T15:26:21+09:00"
+      "updatedAt": "2026-12-19T15:26:21+09:00",
+      "officialUrl": "",
+      "tel": "02-535-7034",
+      "officialHours": "09:00~22:00※ 공연 별 상이하므로 홈페이지 참조 요망",
+      "officialClosed": "연중무휴※ 공연 별 상이하므로 홈페이지 참조 요망",
+      "officialFee": "※ 공연 별 상이하므로 홈페이지 참조 요망"
     },
     {
       "stopId": "tourapi-2784052",
@@ -521,7 +676,12 @@
       "imageUrl": "https://tong.visitkorea.or.kr/cms/resource/57/4129857_image2_1.jpg",
       "imageCredit": "한국관광공사 · 공공누리 1유형",
       "source": "한국관광공사 TourAPI",
-      "updatedAt": "2026-12-19T15:26:21+09:00"
+      "updatedAt": "2026-12-19T15:26:21+09:00",
+      "officialUrl": "https://flower.at.or.kr/yfmc/",
+      "tel": "02-579-8100",
+      "officialHours": "점포별 상이",
+      "officialClosed": "점포별 상이",
+      "officialFee": ""
     },
     {
       "stopId": "heritage-seocho-1-cheonnyeonhyang",
@@ -536,7 +696,12 @@
       "imageUrl": "",
       "imageCredit": "",
       "source": "서초구 향토유산",
-      "updatedAt": "2026-12-19T15:26:21+09:00"
+      "updatedAt": "2026-12-19T15:26:21+09:00",
+      "officialUrl": "",
+      "tel": "",
+      "officialHours": "상시 개방 (야외)",
+      "officialClosed": "연중무휴",
+      "officialFee": "무료"
     },
     {
       "stopId": "heritage-seocho-maljukgeori",
@@ -551,7 +716,12 @@
       "imageUrl": "https://upload.wikimedia.org/wikipedia/commons/thumb/9/96/The_stone_of_Maljuk_Street_in_Seoul.jpg/960px-The_stone_of_Maljuk_Street_in_Seoul.jpg",
       "imageCredit": "Wikimedia Commons · CC BY 4.0",
       "source": "서초 지역사 · 향토자료",
-      "updatedAt": "2026-12-19T15:26:21+09:00"
+      "updatedAt": "2026-12-19T15:26:21+09:00",
+      "officialUrl": "",
+      "tel": "",
+      "officialHours": "상시 개방 (야외)",
+      "officialClosed": "연중무휴",
+      "officialFee": "무료"
     },
     {
       "stopId": "heritage-seoul-monument-30",
@@ -566,7 +736,12 @@
       "imageUrl": "https://www.khs.go.kr/unisearch/images/monument/1644897.jpg",
       "imageCredit": "국가유산청 · 서울특별시 기념물 제30호",
       "source": "국가유산청 · 서울시 기념물",
-      "updatedAt": "2026-12-19T15:26:21+09:00"
+      "updatedAt": "2026-12-19T15:26:21+09:00",
+      "officialUrl": "",
+      "tel": "",
+      "officialHours": "",
+      "officialClosed": "",
+      "officialFee": ""
     },
     {
       "stopId": "tourapi-seocho-instrument",
@@ -580,8 +755,13 @@
       "summary": "예술의전당 맞은편을 따라 클래식 악기 공방·판매점·연습실이 모인 음악 특화 거리",
       "imageUrl": "",
       "imageCredit": "",
-      "source": "서초구청 공식 코스",
-      "updatedAt": "2026-12-19T15:26:21+09:00"
+      "source": "서초구청 관광 안내",
+      "updatedAt": "2026-12-19T15:26:21+09:00",
+      "officialUrl": "",
+      "tel": "",
+      "officialHours": "",
+      "officialClosed": "",
+      "officialFee": ""
     },
     {
       "stopId": "tourapi-seocho-samsung",
@@ -595,8 +775,13 @@
       "summary": "강남역 서초권 도심 스카이라인과 오픈 광장이 어우러진 현대 비즈니스 랜드마크",
       "imageUrl": "https://thumb.wikimedia.org/wikipedia/commons/thumb/e/e2/Samsung_headquarters.jpg/960px-Samsung_headquarters.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
       "imageCredit": "Wikimedia Commons · CC BY-SA 2.0",
-      "source": "서초구청 공식 코스",
-      "updatedAt": "2026-12-19T15:26:21+09:00"
+      "source": "서초구청 관광 안내",
+      "updatedAt": "2026-12-19T15:26:21+09:00",
+      "officialUrl": "",
+      "tel": "",
+      "officialHours": "",
+      "officialClosed": "",
+      "officialFee": ""
     },
     {
       "stopId": "tourapi-seocho-gangnam-mall",
@@ -610,8 +795,13 @@
       "summary": "강남역 지하 통로를 따라 패션·잡화·카페가 이어지는 도심 실내 산책 쇼핑 구간",
       "imageUrl": "https://tong.visitkorea.or.kr/cms2/website/42/1982042.jpg",
       "imageCredit": "한국관광공사 포토코리아 · 공공누리",
-      "source": "서초구청 공식 코스",
-      "updatedAt": "2026-12-19T15:26:21+09:00"
+      "source": "서초구청 관광 안내",
+      "updatedAt": "2026-12-19T15:26:21+09:00",
+      "officialUrl": "",
+      "tel": "",
+      "officialHours": "",
+      "officialClosed": "",
+      "officialFee": ""
     },
     {
       "stopId": "tourapi-seocho-gotomall",
@@ -625,8 +815,13 @@
       "summary": "고속터미널역 지하에 길게 펼쳐진 대형 실내 쇼핑 아케이드",
       "imageUrl": "https://tong.visitkorea.or.kr/cms2/website/69/2676269.jpg",
       "imageCredit": "한국관광공사 포토코리아 (한국관광공사 이범수) · 공공누리",
-      "source": "서초구청 공식 코스",
-      "updatedAt": "2026-12-19T15:26:21+09:00"
+      "source": "서초구청 관광 안내",
+      "updatedAt": "2026-12-19T15:26:21+09:00",
+      "officialUrl": "",
+      "tel": "",
+      "officialHours": "",
+      "officialClosed": "",
+      "officialFee": ""
     },
     {
       "stopId": "tourapi-seocho-bangbae-cafe",
@@ -640,8 +835,13 @@
       "summary": "오랜 역사를 지닌 방배동 특유의 고즈넉한 카페와 레스토랑이 모인 골목길",
       "imageUrl": "",
       "imageCredit": "",
-      "source": "서초구청 공식 코스",
-      "updatedAt": "2026-12-19T15:26:21+09:00"
+      "source": "서초구청 관광 안내",
+      "updatedAt": "2026-12-19T15:26:21+09:00",
+      "officialUrl": "",
+      "tel": "",
+      "officialHours": "",
+      "officialClosed": "",
+      "officialFee": ""
     },
     {
       "stopId": "tourapi-seocho-bangbae-saigil",
@@ -655,8 +855,13 @@
       "summary": "공방·갤러리·개성 있는 소규모 편집숍이 주택가 골목에 어우러진 문화 예술 거리",
       "imageUrl": "",
       "imageCredit": "",
-      "source": "서초구청 공식 코스",
-      "updatedAt": "2026-12-19T15:26:21+09:00"
+      "source": "서초구청 관광 안내",
+      "updatedAt": "2026-12-19T15:26:21+09:00",
+      "officialUrl": "",
+      "tel": "",
+      "officialHours": "",
+      "officialClosed": "",
+      "officialFee": ""
     },
     {
       "stopId": "tourapi-seocho-yangjaecheon",
@@ -670,8 +875,13 @@
       "summary": "영동1교~영동2교 사이 양재천 둑길을 따라 벚나무와 카페거리가 이어지는 산책로",
       "imageUrl": "https://tong.visitkorea.or.kr/cms2/website/16/2535416.jpg",
       "imageCredit": "한국관광공사 포토코리아 (IR 스튜디오) · 공공누리",
-      "source": "서초구청 공식 코스",
-      "updatedAt": "2026-12-19T15:26:21+09:00"
+      "source": "서초구청 관광 안내",
+      "updatedAt": "2026-12-19T15:26:21+09:00",
+      "officialUrl": "",
+      "tel": "",
+      "officialHours": "",
+      "officialClosed": "",
+      "officialFee": ""
     },
     {
       "stopId": "heritage-13-01940000-11",
@@ -686,7 +896,12 @@
       "imageUrl": "https://www.khs.go.kr/unisearch/images/history_site/1624620.jpg",
       "imageCredit": "국가유산청 · 궁능유적본부",
       "source": "국가유산청",
-      "updatedAt": "2026-12-19T15:26:21+09:00"
+      "updatedAt": "2026-12-19T15:26:21+09:00",
+      "officialUrl": "",
+      "tel": "",
+      "officialHours": "",
+      "officialClosed": "",
+      "officialFee": ""
     },
     {
       "stopId": "tourapi-seocho-cheonggyesan",
@@ -701,7 +916,12 @@
       "imageUrl": "https://thumb.wikimedia.org/wikipedia/commons/thumb/9/9d/Cheonggyesan_Station_3.JPG/960px-Cheonggyesan_Station_3.JPG?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
       "imageCredit": "Wikimedia Commons · CC BY-SA 3.0",
       "source": "한국관광공사 TourAPI",
-      "updatedAt": "2026-12-19T15:26:21+09:00"
+      "updatedAt": "2026-12-19T15:26:21+09:00",
+      "officialUrl": "",
+      "tel": "",
+      "officialHours": "",
+      "officialClosed": "",
+      "officialFee": ""
     }
   ]
 }

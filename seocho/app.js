@@ -28,11 +28,93 @@
     { id: "night_date", label: "야경 데이트형" },
   ];
 
-  const PACE_CONFIG = {
-    slow: { label: "여유", factor: 1.25 },
-    normal: { label: "보통", factor: 1.0 },
-    fast: { label: "빠름", factor: 0.8 },
-  };
+  const WEEKDAY_KO = ["일", "월", "화", "수", "목", "금", "토"];
+
+  function getTodayDateString() {
+    const now = new Date();
+    const y = now.getFullYear();
+    const m = String(now.getMonth() + 1).padStart(2, "0");
+    const d = String(now.getDate()).padStart(2, "0");
+    return `${y}-${m}-${d}`;
+  }
+
+  function parseLocalDate(dateStr) {
+    const m = String(dateStr || "").match(/^(\d{4})-(\d{2})-(\d{2})$/);
+    if (!m) return new Date();
+    return new Date(Number(m[1]), Number(m[2]) - 1, Number(m[3]));
+  }
+
+  function evaluatePlaceOpenStatus(place, dateStr) {
+    const date = parseLocalDate(dateStr);
+    const dayIdx = date.getDay(); // 0=일, 1=월, ..., 6=토
+    const nthWeek = Math.ceil(date.getDate() / 7);
+
+    const closed = String(place.officialClosed || "").trim();
+    const hours = String(place.officialHours || "").trim();
+    const closedNoSpace = closed.replace(/\s+/g, "");
+
+    // 1) 명시적 휴무 요일 대조 ("제외한" 구절 제거 후 파싱해 '일요일을 제외한 공휴일' 오탐 방지)
+    const closedForWeekday = closed.replace(/[일월화수목금토]요일을\s*제외한/g, "");
+    const closedDays = new Set();
+
+    // 범위 패턴: 일요일~월요일, 토~일, 월~금 등
+    const rangeRegex = /([일월화수목금토])(?:요일)?\s*[~\-～]\s*([일월화수목금토])(?:요일)?/g;
+    let rm;
+    while ((rm = rangeRegex.exec(closedForWeekday)) !== null) {
+      const startIdx = WEEKDAY_KO.indexOf(rm[1]);
+      const endIdx = WEEKDAY_KO.indexOf(rm[2]);
+      if (startIdx >= 0 && endIdx >= 0) {
+        let cur = startIdx;
+        for (let step = 0; step < 7; step += 1) {
+          closedDays.add(cur);
+          if (cur === endIdx) break;
+          cur = (cur + 1) % 7;
+        }
+      }
+    }
+
+    // "매월 둘째, 넷째 월요일" 패턴 처리
+    if (/매월.*둘째.*넷째.*([일월화수목금토])요일/.test(closedForWeekday)) {
+      const mNth = closedForWeekday.match(/매월.*둘째.*넷째.*([일월화수목금토])요일/);
+      if (mNth) {
+        const targetDay = WEEKDAY_KO.indexOf(mNth[1]);
+        if (dayIdx === targetDay && (nthWeek === 2 || nthWeek === 4)) {
+          return { code: "closed", label: t("statusClosedWarn"), cls: "schedule-badge--closed" };
+        }
+      }
+    } else {
+      // 개별 요일 명시: "월요일", "일요일", "매주 월", "토·일", "토, 일"
+      const singleDayRegex = /([일월화수목금토])요일/g;
+      let sm;
+      while ((sm = singleDayRegex.exec(closedForWeekday)) !== null) {
+        const idx = WEEKDAY_KO.indexOf(sm[1]);
+        if (idx >= 0) closedDays.add(idx);
+      }
+      const pairRegex = /([일월화수목금토])\s*[·,/]\s*([일월화수목금토])(?![가-힣])/g;
+      let pm;
+      while ((pm = pairRegex.exec(closedForWeekday)) !== null) {
+        const i1 = WEEKDAY_KO.indexOf(pm[1]);
+        const i2 = WEEKDAY_KO.indexOf(pm[2]);
+        if (i1 >= 0) closedDays.add(i1);
+        if (i2 >= 0) closedDays.add(i2);
+      }
+    }
+
+    if (closedDays.has(dayIdx)) {
+      return { code: "closed", label: t("statusClosedWarn"), cls: "schedule-badge--closed" };
+    }
+
+    // 2) 상시 개방 / 연중무휴 판정 ('상이' 단서가 붙은 시설은 보수적으로 운영 확인 처리)
+    if (
+      hours.includes("상시 개방") ||
+      (closedNoSpace.includes("연중무휴") && !closed.includes("상이"))
+    ) {
+      return { code: "open", label: t("statusAlwaysOpen"), cls: "schedule-badge--open" };
+    }
+
+    // 3) 그 외는 모두 보수적으로 '운영 확인' (공휴일·임시휴무 오판 방지)
+    return { code: "check", label: t("statusCheckOpen"), cls: "schedule-badge--check" };
+  }
 
   const state = {
     places: [],
@@ -54,8 +136,8 @@
     activeTheme: "전체",
     activeDong: "전체",
     searchQuery: "",
+    visitDate: getTodayDateString(),
     startTime: "10:00",
-    pace: "normal",
     meta: null,
   };
 
@@ -92,8 +174,8 @@
     dongChips: document.getElementById("dong-chips"),
     filterCount: document.getElementById("filter-count"),
     placesList: document.getElementById("places-list"),
+    visitDateInput: document.getElementById("visit-date"),
     startTimeInput: document.getElementById("start-time"),
-    paceButtons: Array.from(document.querySelectorAll(".pace-btn")),
     scheduleSummary: document.getElementById("schedule-summary"),
     scheduleList: document.getElementById("schedule-list"),
     btnCopySchedule: document.getElementById("btn-copy-schedule"),
@@ -109,6 +191,7 @@
     detailTitle: document.getElementById("detail-title"),
     detailAddress: document.getElementById("detail-address"),
     detailBody: document.getElementById("detail-body"),
+    btnBackDetail: document.getElementById("btn-back-detail"),
     btnCloseDetail: document.getElementById("btn-close-detail"),
     btnDetailToggleSelect: document.getElementById("btn-detail-toggle-select"),
     btnDetailOfficial: document.getElementById("btn-detail-official"),
@@ -682,12 +765,13 @@
 
   function writeSelectedIdsToHash() {
     const baseUrl = `${window.location.pathname}${window.location.search}`;
+    const currentState = history.state || null;
     if (state.selectedIds.length === 0) {
-      history.replaceState(null, "", baseUrl);
+      history.replaceState(currentState, "", baseUrl);
       return;
     }
     const encoded = state.selectedIds.map((id) => encodeURIComponent(id)).join(",");
-    history.replaceState(null, "", `${baseUrl}#s=${encoded}`);
+    history.replaceState(currentState, "", `${baseUrl}#s=${encoded}`);
   }
 
   /* ===== 필터링 ===== */
@@ -793,7 +877,6 @@
 
   /* ===== 맞춤 시간표 계산 ===== */
   function buildScheduleEntries() {
-    const paceInfo = PACE_CONFIG[state.pace] || PACE_CONFIG.normal;
     let cursor = parseTimeToMinutes(state.startTime);
     let totalWalkMinutes = 0;
     let totalStayMinutes = 0;
@@ -817,7 +900,7 @@
         totalMeters += legMeters;
       }
 
-      const rawStay = baseStayMinutes(place) * paceInfo.factor;
+      const rawStay = baseStayMinutes(place);
       const stayMinutes = Math.max(15, Math.round(rawStay / 5) * 5);
       const arriveTime = formatMinutesToHHMM(cursor);
       const departTime = formatMinutesToHHMM(cursor + stayMinutes);
@@ -827,6 +910,7 @@
       entries.push({
         order: index + 1,
         place,
+        status: evaluatePlaceOpenStatus(place, state.visitDate),
         arriveTime,
         departTime,
         stayMinutes,
@@ -848,11 +932,13 @@
   }
 
   function buildSchedulePlainText(schedule) {
-    const paceLabel = (PACE_CONFIG[state.pace] || PACE_CONFIG.normal).label;
+    const visitDateObj = parseLocalDate(state.visitDate);
+    const weekdayLabel = WEEKDAY_KO[visitDateObj.getDay()];
     const lines = [
       `[서초구 도보 답사 맞춤 시간표]`,
-      `- 출발 시각: ${state.startTime} / 관람 속도: ${paceLabel}`,
+      `- 방문 날짜: ${state.visitDate}(${weekdayLabel}) / 출발 시각: ${state.startTime}`,
       `- 총 ${schedule.entries.length}곳 · 예상 소요 ${formatDuration(schedule.totalMinutes)} (도보 약 ${schedule.totalKm}km)`,
+      `- ${t("scheduleDateNotice")}`,
       "",
     ];
 
@@ -862,7 +948,7 @@
           ? "출발 지점"
           : `이전 장소에서 도보 약 ${item.legWalkMinutes}분 (${(item.legMeters / 1000).toFixed(1)}km)`;
       lines.push(
-        `${item.order}. ${item.place.title} (${item.place.zone} · ${item.place.dong})`
+        `${item.order}. ${item.place.title} [${item.status.label}] (${item.place.zone} · ${item.place.dong})`
       );
       lines.push(
         `   시간: ${item.arriveTime} ~ ${item.departTime} (체류 ${item.stayMinutes}분 / ${moveNote})`
@@ -1165,7 +1251,7 @@
       const courseText = tCourse(course);
       const codeEl = document.createElement("span");
       codeEl.className = "course-chip-code";
-      codeEl.textContent = state.lang === "ko" ? `서초 ${courseText.code}` : courseText.code;
+      codeEl.textContent = courseText.code;
 
       const titleEl = document.createElement("span");
       titleEl.className = "course-chip-title";
@@ -1310,13 +1396,24 @@
       dom.detailBody.appendChild(sec);
     }
 
-    // 4. 관람 정보
+    // 4. 관람 정보 (places_raw.json 공식값 / stories.json 검증값 우선, 없으면 '방문 전 공식 안내 확인')
     const defaultVisitMsg = t("visitCheckOfficial");
-    const visitInfo = (story && story.visitInfo) || {
-      hours: defaultVisitMsg,
-      closed: defaultVisitMsg,
-      fee: defaultVisitMsg,
+    const isSpecificVisitValue = (val) => {
+      const s = String(val ?? "").trim();
+      return Boolean(s && s !== "방문 전 공식 안내 확인");
     };
+    const pickVisitField = (officialVal, storyVal) => {
+      if (isSpecificVisitValue(officialVal)) return { text: String(officialVal).trim(), fromPublic: true };
+      if (isSpecificVisitValue(storyVal)) return { text: String(storyVal).trim(), fromPublic: false };
+      return { text: defaultVisitMsg, fromPublic: false };
+    };
+
+    const storyVisit = (story && story.visitInfo) || {};
+    const hoursPick = pickVisitField(place.officialHours, storyVisit.hours);
+    const closedPick = pickVisitField(place.officialClosed, storyVisit.closed);
+    const feePick = pickVisitField(place.officialFee, storyVisit.fee);
+    const hasPublicVisitData = hoursPick.fromPublic || closedPick.fromPublic || feePick.fromPublic;
+
     const visitSec = document.createElement("section");
     visitSec.className = "detail-section";
     const visitH3 = document.createElement("h3");
@@ -1325,19 +1422,65 @@
     grid.className = "detail-visit-grid";
 
     const visitRows = [
-      [t("visitHours"), visitInfo.hours === "방문 전 공식 안내 확인" ? defaultVisitMsg : (visitInfo.hours || defaultVisitMsg)],
-      [t("visitClosed"), visitInfo.closed === "방문 전 공식 안내 확인" ? defaultVisitMsg : (visitInfo.closed || defaultVisitMsg)],
-      [t("visitFee"), visitInfo.fee === "방문 전 공식 안내 확인" ? defaultVisitMsg : (visitInfo.fee || defaultVisitMsg)],
+      [t("visitHours"), hoursPick.text],
+      [t("visitClosed"), closedPick.text],
+      [t("visitFee"), feePick.text],
     ];
     for (const [label, value] of visitRows) {
       const dt = document.createElement("span");
       dt.className = "detail-visit-label";
       dt.textContent = label;
       const dd = document.createElement("span");
+      dd.className = "detail-visit-value";
       dd.textContent = value;
       grid.append(dt, dd);
     }
     visitSec.append(visitH3, grid);
+
+    if (hasPublicVisitData) {
+      const dataNote = document.createElement("p");
+      dataNote.className = "detail-visit-note";
+      dataNote.textContent = t("visitDataNote");
+      visitSec.appendChild(dataNote);
+    }
+
+    // 관람정보 박스 하단 원클릭 액션 버튼 (공식 홈페이지 · 전화 문의 · 네이버 지도 실시간 영업정보)
+    const visitActions = document.createElement("div");
+    visitActions.className = "detail-visit-actions";
+
+    const rawOfficialUrl = String((story && story.officialUrl) || place.officialUrl || "").trim();
+    const safeOfficialUrl = /^https?:\/\//i.test(rawOfficialUrl)
+      ? rawOfficialUrl.replace(/^http:\/\//i, "https://")
+      : "";
+    if (safeOfficialUrl) {
+      const siteBtn = document.createElement("a");
+      siteBtn.className = "detail-visit-btn detail-visit-btn--primary";
+      siteBtn.href = safeOfficialUrl;
+      siteBtn.target = "_blank";
+      siteBtn.rel = "noopener noreferrer";
+      siteBtn.textContent = t("officialSite");
+      visitActions.appendChild(siteBtn);
+    }
+
+    const telText = String(place.tel || "").trim();
+    const dialableTel = telText.replace(/[^0-9+*-]/g, "");
+    if (telText && dialableTel) {
+      const telBtn = document.createElement("a");
+      telBtn.className = "detail-visit-btn";
+      telBtn.href = `tel:${dialableTel}`;
+      telBtn.textContent = `📞 ${t("callInquiry")} (${telText})`;
+      visitActions.appendChild(telBtn);
+    }
+
+    const naverBtn = document.createElement("a");
+    naverBtn.className = "detail-visit-btn detail-visit-btn--naver";
+    naverBtn.href = `https://map.naver.com/p/search/${encodeURIComponent(`서초구 ${place.title}`)}`;
+    naverBtn.target = "_blank";
+    naverBtn.rel = "noopener noreferrer";
+    naverBtn.textContent = t("naverLiveInfo");
+    visitActions.appendChild(naverBtn);
+
+    visitSec.appendChild(visitActions);
     dom.detailBody.appendChild(visitSec);
 
     // 5. 현장 주의사항
@@ -1365,10 +1508,15 @@
       dom.detailBody.appendChild(refs);
     }
 
+    const wasClosed = dom.detailModal.hidden;
     updateDetailFooterState(place, story);
     dom.detailModal.hidden = false;
+    dom.detailBody.scrollTop = 0;
     document.body.style.overflow = "hidden";
-    dom.btnCloseDetail.focus();
+    if (wasClosed && !(history.state && history.state.seochoDetailOpen)) {
+      history.pushState({ seochoDetailOpen: true }, "", window.location.href);
+    }
+    (dom.btnBackDetail || dom.btnCloseDetail).focus();
   }
 
   function updateDetailFooterState(place, story = null) {
@@ -1402,11 +1550,14 @@
     }
   }
 
-  function closeDetailModal() {
+  function closeDetailModal({ fromPopstate = false } = {}) {
     if (!dom.detailModal || dom.detailModal.hidden) return;
     dom.detailModal.hidden = true;
     document.body.style.overflow = "";
     state.activeDetailStopId = null;
+    if (!fromPopstate && history.state && history.state.seochoDetailOpen) {
+      history.back();
+    }
   }
 
   function renderZoneTabs() {
@@ -1522,13 +1673,15 @@
     }
 
     dom.scheduleSummary.hidden = false;
-    dom.scheduleSummary.textContent = t("scheduleSummaryLine", {
+    const visitDateObj = parseLocalDate(state.visitDate);
+    const weekdayStr = WEEKDAY_KO[visitDateObj.getDay()];
+    dom.scheduleSummary.textContent = `${state.visitDate}(${weekdayStr}) · ${t("scheduleSummaryLine", {
       n: schedule.entries.length,
       start: state.startTime,
       end: schedule.endTime,
       dur: formatDuration(schedule.totalMinutes),
       km: schedule.totalKm,
-    });
+    })}`;
 
     for (const item of schedule.entries) {
       const row = document.createElement("div");
@@ -1544,15 +1697,24 @@
       const top = document.createElement("div");
       top.className = "schedule-top";
 
+      const titleGroup = document.createElement("div");
+      titleGroup.className = "schedule-title-group";
+
       const title = document.createElement("span");
       title.className = "schedule-title";
       title.textContent = tPlaceTitle(item.place);
+
+      const statusBadge = document.createElement("span");
+      statusBadge.className = `schedule-badge ${item.status.cls}`;
+      statusBadge.textContent = item.status.label;
+
+      titleGroup.append(title, statusBadge);
 
       const time = document.createElement("span");
       time.className = "schedule-time";
       time.textContent = `${item.arriveTime} – ${item.departTime}`;
 
-      top.append(title, time);
+      top.append(titleGroup, time);
 
       const meta = document.createElement("div");
       meta.className = "schedule-meta";
@@ -1580,7 +1742,7 @@
       const course = state.courses.find((c) => c.courseId === state.activeCourseId);
       const courseText = course ? tCourse(course) : null;
       dom.filterCount.textContent = courseText
-        ? `${state.lang === "ko" ? `서초 ${courseText.code}` : courseText.code} · ${t("showingCount", { n: filtered.length })}`
+        ? `${courseText.code} · ${t("showingCount", { n: filtered.length })}`
         : t("showingCount", { n: filtered.length });
     } else {
       dom.filterCount.textContent = t("showingCount", { n: filtered.length });
@@ -1828,25 +1990,19 @@
       dom.searchInput.focus();
     });
 
+    if (dom.visitDateInput) {
+      dom.visitDateInput.value = state.visitDate;
+      dom.visitDateInput.addEventListener("change", () => {
+        state.visitDate = dom.visitDateInput.value || getTodayDateString();
+        renderSchedule();
+        renderMetrics();
+      });
+    }
+
     dom.startTimeInput.addEventListener("change", () => {
       state.startTime = dom.startTimeInput.value || "10:00";
       renderSchedule();
       renderMetrics();
-    });
-
-    dom.paceButtons.forEach((btn) => {
-      btn.addEventListener("click", () => {
-        const pace = btn.dataset.pace;
-        if (!PACE_CONFIG[pace]) return;
-        state.pace = pace;
-        dom.paceButtons.forEach((b) => {
-          const active = b.dataset.pace === pace;
-          b.classList.toggle("is-active", active);
-          b.setAttribute("aria-pressed", String(active));
-        });
-        renderSchedule();
-        renderMetrics();
-      });
     });
 
     dom.btnCopySchedule.addEventListener("click", async () => {
@@ -1898,8 +2054,18 @@
       renderAll();
     });
 
-    dom.btnCloseDetail.addEventListener("click", closeDetailModal);
-    dom.detailBackdrop.addEventListener("click", closeDetailModal);
+    window.addEventListener("popstate", () => {
+      if (dom.detailModal && !dom.detailModal.hidden) {
+        closeDetailModal({ fromPopstate: true });
+        writeSelectedIdsToHash();
+      }
+    });
+
+    if (dom.btnBackDetail) {
+      dom.btnBackDetail.addEventListener("click", () => closeDetailModal());
+    }
+    dom.btnCloseDetail.addEventListener("click", () => closeDetailModal());
+    dom.detailBackdrop.addEventListener("click", () => closeDetailModal());
     dom.btnDetailToggleSelect.addEventListener("click", () => {
       if (!state.activeDetailStopId) return;
       toggleSelectPlace(state.activeDetailStopId);
