@@ -1,0 +1,57 @@
+{
+  "schemaVersion": "1.1",
+  "source": "서초구청 공식 서초문화벨트 · 서초 관광 코스",
+  "courses": [
+    {
+      "courseId": "seocho-culture-belt",
+      "code": "문화벨트",
+      "title": "직선 5구간 · 예술의전당 → 악기거리 → 서초역 천년향 → 국립중앙도서관(책있는거리) → 반포 고투몰 → 달빛무지개분수 → 세빛섬",
+      "zone": "전체",
+      "description": "우면산 예술의전당에서 반포대로를 따라 한강 세빛섬까지 일직선으로 잇는 서초 대표 문화의 거리",
+      "stops": [
+        { "stopId": "tourapi-126508", "slug": "seoul-arts-center", "title": "예술의전당" },
+        { "stopId": "tourapi-seocho-instrument", "slug": "seocho-instrument-street", "title": "서초 악기거리" },
+        { "stopId": "heritage-seocho-1-cheonnyeonhyang", "slug": "seocho-cheonnyeonhyang", "title": "서초역 천년향" },
+        { "stopId": "tourapi-130303", "slug": "national-library-of-korea", "title": "국립중앙도서관" },
+        { "stopId": "tourapi-seocho-gotomall", "slug": "banpo-gotomall", "title": "반포 고투몰 (강남터미널 지하쇼핑몰)" },
+        { "stopId": "tourapi-126502", "slug": "banpo-rainbow-fountain", "title": "반포대교 달빛무지개분수" },
+        { "stopId": "tourapi-1953358", "slug": "some-sevit", "title": "세빛섬" }
+      ]
+    },
+    {
+      "courseId": "seocho-course-2",
+      "code": "1코스",
+      "title": "삼성타운 · 강남지하쇼핑센터",
+      "zone": "서초·예술의전당권",
+      "description": "강남역 서초권의 현대 비즈니스 랜드마크와 실내 지하 보행 상권을 연결하는 도심 코스",
+      "stops": [
+        { "stopId": "tourapi-seocho-samsung", "slug": "seocho-samsung-town", "title": "서초 삼성타운" },
+        { "stopId": "tourapi-seocho-gangnam-mall", "slug": "gangnam-underground-shopping", "title": "강남역 지하쇼핑센터" }
+      ]
+    },
+    {
+      "courseId": "seocho-course-5",
+      "code": "2코스",
+      "title": "방배동카페거리 · 방배사이길",
+      "zone": "방배·서리풀권",
+      "description": "고즈넉한 방배동 카페골목과 공방·갤러리 거리, 청권사 역사 유적을 함께 걷는 코스",
+      "stops": [
+        { "stopId": "tourapi-seocho-bangbae-cafe", "slug": "bangbae-cafe-street", "title": "방배동 카페골목" },
+        { "stopId": "tourapi-seocho-bangbae-saigil", "slug": "bangbae-saigil", "title": "방배사이길 (방배 42길)" },
+        { "stopId": "heritage-12-00000001-11", "slug": "cheonggwonsa", "title": "효령대군 이보 묘역 (청권사)" }
+      ]
+    },
+    {
+      "courseId": "seocho-course-6",
+      "code": "3코스",
+      "title": "연인의거리 · 매헌시민의숲",
+      "zone": "양재·매헌권",
+      "description": "양재천 둑길과 울창한 매헌시민의숲, 윤봉길의사기념관을 잇는 자연·역사 산책 코스",
+      "stops": [
+        { "stopId": "tourapi-seocho-yangjaecheon", "slug": "yangjaecheon-lovers-street", "title": "양재천 연인의거리" },
+        { "stopId": "tourapi-126498", "slug": "maeheon-citizens-forest", "title": "매헌시민의숲 (양재시민의숲)" },
+        { "stopId": "tourapi-129854", "slug": "yun-bong-gil-memorial", "title": "매헌윤봉길의사기념관" }
+      ]
+    }
+  ]
+}

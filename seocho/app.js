@@ -1,0 +1,1990 @@
+(() => {
+  "use strict";
+
+  const DATA_URL = "./data/seocho/places_raw.json";
+  const STORIES_URL = "./data/seocho/stories.json";
+  const COURSES_URL = "./data/seocho/courses.json";
+  const I18N_URL = "./data/seocho/i18n.json";
+  const LANG_STORAGE_KEY = "seocho-walking-lang-v1";
+  const VISITED_STORAGE_KEY = "seocho-walking-visited-v1";
+  const DEFAULT_CENTER = [37.4837, 127.0324];
+  const DEFAULT_ZOOM = 13;
+
+  const ZONE_ORDER = [
+    "전체",
+    "서초·예술의전당권",
+    "반포·잠원 한강권",
+    "방배·서리풀권",
+    "양재·매헌권",
+    "내곡·헌인릉권",
+    "서초 기타",
+  ];
+
+  const THEME_OPTIONS = [
+    { id: "전체", label: "전체 테마" },
+    { id: "history_story", label: "역사 스토리텔링형" },
+    { id: "forest_walk", label: "도심 숲길 산책형" },
+    { id: "rainy_indoor", label: "비 오는 날 실내 코스" },
+    { id: "night_date", label: "야경 데이트형" },
+  ];
+
+  const PACE_CONFIG = {
+    slow: { label: "여유", factor: 1.25 },
+    normal: { label: "보통", factor: 1.0 },
+    fast: { label: "빠름", factor: 0.8 },
+  };
+
+  const state = {
+    places: [],
+    placeById: new Map(),
+    placeBySlug: new Map(),
+    placeByNormTitle: new Map(),
+    stories: [],
+    storyByStopId: new Map(),
+    storyBySlug: new Map(),
+    storyByNormTitle: new Map(),
+    courses: [],
+    i18n: null,
+    lang: "ko",
+    activeCourseId: null,
+    activeDetailStopId: null,
+    selectedIds: [], // 사용자가 선택한 순서대로 고정 stopId 보관
+    visitedIds: new Set(),
+    activeZone: "전체",
+    activeTheme: "전체",
+    activeDong: "전체",
+    searchQuery: "",
+    startTime: "10:00",
+    pace: "normal",
+    meta: null,
+  };
+
+  let map = null;
+  let markersLayer = null;
+  let routePolyline = null;
+  const markerById = new Map();
+  let toastTimer = null;
+
+  // DOM 요소 캐시
+  const dom = {
+    statusBanner: document.getElementById("status-banner"),
+    workspace: document.querySelector(".workspace"),
+    langButtons: Array.from(document.querySelectorAll(".lang-btn")),
+    mobileSummaryLine: document.getElementById("mobile-summary-line"),
+    btnMobileTabList: document.getElementById("btn-mobile-tab-list"),
+    btnMobileTabMap: document.getElementById("btn-mobile-tab-map"),
+    mobileTabCount: document.getElementById("mobile-tab-count"),
+    btnTogglePlanner: document.getElementById("btn-toggle-planner"),
+    plannerBody: document.getElementById("planner-body"),
+    plannerCompactSummary: document.getElementById("planner-compact-summary"),
+    btnToggleAdvancedFilters: document.getElementById("btn-toggle-advanced-filters"),
+    advancedFiltersBody: document.getElementById("advanced-filters-body"),
+    advancedFilterBadge: document.getElementById("advanced-filter-badge"),
+    btnResetFiltersInline: document.getElementById("btn-reset-filters-inline"),
+    metricTotal: document.getElementById("metric-total"),
+    metricSelected: document.getElementById("metric-selected"),
+    metricDistance: document.getElementById("metric-distance"),
+    searchInput: document.getElementById("search-input"),
+    btnClearSearch: document.getElementById("btn-clear-search"),
+    coursePresets: document.getElementById("course-presets"),
+    zoneTabs: document.getElementById("zone-tabs"),
+    themeChips: document.getElementById("theme-chips"),
+    dongChips: document.getElementById("dong-chips"),
+    filterCount: document.getElementById("filter-count"),
+    placesList: document.getElementById("places-list"),
+    startTimeInput: document.getElementById("start-time"),
+    paceButtons: Array.from(document.querySelectorAll(".pace-btn")),
+    scheduleSummary: document.getElementById("schedule-summary"),
+    scheduleList: document.getElementById("schedule-list"),
+    btnCopySchedule: document.getElementById("btn-copy-schedule"),
+    btnFitMap: document.getElementById("btn-fit-map"),
+    btnResetSelection: document.getElementById("btn-reset-selection"),
+    btnCopyLink: document.getElementById("btn-copy-link"),
+    floatingSelectedCount: document.getElementById("floating-selected-count"),
+    floatingSubtext: document.getElementById("floating-subtext"),
+    dataMeta: document.getElementById("data-meta"),
+    detailModal: document.getElementById("detail-modal"),
+    detailBackdrop: document.getElementById("detail-backdrop"),
+    detailBadges: document.getElementById("detail-badges"),
+    detailTitle: document.getElementById("detail-title"),
+    detailAddress: document.getElementById("detail-address"),
+    detailBody: document.getElementById("detail-body"),
+    btnCloseDetail: document.getElementById("btn-close-detail"),
+    btnDetailToggleSelect: document.getElementById("btn-detail-toggle-select"),
+    btnDetailOfficial: document.getElementById("btn-detail-official"),
+    btnDetailKakao: document.getElementById("btn-detail-kakao"),
+    toast: document.getElementById("toast"),
+  };
+
+  /* ===== 다국어(i18n) 헬퍼 ===== */
+  function loadSavedLang() {
+    try {
+      const saved = localStorage.getItem(LANG_STORAGE_KEY);
+      if (saved && ["ko", "en", "ja", "zh"].includes(saved)) {
+        state.lang = saved;
+      }
+    } catch {
+      state.lang = "ko";
+    }
+  }
+
+  function setLanguage(lang) {
+    if (!["ko", "en", "ja", "zh"].includes(lang)) return;
+    state.lang = lang;
+    try {
+      localStorage.setItem(LANG_STORAGE_KEY, lang);
+    } catch {
+      // ignore
+    }
+    applyStaticI18n();
+    renderAll();
+    if (state.activeDetailStopId && !dom.detailModal.hidden) {
+      const place = state.placeById.get(state.activeDetailStopId);
+      if (place) openDetailModal(place);
+    }
+  }
+
+  function t(key, vars = {}) {
+    const dict = (state.i18n && state.i18n.ui && state.i18n.ui[state.lang]) ||
+      (state.i18n && state.i18n.ui && state.i18n.ui.ko) || {};
+    let text = dict[key] ?? (state.i18n?.ui?.ko?.[key] ?? key);
+    for (const [k, v] of Object.entries(vars)) {
+      text = text.replace(`{${k}}`, String(v));
+    }
+    return text;
+  }
+
+  function tZone(zone) {
+    if (state.lang === "ko" || !state.i18n?.zones?.[zone]) return zone;
+    return state.i18n.zones[zone][state.lang] || zone;
+  }
+
+  function tDong(dong) {
+    if (state.lang === "ko" || !state.i18n?.dongs?.[dong]) return dong;
+    return state.i18n.dongs[dong][state.lang] || dong;
+  }
+
+  function tCategory(cat) {
+    if (state.lang === "ko" || !state.i18n?.categories?.[cat]) return cat;
+    return state.i18n.categories[cat][state.lang] || cat;
+  }
+
+  function tSource(src) {
+    if (state.lang === "ko" || !state.i18n?.sources?.[src]) return src;
+    return state.i18n.sources[src][state.lang] || src;
+  }
+
+  function tTheme(themeId, fallbackLabel) {
+    if (state.lang === "ko" || !state.i18n?.themes?.[themeId]) return fallbackLabel;
+    return state.i18n.themes[themeId][state.lang] || fallbackLabel;
+  }
+
+  function tCourse(course) {
+    if (state.lang === "ko") return { code: course.code, title: course.title };
+    const tr = state.i18n?.courses?.[course.courseId]?.[state.lang];
+    return tr ? { code: tr.code || course.code, title: tr.title || course.title } : { code: course.code, title: course.title };
+  }
+
+  function tPlaceTitle(place) {
+    if (!place || state.lang === "ko") return place?.title || "";
+    const story = findStoryForPlace(place);
+    const slug = story?.slug || place.slug;
+    const tr = slug && state.i18n?.places?.[slug]?.[state.lang];
+    return (tr && tr.title) || place.title;
+  }
+
+  function tPlaceSummary(place) {
+    if (!place || state.lang === "ko") return place?.summary || "";
+    const story = findStoryForPlace(place);
+    const slug = story?.slug || place.slug;
+    const tr = slug && state.i18n?.places?.[slug]?.[state.lang];
+    return (tr && tr.summary) || place.summary;
+  }
+
+  function applyStaticI18n() {
+    document.documentElement.lang = state.lang;
+    if (state.i18n?.ui?.[state.lang]?.pageTitle) {
+      document.title = state.i18n.ui[state.lang].pageTitle;
+    }
+    dom.langButtons.forEach((btn) => {
+      const active = btn.dataset.lang === state.lang;
+      btn.classList.toggle("is-active", active);
+      btn.setAttribute("aria-pressed", String(active));
+    });
+    document.querySelectorAll("[data-i18n]").forEach((el) => {
+      const key = el.getAttribute("data-i18n");
+      if (key) {
+        const val = t(key);
+        if (val && val !== key) el.textContent = val;
+      }
+    });
+    if (dom.searchInput) {
+      const ph = t("searchPlaceholder");
+      if (ph && ph !== "searchPlaceholder") dom.searchInput.placeholder = ph;
+    }
+  }
+
+  /* ===== 유틸리티 ===== */
+  function escapeHtml(text) {
+    return String(text ?? "")
+      .replace(/&/g, "&amp;")
+      .replace(/</g, "&lt;")
+      .replace(/>/g, "&gt;")
+      .replace(/"/g, "&quot;")
+      .replace(/'/g, "&#39;");
+  }
+
+  function normalizeImageUrl(rawUrl) {
+    const trimmed = String(rawUrl ?? "").trim();
+    if (!trimmed) return "";
+    if (trimmed.startsWith("http://")) {
+      return `https://${trimmed.slice("http://".length)}`;
+    }
+    if (trimmed.startsWith("https://") || trimmed.startsWith("data:image/")) {
+      return trimmed;
+    }
+    return "";
+  }
+
+  function buildHanjiPlaceholder(place, subtitleText) {
+    const box = document.createElement("div");
+    box.className = "place-media-placeholder";
+
+    const icon = document.createElement("span");
+    icon.className = "place-media-placeholder-icon";
+    icon.setAttribute("aria-hidden", "true");
+    icon.innerHTML =
+      '<svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="5" width="18" height="14" rx="2"/><circle cx="8.5" cy="10.5" r="1.5"/><path d="M21 16l-5-5L5 19"/></svg>';
+
+    const copy = document.createElement("div");
+    copy.className = "place-media-placeholder-text";
+
+    const title = document.createElement("span");
+    title.className = "place-media-placeholder-title";
+    title.textContent = `${tZone(place.zone || "서초구")} · ${tDong(place.dong || "기타")}`;
+
+    const sub = document.createElement("span");
+    sub.className = "place-media-placeholder-sub";
+    sub.textContent = subtitleText;
+
+    copy.append(title, sub);
+    box.append(icon, copy);
+    return box;
+  }
+
+  function createPlaceMediaElement(place, variant = "card") {
+    const wrapper = document.createElement("div");
+    wrapper.className =
+      variant === "detail"
+        ? "place-media place-media--detail"
+        : "place-media";
+
+    const safeUrl = normalizeImageUrl(place.imageUrl);
+    if (!safeUrl) {
+      wrapper.appendChild(
+        buildHanjiPlaceholder(place, t("photoPlaceholder"))
+      );
+      return wrapper;
+    }
+
+    wrapper.classList.add("has-photo");
+
+    const img = document.createElement("img");
+    img.className = "place-media-img";
+    img.src = safeUrl;
+    img.alt = `${tPlaceTitle(place)}`;
+    img.loading = "lazy";
+    img.decoding = "async";
+
+    const creditText = String(place.imageCredit ?? "").trim() || place.source || "";
+    let creditEl = null;
+    if (creditText) {
+      creditEl = document.createElement("span");
+      creditEl.className = "place-media-credit";
+      creditEl.textContent = `${t("photoCreditPrefix")}${creditText}`;
+    }
+
+    img.addEventListener("error", () => {
+      wrapper.classList.remove("has-photo");
+      wrapper.innerHTML = "";
+      wrapper.appendChild(
+        buildHanjiPlaceholder(place, t("photoError"))
+      );
+    });
+
+    wrapper.appendChild(img);
+    if (creditEl) {
+      wrapper.appendChild(creditEl);
+    }
+    return wrapper;
+  }
+
+  function normalizeTitleKey(text) {
+    return String(text ?? "")
+      .replace(/[^0-9A-Za-z가-힣]/g, "")
+      .toLowerCase();
+  }
+
+  function stripParentheses(text) {
+    return String(text ?? "").replace(/\([^)]*\)/g, "").trim();
+  }
+
+  /* ===== 실데이터 전환 호환성: stopId → slug → 정규화 명칭/별칭 폴백 매칭 ===== */
+  function buildStoryIndexes(stories) {
+    state.stories = stories;
+    state.storyByStopId.clear();
+    state.storyBySlug.clear();
+    state.storyByNormTitle.clear();
+
+    for (const story of stories) {
+      if (story.stopId) state.storyByStopId.set(story.stopId, story);
+      if (story.slug) state.storyBySlug.set(story.slug, story);
+
+      const candidates = [
+        story.title,
+        stripParentheses(story.title),
+        ...(Array.isArray(story.aliases) ? story.aliases : []),
+      ];
+      for (const name of candidates) {
+        const key = normalizeTitleKey(name);
+        if (key && !state.storyByNormTitle.has(key)) {
+          state.storyByNormTitle.set(key, story);
+        }
+      }
+    }
+  }
+
+  function buildPlaceIndexes(places) {
+    state.places = places;
+    state.placeById.clear();
+    state.placeBySlug.clear();
+    state.placeByNormTitle.clear();
+
+    for (const place of places) {
+      if (place.stopId) state.placeById.set(place.stopId, place);
+      if (place.slug) state.placeBySlug.set(place.slug, place);
+
+      const candidates = [place.title, stripParentheses(place.title)];
+      for (const name of candidates) {
+        const key = normalizeTitleKey(name);
+        if (key && !state.placeByNormTitle.has(key)) {
+          state.placeByNormTitle.set(key, place);
+        }
+      }
+    }
+  }
+
+  function findStoryForPlace(place) {
+    if (!place) return null;
+    if (place.stopId && state.storyByStopId.has(place.stopId)) {
+      return state.storyByStopId.get(place.stopId);
+    }
+    if (place.slug && state.storyBySlug.has(place.slug)) {
+      return state.storyBySlug.get(place.slug);
+    }
+
+    const keys = [
+      normalizeTitleKey(place.title),
+      normalizeTitleKey(stripParentheses(place.title)),
+    ].filter(Boolean);
+
+    for (const key of keys) {
+      if (state.storyByNormTitle.has(key)) {
+        return state.storyByNormTitle.get(key);
+      }
+    }
+
+    return null;
+  }
+
+  function resolveCourseStopToPlace(stopRef) {
+    if (!stopRef) return null;
+    if (stopRef.stopId && state.placeById.has(stopRef.stopId)) {
+      return state.placeById.get(stopRef.stopId);
+    }
+    if (stopRef.slug && state.placeBySlug.has(stopRef.slug)) {
+      return state.placeBySlug.get(stopRef.slug);
+    }
+
+    const story =
+      (stopRef.slug && state.storyBySlug.get(stopRef.slug)) ||
+      (stopRef.stopId && state.storyByStopId.get(stopRef.stopId)) ||
+      null;
+
+    const candidateNames = [
+      stopRef.title,
+      stripParentheses(stopRef.title),
+      ...(story && Array.isArray(story.aliases) ? story.aliases : []),
+    ];
+
+    for (const name of candidateNames) {
+      const key = normalizeTitleKey(name);
+      if (key && state.placeByNormTitle.has(key)) {
+        return state.placeByNormTitle.get(key);
+      }
+    }
+
+    return null;
+  }
+
+  function hasValidCoords(place) {
+    return (
+      typeof place.lat === "number" &&
+      typeof place.lng === "number" &&
+      Number.isFinite(place.lat) &&
+      Number.isFinite(place.lng)
+    );
+  }
+
+  function haversineMeters(a, b) {
+    const R = 6371000;
+    const toRad = (deg) => (deg * Math.PI) / 180;
+    const dLat = toRad(b.lat - a.lat);
+    const dLng = toRad(b.lng - a.lng);
+    const sinLat = Math.sin(dLat / 2);
+    const sinLng = Math.sin(dLng / 2);
+    const h =
+      sinLat * sinLat +
+      Math.cos(toRad(a.lat)) * Math.cos(toRad(b.lat)) * sinLng * sinLng;
+    return 2 * R * Math.asin(Math.min(1, Math.sqrt(h)));
+  }
+
+  function estimateWalkLeg(prevPlace, nextPlace) {
+    if (!hasValidCoords(prevPlace) || !hasValidCoords(nextPlace)) {
+      return { meters: 0, walkMinutes: 15 };
+    }
+    const straightMeters = haversineMeters(prevPlace, nextPlace);
+    const walkingMeters = straightMeters * 1.3;
+    const walkMinutes = Math.max(3, Math.round(walkingMeters / 70));
+    return { meters: walkingMeters, walkMinutes };
+  }
+
+  /* ===== 최적 동선 자동 정렬 (최근접 이웃 + 2-opt 교차 해제) ===== */
+  function pathDistanceMeters(places) {
+    let total = 0;
+    for (let i = 0; i < places.length - 1; i += 1) {
+      total += haversineMeters(places[i], places[i + 1]);
+    }
+    return total;
+  }
+
+  function twoOptOpenPath(places) {
+    const route = places.slice();
+    const n = route.length;
+    if (n < 4) return route;
+
+    let improved = true;
+    while (improved) {
+      improved = false;
+      for (let i = 0; i < n - 2; i += 1) {
+        for (let k = i + 2; k < n; k += 1) {
+          const currentDist =
+            haversineMeters(route[i], route[i + 1]) +
+            (k + 1 < n ? haversineMeters(route[k], route[k + 1]) : 0);
+          const swappedDist =
+            haversineMeters(route[i], route[k]) +
+            (k + 1 < n ? haversineMeters(route[i + 1], route[k + 1]) : 0);
+
+          if (swappedDist + 1e-6 < currentDist) {
+            const reversed = route.slice(i + 1, k + 1).reverse();
+            route.splice(i + 1, k - i, ...reversed);
+            improved = true;
+          }
+        }
+      }
+    }
+    return route;
+  }
+
+  function optimizeRouteIds(stopIds) {
+    if (!Array.isArray(stopIds) || stopIds.length <= 2) {
+      return stopIds.slice();
+    }
+
+    const withCoords = [];
+    const withoutCoords = [];
+    for (const id of stopIds) {
+      const place = state.placeById.get(id);
+      if (!place) continue;
+      if (hasValidCoords(place)) {
+        withCoords.push(place);
+      } else {
+        withoutCoords.push(id);
+      }
+    }
+
+    if (withCoords.length <= 2) {
+      return [...withCoords.map((p) => p.stopId), ...withoutCoords];
+    }
+
+    const firstPickedId = withCoords[0].stopId;
+    const candidateStarts = withCoords.length <= 25 ? withCoords : [withCoords[0]];
+
+    let bestRoute = null;
+    let bestDist = Infinity;
+
+    for (const startPlace of candidateStarts) {
+      const remaining = new Set(withCoords);
+      remaining.delete(startPlace);
+      const greedy = [startPlace];
+
+      while (remaining.size > 0) {
+        const last = greedy[greedy.length - 1];
+        let nearest = null;
+        let nearestDist = Infinity;
+        for (const candidate of remaining) {
+          const d = haversineMeters(last, candidate);
+          if (d < nearestDist) {
+            nearestDist = d;
+            nearest = candidate;
+          }
+        }
+        greedy.push(nearest);
+        remaining.delete(nearest);
+      }
+
+      const refined = twoOptOpenPath(greedy);
+      const dist = pathDistanceMeters(refined);
+      if (dist < bestDist) {
+        bestDist = dist;
+        bestRoute = refined;
+      }
+    }
+
+    // 사용자가 처음 고른 출발점이 뒤쪽 끝과 더 가까우면 방향을 반전해 자연스럽게 시작
+    if (bestRoute && bestRoute.length >= 2) {
+      const idx = bestRoute.findIndex((p) => p.stopId === firstPickedId);
+      if (idx > bestRoute.length / 2) {
+        bestRoute = bestRoute.slice().reverse();
+      }
+    }
+
+    return [...(bestRoute || withCoords).map((p) => p.stopId), ...withoutCoords];
+  }
+
+  function baseStayMinutes(place) {
+    const category = place.category || "";
+    if (category.includes("문화시설")) return 50;
+    if (category.includes("사적") || category.includes("유산")) return 40;
+    if (category.includes("관광지")) return 35;
+    return 30;
+  }
+
+  function parseTimeToMinutes(hhmm) {
+    const [hStr, mStr] = String(hhmm || "10:00").split(":");
+    const h = Number(hStr);
+    const m = Number(mStr);
+    if (!Number.isFinite(h) || !Number.isFinite(m)) return 600;
+    return h * 60 + m;
+  }
+
+  function formatMinutesToHHMM(totalMinutes) {
+    const normalized = ((totalMinutes % 1440) + 1440) % 1440;
+    const h = Math.floor(normalized / 60);
+    const m = normalized % 60;
+    return `${String(h).padStart(2, "0")}:${String(m).padStart(2, "0")}`;
+  }
+
+  function formatDuration(minutes) {
+    if (minutes < 60) return t("durMin", { m: minutes });
+    const h = Math.floor(minutes / 60);
+    const m = minutes % 60;
+    return m === 0 ? t("durHour", { h }) : t("durHourMin", { h, m });
+  }
+
+  function showToast(message) {
+    if (!dom.toast) return;
+    dom.toast.textContent = message;
+    dom.toast.hidden = false;
+    clearTimeout(toastTimer);
+    toastTimer = setTimeout(() => {
+      dom.toast.hidden = true;
+    }, 2400);
+  }
+
+  async function copyText(text) {
+    if (navigator.clipboard && window.isSecureContext) {
+      await navigator.clipboard.writeText(text);
+      return;
+    }
+    const textarea = document.createElement("textarea");
+    textarea.value = text;
+    textarea.style.position = "fixed";
+    textarea.style.opacity = "0";
+    document.body.appendChild(textarea);
+    textarea.select();
+    document.execCommand("copy");
+    document.body.removeChild(textarea);
+  }
+
+  function showBanner(message) {
+    dom.statusBanner.textContent = message;
+    dom.statusBanner.hidden = false;
+  }
+
+  function hideBanner() {
+    dom.statusBanner.hidden = true;
+    dom.statusBanner.textContent = "";
+  }
+
+  /* ===== localStorage 방문 완료 ===== */
+  function loadVisitedIds() {
+    try {
+      const raw = localStorage.getItem(VISITED_STORAGE_KEY);
+      if (!raw) return;
+      const parsed = JSON.parse(raw);
+      if (Array.isArray(parsed)) {
+        state.visitedIds = new Set(parsed.filter((id) => typeof id === "string"));
+      }
+    } catch {
+      state.visitedIds = new Set();
+    }
+  }
+
+  function saveVisitedIds() {
+    try {
+      localStorage.setItem(
+        VISITED_STORAGE_KEY,
+        JSON.stringify(Array.from(state.visitedIds))
+      );
+    } catch {
+      // 사생활 보호 모드 등 저장 불가 환경 무시
+    }
+  }
+
+  /* ===== URL 해시 (#s=stopId1,stopId2) 동기화 ===== */
+  function readSelectedIdsFromHash() {
+    const hash = window.location.hash || "";
+    const match = hash.match(/#s=([^&]+)/);
+    if (!match) return [];
+
+    const rawIds = match[1]
+      .split(",")
+      .map((token) => {
+        try {
+          return decodeURIComponent(token.trim());
+        } catch {
+          return token.trim();
+        }
+      })
+      .filter(Boolean);
+
+    const validUnique = [];
+    const seen = new Set();
+    for (const id of rawIds) {
+      if (state.placeById.has(id) && !seen.has(id)) {
+        seen.add(id);
+        validUnique.push(id);
+      }
+    }
+    return validUnique;
+  }
+
+  function writeSelectedIdsToHash() {
+    const baseUrl = `${window.location.pathname}${window.location.search}`;
+    if (state.selectedIds.length === 0) {
+      history.replaceState(null, "", baseUrl);
+      return;
+    }
+    const encoded = state.selectedIds.map((id) => encodeURIComponent(id)).join(",");
+    history.replaceState(null, "", `${baseUrl}#s=${encoded}`);
+  }
+
+  /* ===== 필터링 ===== */
+  function getPlaceThemes(place) {
+    const story = findStoryForPlace(place);
+    if (story && Array.isArray(story.themes)) {
+      return story.themes;
+    }
+    return [];
+  }
+
+  function getFilteredPlaces() {
+    const query = state.searchQuery.trim().toLowerCase();
+
+    // 공식 6코스 프리셋이 활성화된 경우 해당 코스 장소들을 걷는 순서대로 표시
+    if (state.activeCourseId) {
+      const course = state.courses.find((c) => c.courseId === state.activeCourseId);
+      if (course) {
+        const orderedPlaces = [];
+        const seen = new Set();
+        for (const stopRef of course.stops || []) {
+          const matched = resolveCourseStopToPlace(stopRef);
+          if (matched && !seen.has(matched.stopId)) {
+            seen.add(matched.stopId);
+            orderedPlaces.push(matched);
+          }
+        }
+        return orderedPlaces;
+      }
+    }
+
+    return state.places
+      .filter((place) => {
+        if (state.activeZone !== "전체" && place.zone !== state.activeZone) {
+          return false;
+        }
+        if (state.activeDong !== "전체" && place.dong !== state.activeDong) {
+          return false;
+        }
+        if (state.activeTheme !== "전체") {
+          const themes = getPlaceThemes(place);
+          if (!themes.includes(state.activeTheme)) {
+            return false;
+          }
+        }
+        if (!query) return true;
+        const story = findStoryForPlace(place);
+        const aliases = story && Array.isArray(story.aliases) ? story.aliases : [];
+        const haystack = [
+          place.title,
+          ...aliases,
+          place.address,
+          place.dong,
+          place.category,
+          place.summary,
+        ]
+          .join(" ")
+          .toLowerCase();
+        return haystack.includes(query);
+      })
+      .sort((a, b) => {
+        // 1순위: 상세 해설이 연결된 서초 대표 명소·유적 우선, 2순위: 가나다순
+        const aHasStory = findStoryForPlace(a) ? 0 : 1;
+        const bHasStory = findStoryForPlace(b) ? 0 : 1;
+        if (aHasStory !== bHasStory) return aHasStory - bHasStory;
+        return String(a.title || "").localeCompare(String(b.title || ""), "ko");
+      });
+  }
+
+  function getAvailableZones() {
+    const counts = new Map();
+    counts.set("전체", state.places.length);
+    for (const place of state.places) {
+      const z = place.zone || "서초 기타";
+      counts.set(z, (counts.get(z) || 0) + 1);
+    }
+
+    return ZONE_ORDER.filter((zone) => {
+      if (zone === "전체") return true;
+      if (zone === "서초 기타") return (counts.get(zone) || 0) > 0;
+      return true;
+    }).map((zone) => ({ zone, count: counts.get(zone) || 0 }));
+  }
+
+  function getAvailableDongsForZone(zone) {
+    const sourcePlaces =
+      zone === "전체"
+        ? state.places
+        : state.places.filter((place) => place.zone === zone);
+
+    const counts = new Map();
+    for (const place of sourcePlaces) {
+      const d = place.dong || "기타";
+      counts.set(d, (counts.get(d) || 0) + 1);
+    }
+
+    const sortedDongs = Array.from(counts.entries())
+      .sort((a, b) => b[1] - a[1] || a[0].localeCompare(b[0], "ko"))
+      .map(([dong, count]) => ({ dong, count }));
+
+    return [{ dong: "전체", count: sourcePlaces.length }, ...sortedDongs];
+  }
+
+  /* ===== 맞춤 시간표 계산 ===== */
+  function buildScheduleEntries() {
+    const paceInfo = PACE_CONFIG[state.pace] || PACE_CONFIG.normal;
+    let cursor = parseTimeToMinutes(state.startTime);
+    let totalWalkMinutes = 0;
+    let totalStayMinutes = 0;
+    let totalMeters = 0;
+
+    const entries = [];
+    let prevPlace = null;
+
+    state.selectedIds.forEach((id, index) => {
+      const place = state.placeById.get(id);
+      if (!place) return;
+
+      let legWalkMinutes = 0;
+      let legMeters = 0;
+      if (prevPlace) {
+        const leg = estimateWalkLeg(prevPlace, place);
+        legWalkMinutes = leg.walkMinutes;
+        legMeters = leg.meters;
+        cursor += legWalkMinutes;
+        totalWalkMinutes += legWalkMinutes;
+        totalMeters += legMeters;
+      }
+
+      const rawStay = baseStayMinutes(place) * paceInfo.factor;
+      const stayMinutes = Math.max(15, Math.round(rawStay / 5) * 5);
+      const arriveTime = formatMinutesToHHMM(cursor);
+      const departTime = formatMinutesToHHMM(cursor + stayMinutes);
+      cursor += stayMinutes;
+      totalStayMinutes += stayMinutes;
+
+      entries.push({
+        order: index + 1,
+        place,
+        arriveTime,
+        departTime,
+        stayMinutes,
+        legWalkMinutes,
+        legMeters,
+      });
+
+      prevPlace = place;
+    });
+
+    return {
+      entries,
+      totalWalkMinutes,
+      totalStayMinutes,
+      totalMinutes: totalWalkMinutes + totalStayMinutes,
+      totalKm: (totalMeters / 1000).toFixed(1),
+      endTime: entries.length > 0 ? entries[entries.length - 1].departTime : state.startTime,
+    };
+  }
+
+  function buildSchedulePlainText(schedule) {
+    const paceLabel = (PACE_CONFIG[state.pace] || PACE_CONFIG.normal).label;
+    const lines = [
+      `[서초구 도보 답사 맞춤 시간표]`,
+      `- 출발 시각: ${state.startTime} / 관람 속도: ${paceLabel}`,
+      `- 총 ${schedule.entries.length}곳 · 예상 소요 ${formatDuration(schedule.totalMinutes)} (도보 약 ${schedule.totalKm}km)`,
+      "",
+    ];
+
+    for (const item of schedule.entries) {
+      const moveNote =
+        item.order === 1
+          ? "출발 지점"
+          : `이전 장소에서 도보 약 ${item.legWalkMinutes}분 (${(item.legMeters / 1000).toFixed(1)}km)`;
+      lines.push(
+        `${item.order}. ${item.place.title} (${item.place.zone} · ${item.place.dong})`
+      );
+      lines.push(
+        `   시간: ${item.arriveTime} ~ ${item.departTime} (체류 ${item.stayMinutes}분 / ${moveNote})`
+      );
+      if (item.place.address) {
+        lines.push(`   주소: ${item.place.address}`);
+      }
+    }
+
+    lines.push("");
+    lines.push(`내 코스 링크: ${window.location.href}`);
+    return lines.join("\n");
+  }
+
+  /* ===== 지도 (Leaflet) ===== */
+  function initMap() {
+    if (typeof window.L === "undefined") {
+      showBanner(
+        "지도 라이브러리(Leaflet)를 불러오지 못했습니다. 인터넷 연결을 확인한 뒤 새로고침해 주세요."
+      );
+      return;
+    }
+
+    map = window.L.map("map", {
+      center: DEFAULT_CENTER,
+      zoom: DEFAULT_ZOOM,
+      dragging: false,
+      boxZoom: false,
+      keyboard: false,
+      scrollWheelZoom: "center",
+      doubleClickZoom: "center",
+      touchZoom: "center",
+      zoomControl: true,
+    });
+
+    window.L.tileLayer("https://{s}.tile.openstreetmap.org/{z}/{x}/{y}.png", {
+      maxZoom: 19,
+      attribution: "&copy; OpenStreetMap contributors",
+    }).addTo(map);
+
+    markersLayer = window.L.layerGroup().addTo(map);
+  }
+
+  function renderMap() {
+    if (!map || !markersLayer) return;
+
+    markersLayer.clearLayers();
+    markerById.clear();
+    if (routePolyline) {
+      routePolyline.remove();
+      routePolyline = null;
+    }
+
+    const filteredIds = new Set(getFilteredPlaces().map((p) => p.stopId));
+    const selectedOrderMap = new Map(
+      state.selectedIds.map((id, idx) => [id, idx + 1])
+    );
+
+    const routeCoords = [];
+
+    for (const place of state.places) {
+      if (!hasValidCoords(place)) continue;
+      const order = selectedOrderMap.get(place.stopId);
+      const isSelected = typeof order === "number";
+      const isFiltered = filteredIds.has(place.stopId);
+
+      const icon = isSelected
+        ? window.L.divIcon({
+            className: "seocho-pin",
+            html: `<div class="seocho-pin-selected">${order}</div>`,
+            iconSize: [28, 28],
+            iconAnchor: [14, 14],
+          })
+        : window.L.divIcon({
+            className: "seocho-pin",
+            html: `<div class="seocho-pin-unselected${isFiltered ? "" : " is-dimmed"}"></div>`,
+            iconSize: [14, 14],
+            iconAnchor: [7, 7],
+          });
+
+      const kakaoUrl = `https://map.kakao.com/link/to/${encodeURIComponent(
+        place.title
+      )},${place.lat},${place.lng}`;
+
+      const popupEl = document.createElement("div");
+      popupEl.style.fontFamily = "'Noto Sans KR', sans-serif";
+      popupEl.style.minWidth = "190px";
+      popupEl.innerHTML = `
+        <strong style="font-size: 14px; color: #1f1e1c;">
+          ${isSelected ? `#${order} ` : ""}${escapeHtml(tPlaceTitle(place))}
+        </strong>
+        <div style="font-size: 12px; color: #5a564f; margin-top: 4px;">
+          ${escapeHtml(tZone(place.zone))} · ${escapeHtml(tDong(place.dong))}
+        </div>
+        <div style="font-size: 12px; color: #5a564f; margin-top: 2px;">
+          ${escapeHtml(place.address)}
+        </div>
+      `;
+
+      const popupActions = document.createElement("div");
+      popupActions.style.display = "flex";
+      popupActions.style.flexWrap = "wrap";
+      popupActions.style.alignItems = "center";
+      popupActions.style.gap = "8px";
+      popupActions.style.marginTop = "10px";
+
+      const toggleBtn = document.createElement("button");
+      toggleBtn.type = "button";
+      toggleBtn.textContent = isSelected ? t("removeFromRoute") : t("addToRoute");
+      toggleBtn.style.padding = "5px 11px";
+      toggleBtn.style.borderRadius = "999px";
+      toggleBtn.style.fontSize = "12px";
+      toggleBtn.style.fontWeight = "600";
+      toggleBtn.style.cursor = "pointer";
+      toggleBtn.style.border = isSelected
+        ? "1px solid #c94d6b"
+        : "1px solid #1f6bb3";
+      toggleBtn.style.background = isSelected ? "#faeef1" : "#1f6bb3";
+      toggleBtn.style.color = isSelected ? "#c94d6b" : "#ffffff";
+      toggleBtn.addEventListener("click", (ev) => {
+        ev.stopPropagation();
+        toggleSelectPlace(place.stopId);
+        showToast(
+          isSelected
+            ? t("toastRemovedFromRoute", { title: tPlaceTitle(place) })
+            : t("toastAddedToRoute", { title: tPlaceTitle(place) })
+        );
+      });
+
+      const kakaoAnchor = document.createElement("a");
+      kakaoAnchor.href = kakaoUrl;
+      kakaoAnchor.target = "_blank";
+      kakaoAnchor.rel = "noopener noreferrer";
+      kakaoAnchor.textContent = t("kakaoMap");
+      kakaoAnchor.style.color = "#1f6bb3";
+      kakaoAnchor.style.fontWeight = "600";
+      kakaoAnchor.style.fontSize = "12px";
+
+      popupActions.append(toggleBtn, kakaoAnchor);
+      popupEl.appendChild(popupActions);
+
+      const marker = window.L.marker([place.lat, place.lng], {
+        icon,
+        zIndexOffset: isSelected ? 500 + order : 0,
+      }).bindPopup(popupEl, { autoPan: false });
+
+      marker.addTo(markersLayer);
+      markerById.set(place.stopId, marker);
+    }
+
+    for (const id of state.selectedIds) {
+      const place = state.placeById.get(id);
+      if (place && hasValidCoords(place)) {
+        routeCoords.push([place.lat, place.lng]);
+      }
+    }
+
+    if (routeCoords.length >= 2) {
+      routePolyline = window.L.polyline(routeCoords, {
+        color: "#1f6bb3",
+        weight: 4,
+        opacity: 0.88,
+        dashArray: "6, 6",
+      }).addTo(map);
+    }
+  }
+
+  function fitMapToCurrentTargets() {
+    if (!map) return;
+
+    const targetPlaces =
+      state.selectedIds.length > 0
+        ? state.selectedIds
+            .map((id) => state.placeById.get(id))
+            .filter((p) => p && hasValidCoords(p))
+        : getFilteredPlaces().filter(hasValidCoords);
+
+    if (targetPlaces.length === 0) {
+      map.setMinZoom(11);
+      map.setView(DEFAULT_CENTER, DEFAULT_ZOOM, { animate: false });
+      return;
+    }
+
+    if (targetPlaces.length === 1) {
+      map.setMinZoom(12);
+      map.setView([targetPlaces[0].lat, targetPlaces[0].lng], 15, {
+        animate: false,
+      });
+      return;
+    }
+
+    const bounds = window.L.latLngBounds(
+      targetPlaces.map((p) => [p.lat, p.lng])
+    );
+    map.setMinZoom(10);
+    map.fitBounds(bounds, { padding: [48, 48], maxZoom: 15, animate: false });
+    map.setMinZoom(map.getZoom());
+  }
+
+  function setMobileView(view) {
+    if (!dom.workspace) return;
+    const nextView = view === "map" ? "map" : "list";
+    dom.workspace.dataset.mobileView = nextView;
+    if (dom.btnMobileTabList && dom.btnMobileTabMap) {
+      const isList = nextView === "list";
+      dom.btnMobileTabList.classList.toggle("is-active", isList);
+      dom.btnMobileTabList.setAttribute("aria-pressed", String(isList));
+      dom.btnMobileTabMap.classList.toggle("is-active", !isList);
+      dom.btnMobileTabMap.setAttribute("aria-pressed", String(!isList));
+    }
+    if (nextView === "map" && map) {
+      setTimeout(() => {
+        map.invalidateSize();
+        fitMapToCurrentTargets();
+      }, 60);
+    }
+  }
+
+  function focusPlaceOnMap(place) {
+    if (!map || !hasValidCoords(place)) return;
+    if (window.innerWidth < 960) {
+      setMobileView("map");
+      setTimeout(() => {
+        const marker = markerById.get(place.stopId);
+        if (marker) marker.openPopup();
+      }, 120);
+      return;
+    }
+    const marker = markerById.get(place.stopId);
+    if (marker) {
+      marker.openPopup();
+    }
+  }
+
+  /* ===== UI 렌더링 ===== */
+  function renderMetrics() {
+    const total = state.places.length;
+    const selected = state.selectedIds.length;
+    const schedule = buildScheduleEntries();
+
+    dom.metricTotal.textContent = `${total}${t("unitPlaces")}`;
+    dom.metricSelected.textContent = `${selected}${t("unitPlaces")}`;
+    if (dom.metricDistance) {
+      dom.metricDistance.textContent = `${schedule.totalKm} km`;
+    }
+    if (dom.mobileSummaryLine) {
+      dom.mobileSummaryLine.textContent =
+        selected > 0
+          ? `${t("metricTotal")} ${total}${t("unitPlaces")} · ${t("metricSelected")} ${selected}${t("unitPlaces")} · ${schedule.totalKm}km`
+          : `${t("metricTotal")} ${total}${t("unitPlaces")} · ${tZone("전체")}`;
+    }
+    if (dom.plannerCompactSummary) {
+      dom.plannerCompactSummary.textContent =
+        selected > 0
+          ? `${selected}${t("unitPlaces")} · ${state.startTime}→${schedule.endTime} · ${schedule.totalKm}km`
+          : t("plannerCompactEmpty");
+    }
+
+    // 세부 필터(코스·테마·법정동) 적용 배지 갱신
+    let activeAdvancedCount = 0;
+    if (state.activeCourseId) activeAdvancedCount += 1;
+    if (state.activeTheme !== "전체") activeAdvancedCount += 1;
+    if (state.activeDong !== "전체") activeAdvancedCount += 1;
+
+    if (dom.advancedFilterBadge) {
+      dom.advancedFilterBadge.hidden = activeAdvancedCount === 0;
+      dom.advancedFilterBadge.textContent = t("filterActiveBadge", { n: activeAdvancedCount });
+    }
+    if (dom.btnResetFiltersInline) {
+      const anyFilter =
+        activeAdvancedCount > 0 ||
+        state.activeZone !== "전체" ||
+        state.searchQuery.trim().length > 0;
+      dom.btnResetFiltersInline.hidden = !anyFilter;
+    }
+
+    dom.floatingSelectedCount.textContent = t("floatingSelected", { n: selected });
+    dom.floatingSubtext.textContent =
+      selected > 0
+        ? t("floatingSubActive", { km: schedule.totalKm })
+        : t("floatingSubEmpty");
+  }
+
+  function renderCoursePresets() {
+    if (!dom.coursePresets) return;
+    dom.coursePresets.innerHTML = "";
+
+    if (state.courses.length === 0) {
+      return;
+    }
+
+    for (const course of state.courses) {
+      const isActive = state.activeCourseId === course.courseId;
+      const btn = document.createElement("button");
+      btn.type = "button";
+      btn.className = `course-chip${isActive ? " is-active" : ""}`;
+      btn.setAttribute("aria-pressed", String(isActive));
+      btn.title = course.description || course.title;
+
+      const courseText = tCourse(course);
+      const codeEl = document.createElement("span");
+      codeEl.className = "course-chip-code";
+      codeEl.textContent = state.lang === "ko" ? `서초 ${courseText.code}` : courseText.code;
+
+      const titleEl = document.createElement("span");
+      titleEl.className = "course-chip-title";
+      titleEl.textContent = courseText.title;
+
+      btn.append(codeEl, titleEl);
+      btn.addEventListener("click", () => {
+        if (state.activeCourseId === course.courseId) {
+          state.activeCourseId = null;
+          renderAll();
+          showToast(t("toastCourseCleared"));
+          return;
+        }
+        const resolvedIds = [];
+        for (const stopRef of course.stops || []) {
+          const matched = resolveCourseStopToPlace(stopRef);
+          if (matched && !resolvedIds.includes(matched.stopId)) {
+            resolvedIds.push(matched.stopId);
+          }
+        }
+        if (resolvedIds.length === 0) {
+          showToast(`${courseText.code}: 0`);
+          return;
+        }
+        state.activeCourseId = course.courseId;
+        state.selectedIds = optimizeRouteIds(resolvedIds);
+        state.activeZone = "전체";
+        state.activeTheme = "전체";
+        state.activeDong = "전체";
+        state.searchQuery = "";
+        dom.searchInput.value = "";
+        dom.btnClearSearch.hidden = true;
+        writeSelectedIdsToHash();
+        renderAll();
+        showToast(t("toastCourseAdded", { code: courseText.code, n: resolvedIds.length }));
+      });
+
+      dom.coursePresets.appendChild(btn);
+    }
+  }
+
+  function openDetailModal(place) {
+    if (!place || !dom.detailModal) return;
+    state.activeDetailStopId = place.stopId;
+    const story = findStoryForPlace(place);
+
+    dom.detailBadges.innerHTML = "";
+    const badgeSpecs = [
+      { cls: "badge--source", text: tSource(place.source || "공공데이터") },
+      { cls: "badge--zone", text: tZone(place.zone || "서초 기타") },
+      { cls: "badge--dong", text: tDong(place.dong || "기타") },
+      { cls: "badge--category", text: tCategory(place.category || "기타") },
+    ];
+    for (const spec of badgeSpecs) {
+      const span = document.createElement("span");
+      span.className = `badge ${spec.cls}`;
+      span.textContent = spec.text;
+      dom.detailBadges.appendChild(span);
+    }
+
+    dom.detailTitle.textContent = tPlaceTitle(place);
+    dom.detailAddress.textContent = place.address || "";
+    dom.detailBody.innerHTML = "";
+
+    // 0. 공공누리 사진 또는 한지 톤 플레이스홀더
+    dom.detailBody.appendChild(createPlaceMediaElement(place, "detail"));
+
+    // 방문 전 공식 안내 확인 문구 (데이터 verified 플래그는 내부 유지, 화면에는 간결한 안내만 표시)
+    const notice = document.createElement("div");
+    notice.className = "detail-draft-notice";
+    notice.textContent = t("detailNotice");
+    dom.detailBody.appendChild(notice);
+
+    // 1. 자세한 이야기 (문헌·기본 안내)
+    const storySection = document.createElement("section");
+    storySection.className = "detail-section";
+    const storyHeading = document.createElement("h3");
+    storyHeading.textContent = t("detailStory");
+    storySection.appendChild(storyHeading);
+
+    const paragraphs =
+      story && Array.isArray(story.story) && story.story.length > 0
+        ? story.story
+        : [tPlaceSummary(place) || place.summary || ""];
+    for (const text of paragraphs) {
+      const p = document.createElement("p");
+      p.textContent = text;
+      storySection.appendChild(p);
+    }
+    dom.detailBody.appendChild(storySection);
+
+    // 1-2. 전해지는 이야기 (구전·설화) — 값이 있을 때만 분리 표시
+    if (
+      story &&
+      Array.isArray(story.oralTradition) &&
+      story.oralTradition.length > 0
+    ) {
+      const oralSection = document.createElement("section");
+      oralSection.className = "detail-section detail-oral-box";
+      const oralHeading = document.createElement("h3");
+      oralHeading.textContent = t("detailOral");
+      oralSection.appendChild(oralHeading);
+      for (const oralText of story.oralTradition) {
+        const p = document.createElement("p");
+        p.textContent = oralText;
+        oralSection.appendChild(p);
+      }
+      dom.detailBody.appendChild(oralSection);
+    }
+
+    // 2. 꼭 볼 것
+    if (story && Array.isArray(story.highlights) && story.highlights.length > 0) {
+      const sec = document.createElement("section");
+      sec.className = "detail-section";
+      const h3 = document.createElement("h3");
+      h3.textContent = t("detailHighlights");
+      const ul = document.createElement("ul");
+      ul.className = "detail-list";
+      for (const item of story.highlights) {
+        const li = document.createElement("li");
+        li.textContent = item;
+        ul.appendChild(li);
+      }
+      sec.append(h3, ul);
+      dom.detailBody.appendChild(sec);
+    }
+
+    // 3. 사진 포인트
+    if (story && Array.isArray(story.photoTips) && story.photoTips.length > 0) {
+      const sec = document.createElement("section");
+      sec.className = "detail-section";
+      const h3 = document.createElement("h3");
+      h3.textContent = t("detailPhotoTips");
+      const ul = document.createElement("ul");
+      ul.className = "detail-list";
+      for (const tip of story.photoTips) {
+        const li = document.createElement("li");
+        li.textContent = tip;
+        ul.appendChild(li);
+      }
+      sec.append(h3, ul);
+      dom.detailBody.appendChild(sec);
+    }
+
+    // 4. 관람 정보
+    const defaultVisitMsg = t("visitCheckOfficial");
+    const visitInfo = (story && story.visitInfo) || {
+      hours: defaultVisitMsg,
+      closed: defaultVisitMsg,
+      fee: defaultVisitMsg,
+    };
+    const visitSec = document.createElement("section");
+    visitSec.className = "detail-section";
+    const visitH3 = document.createElement("h3");
+    visitH3.textContent = t("detailVisitInfo");
+    const grid = document.createElement("div");
+    grid.className = "detail-visit-grid";
+
+    const visitRows = [
+      [t("visitHours"), visitInfo.hours === "방문 전 공식 안내 확인" ? defaultVisitMsg : (visitInfo.hours || defaultVisitMsg)],
+      [t("visitClosed"), visitInfo.closed === "방문 전 공식 안내 확인" ? defaultVisitMsg : (visitInfo.closed || defaultVisitMsg)],
+      [t("visitFee"), visitInfo.fee === "방문 전 공식 안내 확인" ? defaultVisitMsg : (visitInfo.fee || defaultVisitMsg)],
+    ];
+    for (const [label, value] of visitRows) {
+      const dt = document.createElement("span");
+      dt.className = "detail-visit-label";
+      dt.textContent = label;
+      const dd = document.createElement("span");
+      dd.textContent = value;
+      grid.append(dt, dd);
+    }
+    visitSec.append(visitH3, grid);
+    dom.detailBody.appendChild(visitSec);
+
+    // 5. 현장 주의사항
+    if (story && Array.isArray(story.cautions) && story.cautions.length > 0) {
+      const sec = document.createElement("section");
+      sec.className = "detail-section detail-caution-box";
+      const h3 = document.createElement("h3");
+      h3.textContent = t("detailCautions");
+      const ul = document.createElement("ul");
+      ul.className = "detail-list";
+      for (const caution of story.cautions) {
+        const li = document.createElement("li");
+        li.textContent = caution;
+        ul.appendChild(li);
+      }
+      sec.append(h3, ul);
+      dom.detailBody.appendChild(sec);
+    }
+
+    // 6. 참고 자료
+    if (story && Array.isArray(story.references) && story.references.length > 0) {
+      const refs = document.createElement("p");
+      refs.className = "detail-refs";
+      refs.textContent = `${t("detailRefs")}${story.references.join(" · ")}`;
+      dom.detailBody.appendChild(refs);
+    }
+
+    updateDetailFooterState(place, story);
+    dom.detailModal.hidden = false;
+    document.body.style.overflow = "hidden";
+    dom.btnCloseDetail.focus();
+  }
+
+  function updateDetailFooterState(place, story = null) {
+    if (!place) return;
+    const resolvedStory = story || findStoryForPlace(place);
+    const isSelected = state.selectedIds.includes(place.stopId);
+    dom.btnDetailToggleSelect.textContent = isSelected
+      ? t("removeFromRoute")
+      : t("addToRoute");
+
+    if (dom.btnDetailOfficial) {
+      const directUrl =
+        (resolvedStory && resolvedStory.officialUrl) || place.officialUrl || "";
+      if (directUrl && directUrl.startsWith("https://")) {
+        dom.btnDetailOfficial.href = directUrl;
+        dom.btnDetailOfficial.textContent = t("officialSite");
+        dom.btnDetailOfficial.hidden = false;
+      } else {
+        dom.btnDetailOfficial.hidden = true;
+      }
+    }
+
+    if (hasValidCoords(place)) {
+      dom.btnDetailKakao.href = `https://map.kakao.com/link/to/${encodeURIComponent(
+        place.title
+      )},${place.lat},${place.lng}`;
+      dom.btnDetailKakao.textContent = t("kakaoMap");
+      dom.btnDetailKakao.hidden = false;
+    } else {
+      dom.btnDetailKakao.hidden = true;
+    }
+  }
+
+  function closeDetailModal() {
+    if (!dom.detailModal || dom.detailModal.hidden) return;
+    dom.detailModal.hidden = true;
+    document.body.style.overflow = "";
+    state.activeDetailStopId = null;
+  }
+
+  function renderZoneTabs() {
+    dom.zoneTabs.innerHTML = "";
+    const zones = getAvailableZones();
+
+    for (const { zone, count } of zones) {
+      const btn = document.createElement("button");
+      btn.type = "button";
+      btn.role = "tab";
+      btn.className = `zone-tab${state.activeZone === zone ? " is-active" : ""}`;
+      btn.setAttribute("aria-selected", String(state.activeZone === zone));
+
+      const labelSpan = document.createElement("span");
+      labelSpan.textContent = tZone(zone);
+      const countSpan = document.createElement("span");
+      countSpan.className = "tab-count";
+      countSpan.textContent = String(count);
+
+      btn.append(labelSpan, countSpan);
+      btn.addEventListener("click", () => {
+        state.activeCourseId = null;
+        state.activeZone = zone;
+        state.activeTheme = "전체";
+        state.activeDong = "전체";
+        renderAll();
+      });
+      dom.zoneTabs.appendChild(btn);
+    }
+  }
+
+  function renderThemeChips() {
+    if (!dom.themeChips) return;
+    dom.themeChips.innerHTML = "";
+
+    const basePlaces = state.places.filter((place) => {
+      if (state.activeZone !== "전체" && place.zone !== state.activeZone) {
+        return false;
+      }
+      if (state.activeDong !== "전체" && place.dong !== state.activeDong) {
+        return false;
+      }
+      return true;
+    });
+
+    for (const opt of THEME_OPTIONS) {
+      const count =
+        opt.id === "전체"
+          ? basePlaces.length
+          : basePlaces.filter((p) => getPlaceThemes(p).includes(opt.id)).length;
+      const isActive = state.activeTheme === opt.id;
+
+      const btn = document.createElement("button");
+      btn.type = "button";
+      btn.className = `theme-chip${isActive ? " is-active" : ""}`;
+      btn.dataset.theme = opt.id;
+      btn.setAttribute("aria-pressed", String(isActive));
+      btn.textContent = `${tTheme(opt.id, opt.label)} (${count})`;
+
+      btn.addEventListener("click", () => {
+        state.activeCourseId = null;
+        state.activeTheme = opt.id;
+        renderAll();
+      });
+
+      dom.themeChips.appendChild(btn);
+    }
+  }
+
+  function resetAllFilters() {
+    state.activeCourseId = null;
+    state.activeZone = "전체";
+    state.activeTheme = "전체";
+    state.activeDong = "전체";
+    state.searchQuery = "";
+    dom.searchInput.value = "";
+    dom.btnClearSearch.hidden = true;
+    renderAll();
+    showToast(t("toastResetFilters"));
+  }
+
+  function renderDongChips() {
+    dom.dongChips.innerHTML = "";
+    const dongs = getAvailableDongsForZone(state.activeZone);
+
+    for (const { dong, count } of dongs) {
+      const btn = document.createElement("button");
+      btn.type = "button";
+      btn.className = `dong-chip${state.activeDong === dong ? " is-active" : ""}`;
+      btn.setAttribute("aria-pressed", String(state.activeDong === dong));
+      btn.textContent = dong === "전체" ? `${t("allDongs")} (${count})` : `${tDong(dong)} (${count})`;
+
+      btn.addEventListener("click", () => {
+        state.activeCourseId = null;
+        state.activeDong = dong;
+        renderAll();
+      });
+      dom.dongChips.appendChild(btn);
+    }
+  }
+
+  function renderSchedule() {
+    const schedule = buildScheduleEntries();
+    dom.scheduleList.innerHTML = "";
+
+    if (schedule.entries.length === 0) {
+      dom.scheduleSummary.hidden = true;
+      const hint = document.createElement("p");
+      hint.className = "empty-hint";
+      hint.textContent = t("scheduleEmpty");
+      dom.scheduleList.appendChild(hint);
+      return;
+    }
+
+    dom.scheduleSummary.hidden = false;
+    dom.scheduleSummary.textContent = t("scheduleSummaryLine", {
+      n: schedule.entries.length,
+      start: state.startTime,
+      end: schedule.endTime,
+      dur: formatDuration(schedule.totalMinutes),
+      km: schedule.totalKm,
+    });
+
+    for (const item of schedule.entries) {
+      const row = document.createElement("div");
+      row.className = "schedule-item";
+
+      const orderBadge = document.createElement("span");
+      orderBadge.className = "schedule-order";
+      orderBadge.textContent = String(item.order);
+
+      const body = document.createElement("div");
+      body.className = "schedule-body";
+
+      const top = document.createElement("div");
+      top.className = "schedule-top";
+
+      const title = document.createElement("span");
+      title.className = "schedule-title";
+      title.textContent = tPlaceTitle(item.place);
+
+      const time = document.createElement("span");
+      time.className = "schedule-time";
+      time.textContent = `${item.arriveTime} – ${item.departTime}`;
+
+      top.append(title, time);
+
+      const meta = document.createElement("div");
+      meta.className = "schedule-meta";
+      const moveText =
+        item.order === 1
+          ? t("scheduleStartPoint")
+          : t("scheduleWalkFromPrev", {
+              min: item.legWalkMinutes,
+              km: (item.legMeters / 1000).toFixed(1),
+            });
+      meta.textContent = `${t("scheduleStay", { min: item.stayMinutes })} · ${moveText} · ${tDong(item.place.dong)}`;
+
+      body.append(top, meta);
+      row.append(orderBadge, body);
+      dom.scheduleList.appendChild(row);
+    }
+  }
+
+  function renderPlacesList() {
+    const filtered = getFilteredPlaces();
+    if (dom.mobileTabCount) {
+      dom.mobileTabCount.textContent = `(${filtered.length})`;
+    }
+    if (state.activeCourseId) {
+      const course = state.courses.find((c) => c.courseId === state.activeCourseId);
+      const courseText = course ? tCourse(course) : null;
+      dom.filterCount.textContent = courseText
+        ? `${state.lang === "ko" ? `서초 ${courseText.code}` : courseText.code} · ${t("showingCount", { n: filtered.length })}`
+        : t("showingCount", { n: filtered.length });
+    } else {
+      dom.filterCount.textContent = t("showingCount", { n: filtered.length });
+    }
+    dom.placesList.innerHTML = "";
+
+    if (filtered.length === 0) {
+      const emptyBox = document.createElement("div");
+      emptyBox.className = "empty-state";
+
+      const msg = document.createElement("p");
+      msg.textContent = t("emptyStateMsg");
+
+      const resetBtn = document.createElement("button");
+      resetBtn.type = "button";
+      resetBtn.className = "btn-outline btn-sm";
+      resetBtn.id = "btn-reset-filters-empty";
+      resetBtn.textContent = t("resetFilters");
+      resetBtn.addEventListener("click", resetAllFilters);
+
+      emptyBox.append(msg, resetBtn);
+      dom.placesList.appendChild(emptyBox);
+      return;
+    }
+
+    const selectedOrderMap = new Map(
+      state.selectedIds.map((id, idx) => [id, idx + 1])
+    );
+
+    for (const place of filtered) {
+      const order = selectedOrderMap.get(place.stopId);
+      const isSelected = typeof order === "number";
+
+      const card = document.createElement("article");
+      card.className = `place-card${isSelected ? " is-selected" : ""}`;
+      card.dataset.stopId = place.stopId;
+
+      card.addEventListener("click", (event) => {
+        if (event.target.closest("input, label, a, button")) return;
+        focusPlaceOnMap(place);
+      });
+
+      // 상단: 순서 번호 배지 + 제목
+      const top = document.createElement("div");
+      top.className = "place-card-top";
+
+      const titleWrap = document.createElement("div");
+      titleWrap.className = "place-title-wrap";
+
+      const titleRow = document.createElement("div");
+      titleRow.className = "place-title-row";
+
+      if (isSelected) {
+        const orderEl = document.createElement("span");
+        orderEl.className = "place-order-badge";
+        orderEl.textContent = String(order);
+        titleRow.appendChild(orderEl);
+      }
+
+      const titleEl = document.createElement("h3");
+      titleEl.className = "place-title";
+      titleEl.textContent = tPlaceTitle(place);
+      titleRow.appendChild(titleEl);
+
+      titleWrap.appendChild(titleRow);
+      top.appendChild(titleWrap);
+
+      // 태그 줄: 공공 DB 출처 뱃지, 권역, 법정동, 분류
+      const tags = document.createElement("div");
+      tags.className = "place-tags";
+
+      const sourceBadge = document.createElement("span");
+      sourceBadge.className = "badge badge--source";
+      sourceBadge.textContent = tSource(place.source || "공공데이터");
+
+      const zoneBadge = document.createElement("span");
+      zoneBadge.className = "badge badge--zone";
+      zoneBadge.textContent = tZone(place.zone || "서초 기타");
+
+      const dongBadge = document.createElement("span");
+      dongBadge.className = "badge badge--dong";
+      dongBadge.textContent = tDong(place.dong || "기타");
+
+      const catBadge = document.createElement("span");
+      catBadge.className = "badge badge--category";
+      catBadge.textContent = tCategory(place.category || "기타");
+
+      tags.append(sourceBadge, zoneBadge, dongBadge, catBadge);
+
+      // 공공누리 사진 또는 한지 톤 플레이스홀더
+      const mediaEl = createPlaceMediaElement(place, "card");
+
+      // 요약 & 주소
+      const summary = document.createElement("p");
+      summary.className = "place-summary";
+      summary.textContent = tPlaceSummary(place) || "상세 해설 준비 중입니다.";
+
+      const address = document.createElement("p");
+      address.className = "place-address";
+      address.textContent = place.address || "주소 정보 없음";
+
+      // 하단 액션: 가고 싶은 곳 선택 상태 + 상세 해설 + 지도 핀 + 카카오맵 길찾기
+      const footer = document.createElement("div");
+      footer.className = "place-card-footer";
+
+      const pickLabel = document.createElement("label");
+      pickLabel.className = "visited-toggle";
+
+      const pickInput = document.createElement("input");
+      pickInput.type = "checkbox";
+      pickInput.checked = isSelected;
+      pickInput.setAttribute("aria-label", `${place.title} 내 동선에 담기`);
+      pickInput.addEventListener("change", () => {
+        toggleSelectPlace(place.stopId);
+      });
+
+      const pickText = document.createElement("span");
+      pickText.textContent = isSelected
+        ? t("inRoute", { n: order })
+        : t("addToRoute");
+      pickLabel.append(pickInput, pickText);
+
+      const actions = document.createElement("div");
+      actions.className = "place-actions";
+
+      const detailBtn = document.createElement("button");
+      detailBtn.type = "button";
+      detailBtn.className = "link-btn";
+      detailBtn.textContent = t("viewDetail");
+      detailBtn.addEventListener("click", () => openDetailModal(place));
+      actions.appendChild(detailBtn);
+
+      if (hasValidCoords(place)) {
+        const focusBtn = document.createElement("button");
+        focusBtn.type = "button";
+        focusBtn.className = "link-btn";
+        focusBtn.textContent = t("viewPin");
+        focusBtn.addEventListener("click", () => focusPlaceOnMap(place));
+        actions.appendChild(focusBtn);
+
+        const kakaoLink = document.createElement("a");
+        kakaoLink.className = "link-btn";
+        kakaoLink.href = `https://map.kakao.com/link/to/${encodeURIComponent(
+          place.title
+        )},${place.lat},${place.lng}`;
+        kakaoLink.target = "_blank";
+        kakaoLink.rel = "noopener noreferrer";
+        kakaoLink.textContent = t("kakaoMap");
+        actions.appendChild(kakaoLink);
+      }
+
+      footer.append(pickLabel, actions);
+      card.append(top, tags, mediaEl, summary, address, footer);
+      dom.placesList.appendChild(card);
+    }
+  }
+
+  function renderAll() {
+    renderMetrics();
+    renderCoursePresets();
+    renderZoneTabs();
+    renderThemeChips();
+    renderDongChips();
+    renderSchedule();
+    renderPlacesList();
+    renderMap();
+    fitMapToCurrentTargets();
+  }
+
+  /* ===== 상태 변경 액션 ===== */
+  function toggleSelectPlace(stopId) {
+    const idx = state.selectedIds.indexOf(stopId);
+    if (idx >= 0) {
+      state.selectedIds.splice(idx, 1);
+    } else {
+      state.selectedIds.push(stopId);
+    }
+    state.selectedIds = optimizeRouteIds(state.selectedIds);
+    writeSelectedIdsToHash();
+    renderAll();
+  }
+
+  function toggleVisitedPlace(stopId) {
+    if (state.visitedIds.has(stopId)) {
+      state.visitedIds.delete(stopId);
+    } else {
+      state.visitedIds.add(stopId);
+    }
+    saveVisitedIds();
+    renderMetrics();
+    renderPlacesList();
+  }
+
+  /* ===== 이벤트 바인딩 ===== */
+  function bindEvents() {
+    dom.langButtons.forEach((btn) => {
+      btn.addEventListener("click", () => {
+        const nextLang = btn.dataset.lang;
+        if (nextLang) setLanguage(nextLang);
+      });
+    });
+
+    if (dom.btnMobileTabList) {
+      dom.btnMobileTabList.addEventListener("click", () => setMobileView("list"));
+    }
+    if (dom.btnMobileTabMap) {
+      dom.btnMobileTabMap.addEventListener("click", () => setMobileView("map"));
+    }
+    if (dom.btnTogglePlanner && dom.plannerBody) {
+      dom.btnTogglePlanner.addEventListener("click", () => {
+        const expanded = dom.btnTogglePlanner.getAttribute("aria-expanded") === "true";
+        dom.btnTogglePlanner.setAttribute("aria-expanded", String(!expanded));
+        dom.plannerBody.hidden = expanded;
+      });
+    }
+    if (dom.btnToggleAdvancedFilters && dom.advancedFiltersBody) {
+      dom.btnToggleAdvancedFilters.addEventListener("click", () => {
+        const expanded =
+          dom.btnToggleAdvancedFilters.getAttribute("aria-expanded") === "true";
+        dom.btnToggleAdvancedFilters.setAttribute("aria-expanded", String(!expanded));
+        dom.advancedFiltersBody.hidden = expanded;
+      });
+    }
+    if (dom.btnResetFiltersInline) {
+      dom.btnResetFiltersInline.addEventListener("click", resetAllFilters);
+    }
+
+    dom.searchInput.addEventListener("input", () => {
+      state.activeCourseId = null;
+      state.searchQuery = dom.searchInput.value;
+      dom.btnClearSearch.hidden = state.searchQuery.length === 0;
+      renderCoursePresets();
+      renderPlacesList();
+      renderMap();
+      fitMapToCurrentTargets();
+    });
+
+    dom.btnClearSearch.addEventListener("click", () => {
+      state.searchQuery = "";
+      dom.searchInput.value = "";
+      dom.btnClearSearch.hidden = true;
+      renderPlacesList();
+      renderMap();
+      fitMapToCurrentTargets();
+      dom.searchInput.focus();
+    });
+
+    dom.startTimeInput.addEventListener("change", () => {
+      state.startTime = dom.startTimeInput.value || "10:00";
+      renderSchedule();
+      renderMetrics();
+    });
+
+    dom.paceButtons.forEach((btn) => {
+      btn.addEventListener("click", () => {
+        const pace = btn.dataset.pace;
+        if (!PACE_CONFIG[pace]) return;
+        state.pace = pace;
+        dom.paceButtons.forEach((b) => {
+          const active = b.dataset.pace === pace;
+          b.classList.toggle("is-active", active);
+          b.setAttribute("aria-pressed", String(active));
+        });
+        renderSchedule();
+        renderMetrics();
+      });
+    });
+
+    dom.btnCopySchedule.addEventListener("click", async () => {
+      const schedule = buildScheduleEntries();
+      if (schedule.entries.length === 0) {
+        showToast(t("toastSelectFirst"));
+        return;
+      }
+      try {
+        await copyText(buildSchedulePlainText(schedule));
+        showToast(t("toastScheduleCopied"));
+      } catch {
+        showToast(t("toastCopyFailed"));
+      }
+    });
+
+    dom.btnFitMap.addEventListener("click", () => {
+      fitMapToCurrentTargets();
+    });
+
+    dom.btnResetSelection.addEventListener("click", () => {
+      if (state.selectedIds.length === 0 && !state.activeCourseId) {
+        showToast(t("toastNothingToReset"));
+        return;
+      }
+      state.activeCourseId = null;
+      state.selectedIds = [];
+      writeSelectedIdsToHash();
+      renderAll();
+      showToast(t("toastResetSelection"));
+    });
+
+    dom.btnCopyLink.addEventListener("click", async () => {
+      if (state.selectedIds.length === 0) {
+        showToast(t("toastSelectFirst"));
+        return;
+      }
+      writeSelectedIdsToHash();
+      try {
+        await copyText(window.location.href);
+        showToast(t("toastLinkCopied", { n: state.selectedIds.length }));
+      } catch {
+        showToast(t("toastCopyFailed"));
+      }
+    });
+
+    window.addEventListener("hashchange", () => {
+      state.selectedIds = readSelectedIdsFromHash();
+      renderAll();
+    });
+
+    dom.btnCloseDetail.addEventListener("click", closeDetailModal);
+    dom.detailBackdrop.addEventListener("click", closeDetailModal);
+    dom.btnDetailToggleSelect.addEventListener("click", () => {
+      if (!state.activeDetailStopId) return;
+      toggleSelectPlace(state.activeDetailStopId);
+      const place = state.placeById.get(state.activeDetailStopId);
+      updateDetailFooterState(place);
+    });
+
+    window.addEventListener("keydown", (event) => {
+      if (event.key === "Escape") {
+        closeDetailModal();
+      }
+    });
+  }
+
+  /* ===== 초기화 ===== */
+  async function loadPlacesData() {
+    try {
+      const [placesRes, storiesRes, coursesRes, i18nRes] = await Promise.allSettled([
+        fetch(DATA_URL, { cache: "no-store" }),
+        fetch(STORIES_URL, { cache: "no-store" }),
+        fetch(COURSES_URL, { cache: "no-store" }),
+        fetch(I18N_URL, { cache: "no-store" }),
+      ]);
+
+      if (placesRes.status !== "fulfilled" || !placesRes.value.ok) {
+        const statusText =
+          placesRes.status === "fulfilled"
+            ? `HTTP ${placesRes.value.status}`
+            : placesRes.reason?.message || "네트워크 오류";
+        throw new Error(statusText);
+      }
+
+      const payload = await placesRes.value.json();
+      if (!payload || !Array.isArray(payload.places)) {
+        throw new Error("places 배열을 찾을 수 없습니다.");
+      }
+
+      if (storiesRes.status === "fulfilled" && storiesRes.value.ok) {
+        const storiesPayload = await storiesRes.value.json();
+        if (storiesPayload && Array.isArray(storiesPayload.stories)) {
+          buildStoryIndexes(storiesPayload.stories);
+        }
+      }
+
+      if (coursesRes.status === "fulfilled" && coursesRes.value.ok) {
+        const coursesPayload = await coursesRes.value.json();
+        if (coursesPayload && Array.isArray(coursesPayload.courses)) {
+          state.courses = coursesPayload.courses;
+        }
+      }
+
+      if (i18nRes.status === "fulfilled" && i18nRes.value.ok) {
+        state.i18n = await i18nRes.value.json();
+      }
+
+      buildPlaceIndexes(payload.places);
+      state.meta = payload;
+
+      hideBanner();
+      applyStaticI18n();
+
+      const modeLabel = payload.mode === "sample" ? "서초 5대 권역 20곳" : "공공데이터 실수집";
+      const updated = payload.generatedAt || "";
+      dom.dataMeta.textContent = `데이터 기준: ${modeLabel} · 총 ${payload.totalCount ?? state.places.length}곳 · 갱신 ${updated}`;
+
+      renderCoursePresets();
+      state.selectedIds = readSelectedIdsFromHash();
+      renderAll();
+    } catch (error) {
+      showBanner(
+        `장소 데이터(${DATA_URL})를 불러오지 못했습니다 (${error.message}). ` +
+          "파일을 직접 더블클릭하지 말고 프로젝트 폴더에서 `python -m http.server 8000` 실행 후 " +
+          "http://localhost:8000 으로 접속해 주세요."
+      );
+      dom.dataMeta.textContent = "데이터 로드 실패";
+    }
+  }
+
+  async function bootstrap() {
+    loadSavedLang();
+    loadVisitedIds();
+    initMap();
+    bindEvents();
+    await loadPlacesData();
+  }
+
+  bootstrap();
+})();

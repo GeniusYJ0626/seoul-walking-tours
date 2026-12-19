@@ -1,0 +1,318 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>서초구 도보 답사 · 골라 걷기</title>
+  <meta
+    name="description"
+    content="서초구 공공데이터(TourAPI·포토코리아·국가유산청) 기반 서초문화벨트·5대 도보 권역 탐색, 나만의 동선 링크 공유 및 맞춤 시간표 웹앱"
+  />
+
+  <!-- Google Fonts: Noto Serif KR (제목) + Noto Sans KR (본문/UI) -->
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link
+    href="https://fonts.googleapis.com/css2?family=Noto+Sans+KR:wght@400;500;600;700&family=Noto+Serif+KR:wght@600;700&display=swap"
+    rel="stylesheet"
+  />
+
+  <!-- Leaflet 1.9.4 (API 키 없이 OpenStreetMap 사용) -->
+  <link
+    rel="stylesheet"
+    href="https://unpkg.com/leaflet@1.9.4/dist/leaflet.css"
+    integrity="sha256-p4NxAoJBhIIN+hmNHrzRCf9tD/miZyoHS5obTRR9BMY="
+    crossorigin=""
+  />
+  <link rel="stylesheet" href="./styles.css" />
+</head>
+<body>
+  <header class="masthead">
+    <div class="masthead-inner">
+      <div class="masthead-copy">
+        <p class="eyebrow" data-i18n="eyebrow">SEOCHO WALKING DOSSIER</p>
+        <h1 data-i18n="h1">서초구 도보 답사 · 골라 걷기</h1>
+        <p class="subtitle" data-i18n="subtitle">
+          원하는 장소를 동선에 담으면 최단 경로·시간표·공유 링크(#s=...)가 자동 완성됩니다.
+        </p>
+        <p class="mobile-summary-line" id="mobile-summary-line">전체 0곳 · 5대 권역 · 링크 공유</p>
+      </div>
+      <div class="masthead-right">
+        <div class="lang-switcher" id="lang-switcher" role="group" aria-label="언어 선택 / Language">
+          <button type="button" class="lang-btn is-active" data-lang="ko" aria-pressed="true">한국어</button>
+          <button type="button" class="lang-btn" data-lang="en" aria-pressed="false">EN</button>
+          <button type="button" class="lang-btn" data-lang="ja" aria-pressed="false">日本語</button>
+          <button type="button" class="lang-btn" data-lang="zh" aria-pressed="false">中文</button>
+        </div>
+        <div class="masthead-metrics" aria-label="답사 현황 요약">
+          <div class="metric-card">
+            <span class="metric-label" data-i18n="metricTotal">전체 장소</span>
+            <strong class="metric-value" id="metric-total">0곳</strong>
+          </div>
+          <div class="metric-card metric-card--primary">
+            <span class="metric-label" data-i18n="metricSelected">내 동선</span>
+            <strong class="metric-value" id="metric-selected">0곳</strong>
+          </div>
+          <div class="metric-card metric-card--accent">
+            <span class="metric-label" data-i18n="metricDistance">예상 도보</span>
+            <strong class="metric-value" id="metric-distance">0.0 km</strong>
+          </div>
+        </div>
+      </div>
+    </div>
+  </header>
+
+  <!-- 모바일 전용 목록 / 지도 빠른 전환 탭 -->
+  <nav class="mobile-view-switch" aria-label="화면 전환">
+    <button
+      type="button"
+      class="mobile-tab-btn is-active"
+      id="btn-mobile-tab-list"
+      data-mobile-view="list"
+      aria-pressed="true"
+    >
+      <span data-i18n="mobileTabList">장소 목록</span> <span id="mobile-tab-count">(0)</span>
+    </button>
+    <button
+      type="button"
+      class="mobile-tab-btn"
+      id="btn-mobile-tab-map"
+      data-mobile-view="map"
+      aria-pressed="false"
+    >
+      <span data-i18n="mobileTabMap">동선 지도</span>
+    </button>
+  </nav>
+
+  <main class="workspace" data-mobile-view="list">
+    <!-- 우측(데스크톱) / 전환 탭(모바일) 지도 패널 -->
+    <aside class="map-column" aria-label="서초구 도보 동선 지도">
+      <div class="map-card">
+        <div class="map-card-header">
+          <div class="map-title-group">
+            <span class="section-tag">MAP</span>
+            <h2 data-i18n="mapHeading">동선 지도</h2>
+          </div>
+          <button type="button" class="btn-ghost btn-sm" id="btn-fit-map" data-i18n="fitMap">
+            기본 배율
+          </button>
+        </div>
+        <div id="map" class="map-canvas" role="region" aria-label="서초구 장소 지도"></div>
+        <div class="map-legend">
+          <span class="legend-item">
+            <span class="legend-dot legend-dot--selected">1</span><span data-i18n="legendSelected">선택 코스 순서</span>
+          </span>
+          <span class="legend-item">
+            <span class="legend-dot legend-dot--unselected"></span><span data-i18n="legendUnselected">미선택 장소</span>
+          </span>
+          <span class="legend-item">
+            <span class="legend-line"></span><span data-i18n="legendRoute">최단 도보 동선</span>
+          </span>
+        </div>
+      </div>
+    </aside>
+
+    <!-- 좌측(데스크톱) / 기본 뷰(모바일) 탐색·시간표·장소 리스트 -->
+    <section class="content-column">
+      <!-- 데이터 로드 오류 또는 안내 배너 -->
+      <div id="status-banner" class="status-banner" hidden role="alert"></div>
+
+      <!-- 01. 맞춤 시간표 (기본 접힘 아코디언) -->
+      <section class="panel planner-panel" aria-labelledby="planner-heading">
+        <div class="accordion-bar">
+          <button
+            type="button"
+            class="accordion-trigger"
+            id="btn-toggle-planner"
+            aria-expanded="false"
+            aria-controls="planner-body"
+          >
+            <span class="accordion-title-wrap">
+              <span class="section-tag">01 · SCHEDULE</span>
+              <strong id="planner-heading" class="accordion-title" data-i18n="plannerHeading">맞춤 시간표</strong>
+              <span id="planner-compact-summary" class="accordion-summary">장소를 담으면 자동 계산</span>
+            </span>
+            <span class="accordion-chevron" aria-hidden="true">▾</span>
+          </button>
+          <button type="button" class="btn-outline btn-sm" id="btn-copy-schedule" data-i18n="copy">
+            복사
+          </button>
+        </div>
+
+        <div id="planner-body" class="accordion-body" hidden>
+          <div class="planner-controls">
+            <label class="control-field" for="start-time">
+              <span class="control-label" data-i18n="startTime">출발 시각</span>
+              <input type="time" id="start-time" value="10:00" />
+            </label>
+
+            <div class="control-field">
+              <span class="control-label" data-i18n="pace">관람 속도</span>
+              <div class="pace-group" role="group" aria-label="관람 속도 선택">
+                <button type="button" class="pace-btn" data-pace="slow" aria-pressed="false">
+                  <span data-i18n="paceSlow">여유</span> <small>×1.25</small>
+                </button>
+                <button type="button" class="pace-btn is-active" data-pace="normal" aria-pressed="true">
+                  <span data-i18n="paceNormal">보통</span> <small>×1.0</small>
+                </button>
+                <button type="button" class="pace-btn" data-pace="fast" aria-pressed="false">
+                  <span data-i18n="paceFast">빠름</span> <small>×0.8</small>
+                </button>
+              </div>
+            </div>
+          </div>
+
+          <div id="schedule-summary" class="schedule-summary" hidden></div>
+          <div id="schedule-list" class="schedule-list">
+            <p class="empty-hint">
+              아래 장소 카드에서 '내 동선에 담기'를 체크하면 출발 시각과 관람 속도에 맞춘 시간표가 자동으로 계산됩니다.
+            </p>
+          </div>
+        </div>
+      </section>
+
+      <!-- 02. 2단 압축 필터 (상시: 검색 + 5대 권역 1줄 / 접힘: 추천 코스·테마·법정동) -->
+      <section class="panel filter-panel" aria-labelledby="filter-heading">
+        <div class="panel-header panel-header--compact">
+          <div class="filter-title-row">
+            <h2 id="filter-heading" data-i18n="exploreHeading">장소 탐색</h2>
+            <span class="filter-count" id="filter-count">0곳 표시 중</span>
+          </div>
+        </div>
+
+        <div class="search-box">
+          <label class="sr-only" for="search-input">장소명, 주소, 동 이름 검색</label>
+          <input
+            type="search"
+            id="search-input"
+            placeholder="장소명, 주소, 법정동 검색 (예: 헌인릉, 서리풀, 예술의전당)"
+            autocomplete="off"
+          />
+          <button type="button" class="search-clear" id="btn-clear-search" hidden aria-label="검색어 지우기">
+            ✕
+          </button>
+        </div>
+
+        <!-- 상시 노출: 5대 도보 권역 (모바일 1줄 가로 스크롤) -->
+        <div id="zone-tabs" class="zone-tabs" role="tablist" aria-label="서초 5대 권역 필터"></div>
+
+        <!-- 접힘 서랍: 추천 코스 · 4대 테마 · 세부 법정동 -->
+        <div class="advanced-filter-bar">
+          <button
+            type="button"
+            class="advanced-filter-trigger"
+            id="btn-toggle-advanced-filters"
+            aria-expanded="false"
+            aria-controls="advanced-filters-body"
+          >
+            <span data-i18n="advancedFilters">추천 코스 · 테마 · 동 필터</span>
+            <span id="advanced-filter-badge" class="filter-active-badge" hidden>적용 중</span>
+            <span class="accordion-chevron" aria-hidden="true">▾</span>
+          </button>
+          <button type="button" class="btn-ghost btn-sm" id="btn-reset-filters-inline" hidden data-i18n="resetFilters">
+            필터 초기화
+          </button>
+        </div>
+
+        <div id="advanced-filters-body" class="advanced-filters-body" hidden>
+          <div class="filter-group">
+            <span class="filter-label" data-i18n="coursesLabel">서초 공식 코스 · 문화벨트 바로 담기</span>
+            <div id="course-presets" class="course-presets" role="group" aria-label="서초구청 공식 코스 및 문화벨트 프리셋"></div>
+          </div>
+
+          <div class="filter-group">
+            <span class="filter-label" data-i18n="themesLabel">4대 테마 필터</span>
+            <div id="theme-chips" class="theme-chips" role="group" aria-label="서초 4대 테마 필터"></div>
+          </div>
+
+          <div class="filter-group">
+            <span class="filter-label" data-i18n="dongsLabel">세부 법정동</span>
+            <div id="dong-chips" class="dong-chips" role="group" aria-label="법정동 필터"></div>
+          </div>
+        </div>
+      </section>
+
+      <!-- 03. 장소 카드 목록 -->
+      <section class="places-section" aria-label="서초구 답사 장소 목록">
+        <div id="places-list" class="places-list"></div>
+      </section>
+
+      <footer class="dossier-footer">
+        <p id="data-meta">공공데이터 로드 중…</p>
+        <p>지도 타일: © OpenStreetMap contributors · 길찾기: KakaoMap 외부 링크 연동</p>
+      </footer>
+    </section>
+  </main>
+
+  <!-- 하단 플로팅 액션바 -->
+  <div class="floating-bar" role="region" aria-label="선택 코스 작업 바">
+    <div class="floating-bar-inner">
+      <div class="floating-status">
+        <strong id="floating-selected-count">내 동선 0곳</strong>
+        <span id="floating-subtext" class="floating-subtext">권역을 바꿔도 선택이 유지됩니다</span>
+      </div>
+      <div class="floating-actions">
+        <button type="button" class="btn-ghost" id="btn-reset-selection" data-i18n="resetSelection">
+          선택 초기화
+        </button>
+        <button type="button" class="btn-primary" id="btn-copy-link" data-i18n="copyLink">
+          내 코스 링크 복사
+        </button>
+      </div>
+    </div>
+  </div>
+
+  <!-- 상세 해설 슬라이드 창(모달) -->
+  <div id="detail-modal" class="detail-modal" hidden role="dialog" aria-modal="true" aria-labelledby="detail-title">
+    <div id="detail-backdrop" class="detail-backdrop"></div>
+    <article class="detail-sheet">
+      <header class="detail-header">
+        <div class="detail-header-copy">
+          <div id="detail-badges" class="place-tags"></div>
+          <h2 id="detail-title" class="detail-title"></h2>
+          <p id="detail-address" class="detail-address"></p>
+        </div>
+        <button type="button" class="detail-close" id="btn-close-detail" aria-label="상세 해설 닫기">
+          ✕
+        </button>
+      </header>
+      <div id="detail-body" class="detail-body"></div>
+      <footer class="detail-footer">
+        <button type="button" class="btn-primary" id="btn-detail-toggle-select">
+          내 동선에 담기
+        </button>
+        <a
+          id="btn-detail-official"
+          class="btn-outline"
+          href="#"
+          target="_blank"
+          rel="noopener noreferrer"
+          hidden
+        >
+          공식 홈페이지 ↗
+        </a>
+        <a
+          id="btn-detail-kakao"
+          class="btn-outline"
+          href="#"
+          target="_blank"
+          rel="noopener noreferrer"
+          hidden
+        >
+          카카오맵 길찾기 ↗
+        </a>
+      </footer>
+    </article>
+  </div>
+
+  <!-- 토스트 알림 -->
+  <div id="toast" class="toast" role="status" aria-live="polite" hidden></div>
+
+  <script
+    src="https://unpkg.com/leaflet@1.9.4/dist/leaflet.js"
+    integrity="sha256-20nQCchB9co0qIjJZRGuk2/Z9VM+kNiyxNV1lvTlZBo="
+    crossorigin=""
+  ></script>
+  <script src="./app.js"></script>
+</body>
+</html>
