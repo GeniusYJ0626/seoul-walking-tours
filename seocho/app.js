@@ -159,6 +159,7 @@
     btnTogglePlanner: document.getElementById("btn-toggle-planner"),
     plannerBody: document.getElementById("planner-body"),
     plannerCompactSummary: document.getElementById("planner-compact-summary"),
+    plannerToggleLabel: document.getElementById("planner-toggle-label"),
     btnToggleAdvancedFilters: document.getElementById("btn-toggle-advanced-filters"),
     advancedFiltersBody: document.getElementById("advanced-filters-body"),
     advancedFilterBadge: document.getElementById("advanced-filter-badge"),
@@ -178,7 +179,6 @@
     startTimeInput: document.getElementById("start-time"),
     scheduleSummary: document.getElementById("schedule-summary"),
     scheduleList: document.getElementById("schedule-list"),
-    btnCopySchedule: document.getElementById("btn-copy-schedule"),
     btnFitMap: document.getElementById("btn-fit-map"),
     btnResetSelection: document.getElementById("btn-reset-selection"),
     btnCopyLink: document.getElementById("btn-copy-link"),
@@ -305,6 +305,13 @@
       const ph = t("searchPlaceholder");
       if (ph && ph !== "searchPlaceholder") dom.searchInput.placeholder = ph;
     }
+    updatePlannerToggleLabel();
+  }
+
+  function updatePlannerToggleLabel() {
+    if (!dom.btnTogglePlanner || !dom.plannerToggleLabel) return;
+    const expanded = dom.btnTogglePlanner.getAttribute("aria-expanded") === "true";
+    dom.plannerToggleLabel.textContent = expanded ? t("plannerCollapse") : t("plannerExpand");
   }
 
   /* ===== 유틸리티 ===== */
@@ -1440,8 +1447,13 @@
     if (hasPublicVisitData) {
       const dataNote = document.createElement("p");
       dataNote.className = "detail-visit-note";
-      dataNote.textContent = t("visitDataNote");
+      dataNote.textContent = `${t("visitDataNote")} · ${t("detailNaverHint")}`;
       visitSec.appendChild(dataNote);
+    } else {
+      const naverNote = document.createElement("p");
+      naverNote.className = "detail-visit-note";
+      naverNote.textContent = t("detailNaverHint");
+      visitSec.appendChild(naverNote);
     }
 
     // 관람정보 박스 하단 원클릭 액션 버튼 (공식 홈페이지 · 전화 문의 · 네이버 지도 실시간 영업정보)
@@ -1956,6 +1968,7 @@
         const expanded = dom.btnTogglePlanner.getAttribute("aria-expanded") === "true";
         dom.btnTogglePlanner.setAttribute("aria-expanded", String(!expanded));
         dom.plannerBody.hidden = expanded;
+        updatePlannerToggleLabel();
       });
     }
     if (dom.btnToggleAdvancedFilters && dom.advancedFiltersBody) {
@@ -2003,20 +2016,6 @@
       state.startTime = dom.startTimeInput.value || "10:00";
       renderSchedule();
       renderMetrics();
-    });
-
-    dom.btnCopySchedule.addEventListener("click", async () => {
-      const schedule = buildScheduleEntries();
-      if (schedule.entries.length === 0) {
-        showToast(t("toastSelectFirst"));
-        return;
-      }
-      try {
-        await copyText(buildSchedulePlainText(schedule));
-        showToast(t("toastScheduleCopied"));
-      } catch {
-        showToast(t("toastCopyFailed"));
-      }
     });
 
     dom.btnFitMap.addEventListener("click", () => {

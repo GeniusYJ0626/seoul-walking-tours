@@ -1591,6 +1591,28 @@ a:focus-visible {
   color: #ffffff;
 }
 
+.accordion-toggle-pill {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  min-height: 38px;
+  padding: 0 14px;
+  border-radius: 999px;
+  border: 1px solid var(--primary);
+  background: var(--primary-soft);
+  color: var(--primary);
+  font-size: 13px;
+  font-weight: 700;
+  white-space: nowrap;
+  flex-shrink: 0;
+  transition: background 0.15s ease, color 0.15s ease;
+}
+
+.accordion-trigger[aria-expanded="true"] .accordion-toggle-pill {
+  background: var(--primary);
+  color: #ffffff;
+}
+
 .schedule-date-notice {
   margin: 0 0 10px;
   font-size: 12px;
