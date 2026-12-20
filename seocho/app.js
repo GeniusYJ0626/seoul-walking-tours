@@ -333,6 +333,9 @@
     if (trimmed.startsWith("https://") || trimmed.startsWith("data:image/")) {
       return trimmed;
     }
+    if (/^\.\/images\/[A-Za-z0-9._-]+$/.test(trimmed)) {
+      return trimmed;
+    }
     return "";
   }
 
@@ -1323,8 +1326,39 @@
     dom.detailAddress.textContent = place.address || "";
     dom.detailBody.innerHTML = "";
 
-    // 0. 공공누리 사진 또는 한지 톤 플레이스홀더
+    // 0. 공공누리·현장 사진 또는 한지 톤 플레이스홀더
     dom.detailBody.appendChild(createPlaceMediaElement(place, "detail"));
+
+    // 0-2. 보조 현장 사진 (extraImages가 있는 경우 상세 창에만 표시)
+    if (Array.isArray(place.extraImages) && place.extraImages.length > 0) {
+      const extraWrap = document.createElement("div");
+      extraWrap.className = "detail-extra-media";
+      for (const item of place.extraImages) {
+        const rawUrl = typeof item === "string" ? item : item && item.url;
+        const safeExtraUrl = normalizeImageUrl(rawUrl);
+        if (!safeExtraUrl) continue;
+        const fig = document.createElement("figure");
+        fig.className = "detail-extra-figure";
+        const img = document.createElement("img");
+        img.className = "detail-extra-img";
+        img.src = safeExtraUrl;
+        img.alt = (typeof item === "object" && item && item.caption) || tPlaceTitle(place);
+        img.loading = "lazy";
+        img.decoding = "async";
+        img.addEventListener("error", () => fig.remove());
+        fig.appendChild(img);
+        if (typeof item === "object" && item && item.caption) {
+          const cap = document.createElement("figcaption");
+          cap.className = "detail-extra-caption";
+          cap.textContent = item.caption;
+          fig.appendChild(cap);
+        }
+        extraWrap.appendChild(fig);
+      }
+      if (extraWrap.childElementCount > 0) {
+        dom.detailBody.appendChild(extraWrap);
+      }
+    }
 
     // 방문 전 공식 안내 확인 문구 (데이터 verified 플래그는 내부 유지, 화면에는 간결한 안내만 표시)
     const notice = document.createElement("div");

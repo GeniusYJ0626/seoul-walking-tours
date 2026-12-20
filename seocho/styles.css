@@ -1660,6 +1660,34 @@ a:focus-visible {
   min-width: 0;
 }
 
+.detail-extra-media {
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+}
+
+.detail-extra-figure {
+  margin: 0;
+  border: 1px solid var(--line);
+  border-radius: var(--radius-sm);
+  overflow: hidden;
+  background: var(--bg);
+}
+
+.detail-extra-img {
+  display: block;
+  width: 100%;
+  aspect-ratio: 16 / 9;
+  object-fit: cover;
+}
+
+.detail-extra-caption {
+  padding: 6px 10px;
+  font-size: 12px;
+  color: var(--muted);
+  border-top: 1px solid var(--line);
+}
+
 .detail-refs {
   font-size: 12px;
   color: var(--muted);

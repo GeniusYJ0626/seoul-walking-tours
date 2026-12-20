@@ -693,15 +693,21 @@
       "lat": 37.49194,
       "lng": 127.00806,
       "summary": "서초구 향토유산 제1호(2026-01-29) · 서울시 보호수(1968-07-03 지정), 수령 약 888년(2026년 기준)의 노거수 향나무.",
-      "imageUrl": "",
-      "imageCredit": "",
+      "imageUrl": "./images/seocho-hyangnamu-hub.jpg",
+      "imageCredit": "직접 촬영 현장 사진 (2026)",
       "source": "서초구 향토유산",
       "updatedAt": "2026-12-19T15:26:21+09:00",
       "officialUrl": "",
       "tel": "",
       "officialHours": "상시 개방 (야외)",
       "officialClosed": "연중무휴",
-      "officialFee": "무료"
+      "officialFee": "무료",
+      "extraImages": [
+        {
+          "url": "./images/seocho-hyangnamu-plaque.jpg",
+          "caption": "아·태 사법정의 허브 및 서초역 향나무(천년향) · 서초구 향토유산 제1호 안내판"
+        }
+      ]
     },
     {
       "stopId": "heritage-seocho-maljukgeori",
