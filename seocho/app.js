@@ -1688,10 +1688,37 @@
 
     // 6. 참고 자료
     if (story && Array.isArray(story.references) && story.references.length > 0) {
-      const refs = document.createElement("p");
-      refs.className = "detail-refs";
-      refs.textContent = `${t("detailRefs")}${story.references.join(" · ")}`;
-      dom.detailBody.appendChild(refs);
+      const cleanRefs = [];
+      const seenRefs = new Set();
+      for (const rawRef of story.references) {
+        let label = String(rawRef || "").trim();
+        if (!label) continue;
+        // 《서울 洞의 역사》 권·쪽수·괄호 표기 제거 (데이터 원문은 stories.json에 보존)
+        if (/^《서울\s*洞의\s*역사/.test(label)) {
+          label = "《서울 洞의 역사》";
+        } else {
+          // 괄호 안 URL 또는 도메인 표기 정리
+          label = label
+            .replace(/,\s*https?:\/\/[^\s)]+/g, "")
+            .replace(/\s*\(https?:\/\/[^)]+\)/g, "")
+            .replace(/\s*\((?:[a-z0-9-]+\.)+[a-z]{2,}\)/gi, "")
+            .replace(/https?:\/\/\S+/g, "")
+            .replace(/\(\s*,\s*/g, "(")
+            .replace(/\s*,\s*\)/g, ")")
+            .replace(/\(\s*\)/g, "")
+            .trim();
+        }
+        if (label && !seenRefs.has(label)) {
+          seenRefs.add(label);
+          cleanRefs.push(label);
+        }
+      }
+      if (cleanRefs.length > 0) {
+        const refs = document.createElement("p");
+        refs.className = "detail-refs";
+        refs.textContent = `${t("detailRefs")}${cleanRefs.join(" · ")}`;
+        dom.detailBody.appendChild(refs);
+      }
     }
 
     const wasClosed = dom.detailModal.hidden;
