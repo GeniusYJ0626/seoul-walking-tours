@@ -1,21 +1,95 @@
 {
-  "schemaVersion": "1.3",
+  "schemaVersion": "1.4",
   "source": "해설사 추천",
   "courses": [
     {
       "courseId": "seocho-culture-belt",
-      "code": "문화벨트",
-      "title": "서초 문화벨트 · 예술의전당 → 악기거리 → 서초역 향나무 → 국립중앙도서관 → 반포 고투몰 → 달빛무지개분수 → 세빛섬",
+      "code": "서초 문화벨트",
+      "title": "예술의전당 → 서리풀 악기거리 → 서초역 향나무 (아·태 사법정의 허브) → 국립중앙도서관 (책있는 거리) → 반포 고투몰 → 피카소 벽화 → 반포대교 달빛무지개분수 → 세빛섬",
       "zone": "전체",
-      "description": "우면산 예술의전당에서 반포대로를 따라 한강 세빛섬까지 일직선으로 잇는 서초 대표 문화의 거리",
+      "description": "서초 문화예술·악기·사법·책의 거리를 잇는 대표 도보길",
+      "featured": true,
       "stops": [
-        { "stopId": "tourapi-129747", "slug": "seoul-arts-center", "title": "예술의전당" },
-        { "stopId": "tourapi-seocho-instrument", "slug": "seocho-instrument-street", "title": "서초 악기거리" },
-        { "stopId": "heritage-seocho-1-cheonnyeonhyang", "slug": "seocho-cheonnyeonhyang", "title": "서초역 향나무 (천년향)" },
-        { "stopId": "tourapi-130303", "slug": "national-library-of-korea", "title": "국립중앙도서관" },
-        { "stopId": "tourapi-seocho-gotomall", "slug": "banpo-gotomall", "title": "반포 고투몰 (강남터미널 지하쇼핑몰)" },
-        { "stopId": "tourapi-729167", "slug": "banpo-rainbow-fountain", "title": "반포대교 달빛무지개분수" },
-        { "stopId": "tourapi-970052", "slug": "some-sevit", "title": "세빛섬" }
+        {
+          "stopId": "tourapi-129747",
+          "slug": "seoul-arts-center",
+          "title": "예술의전당"
+        },
+        {
+          "stopId": "tourapi-seocho-instrument",
+          "slug": "seocho-instrument-street",
+          "title": "서초 악기거리"
+        },
+        {
+          "stopId": "heritage-seocho-1-cheonnyeonhyang",
+          "slug": "seocho-cheonnyeonhyang",
+          "title": "서초역 향나무 (천년향)"
+        },
+        {
+          "stopId": "tourapi-130303",
+          "slug": "national-library-of-korea",
+          "title": "국립중앙도서관"
+        },
+        {
+          "stopId": "tourapi-seocho-gotomall",
+          "slug": "banpo-gotomall",
+          "title": "반포 고투몰 (강남터미널 지하쇼핑몰)"
+        },
+        {
+          "stopId": "tourapi-4001148",
+          "slug": "picasso-mural",
+          "title": "피카소 벽화"
+        },
+        {
+          "stopId": "tourapi-729167",
+          "slug": "banpo-rainbow-fountain",
+          "title": "반포대교 달빛무지개분수"
+        },
+        {
+          "stopId": "tourapi-970052",
+          "slug": "some-sevit",
+          "title": "세빛섬"
+        }
+      ]
+    },
+    {
+      "courseId": "seocho-goto-sevit-zone",
+      "code": "고터·세빛 관광특구 길",
+      "badge": "서울시 제8호 관광특구 (2024.12.26 지정 · 약 0.84㎢)",
+      "title": "반포 고투몰 → 고터·세빛 관광안내센터 → 피카소 벽화 → 반포대교 달빛무지개분수 → 세빛섬",
+      "zone": "반포·잠원 한강권",
+      "description": "고속터미널·고투몰·피카소 벽화거리·반포한강공원·세빛섬을 잇는 한강을 품은 서울 유일의 관광특구 도보길",
+      "references": [
+        "서초구청 보도자료 (https://www.seocho.go.kr/site/seocho/ex/bbs/View.do?cbIdx=61&bcIdx=411549)",
+        "서초구청 보도자료 (https://www.seocho.go.kr/site/seocho/ex/bbs/View.do?cbIdx=61&bcIdx=412304)"
+      ],
+      "featured": true,
+      "stops": [
+        {
+          "stopId": "tourapi-seocho-gotomall",
+          "slug": "banpo-gotomall",
+          "title": "반포 고투몰 (강남터미널 지하쇼핑몰)"
+        },
+        {
+          "stopId": "tourapi-4061724",
+          "slug": "goto-sevit-tourist-info",
+          "title": "고터·세빛 관광안내센터"
+        },
+        {
+          "stopId": "tourapi-4001148",
+          "slug": "picasso-mural",
+          "title": "피카소 벽화"
+        },
+        {
+          "stopId": "tourapi-729167",
+          "slug": "banpo-rainbow-fountain",
+          "title": "반포대교 달빛무지개분수"
+        },
+        {
+          "stopId": "tourapi-970052",
+          "slug": "some-sevit",
+          "title": "세빛섬"
+        }
       ]
     },
     {
@@ -25,8 +99,16 @@
       "zone": "서초·예술의전당권",
       "description": "강남역 서초권의 현대 비즈니스 랜드마크와 실내 지하 보행 상권을 연결하는 도심 산책길",
       "stops": [
-        { "stopId": "tourapi-seocho-samsung", "slug": "seocho-samsung-town", "title": "서초 삼성타운" },
-        { "stopId": "tourapi-seocho-gangnam-mall", "slug": "gangnam-underground-shopping", "title": "강남역 지하쇼핑센터" }
+        {
+          "stopId": "tourapi-seocho-samsung",
+          "slug": "seocho-samsung-town",
+          "title": "서초 삼성타운"
+        },
+        {
+          "stopId": "tourapi-seocho-gangnam-mall",
+          "slug": "gangnam-underground-shopping",
+          "title": "강남역 지하쇼핑센터"
+        }
       ]
     },
     {
@@ -36,9 +118,21 @@
       "zone": "방배·서리풀권",
       "description": "고즈넉한 방배동 카페골목과 공방·갤러리 거리, 효령대군 이보 묘역(청권사)을 함께 걷는 길",
       "stops": [
-        { "stopId": "tourapi-seocho-bangbae-cafe", "slug": "bangbae-cafe-street", "title": "방배동 카페골목" },
-        { "stopId": "tourapi-seocho-bangbae-saigil", "slug": "bangbae-saigil", "title": "방배사이길 (방배 42길)" },
-        { "stopId": "tourapi-753986", "slug": "cheonggwonsa", "title": "효령대군 이보 묘역 (청권사)" }
+        {
+          "stopId": "tourapi-seocho-bangbae-cafe",
+          "slug": "bangbae-cafe-street",
+          "title": "방배동 카페골목"
+        },
+        {
+          "stopId": "tourapi-seocho-bangbae-saigil",
+          "slug": "bangbae-saigil",
+          "title": "방배사이길 (방배 42길)"
+        },
+        {
+          "stopId": "tourapi-753986",
+          "slug": "cheonggwonsa",
+          "title": "효령대군 이보 묘역 (청권사)"
+        }
       ]
     },
     {
@@ -48,9 +142,21 @@
       "zone": "양재·매헌권",
       "description": "양재천 둑길과 울창한 매헌시민의숲, 매헌윤봉길의사기념관을 잇는 자연·역사 산책길",
       "stops": [
-        { "stopId": "tourapi-seocho-yangjaecheon", "slug": "yangjaecheon-lovers-street", "title": "양재천 연인의거리" },
-        { "stopId": "tourapi-1131275", "slug": "maeheon-citizens-forest", "title": "매헌시민의 숲" },
-        { "stopId": "tourapi-753972", "slug": "yun-bong-gil-memorial", "title": "매헌윤봉길의사기념관" }
+        {
+          "stopId": "tourapi-seocho-yangjaecheon",
+          "slug": "yangjaecheon-lovers-street",
+          "title": "양재천 연인의거리"
+        },
+        {
+          "stopId": "tourapi-1131275",
+          "slug": "maeheon-citizens-forest",
+          "title": "매헌시민의 숲"
+        },
+        {
+          "stopId": "tourapi-753972",
+          "slug": "yun-bong-gil-memorial",
+          "title": "매헌윤봉길의사기념관"
+        }
       ]
     }
   ]

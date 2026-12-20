@@ -12,20 +12,32 @@
 
   const ZONE_ORDER = [
     "전체",
-    "서초·예술의전당권",
     "반포·잠원 한강권",
-    "방배·서리풀권",
+    "서초·예술의전당권",
     "양재·매헌권",
     "내곡·헌인릉권",
+    "방배·서리풀권",
     "서초 기타",
   ];
 
+  const ZONE_SHORT_KO = {
+    "전체": "전체",
+    "반포·잠원 한강권": "반포·잠원",
+    "서초·예술의전당권": "서초·예당",
+    "양재·매헌권": "양재·매헌",
+    "내곡·헌인릉권": "내곡·헌인릉",
+    "방배·서리풀권": "방배·서리풀",
+    "서초 기타": "기타",
+  };
+
   const THEME_OPTIONS = [
-    { id: "전체", label: "전체 테마" },
-    { id: "history_story", label: "역사 스토리텔링형" },
-    { id: "forest_walk", label: "도심 숲길 산책형" },
-    { id: "rainy_indoor", label: "비 오는 날 실내 코스" },
-    { id: "night_date", label: "야경 데이트형" },
+    { id: "전체", label: "전체" },
+    { id: "history_story", label: "역사·기억" },
+    { id: "culture_art", label: "문화·예술" },
+    { id: "commerce_craft", label: "상권·공예" },
+    { id: "forest_walk", label: "숲길·산책" },
+    { id: "rainy_indoor", label: "실내·비오는날" },
+    { id: "night_date", label: "야경·데이트" },
   ];
 
   const WEEKDAY_KO = ["일", "월", "화", "수", "목", "금", "토"];
@@ -158,10 +170,12 @@
     btnMobileTabList: document.getElementById("btn-mobile-tab-list"),
     btnMobileTabMap: document.getElementById("btn-mobile-tab-map"),
     mobileTabCount: document.getElementById("mobile-tab-count"),
+    mobileMapCount: document.getElementById("mobile-map-count"),
     btnTogglePlanner: document.getElementById("btn-toggle-planner"),
     plannerBody: document.getElementById("planner-body"),
     plannerCompactSummary: document.getElementById("planner-compact-summary"),
     plannerToggleLabel: document.getElementById("planner-toggle-label"),
+    btnReverseRoute: document.getElementById("btn-reverse-route"),
     btnToggleAdvancedFilters: document.getElementById("btn-toggle-advanced-filters"),
     advancedFiltersBody: document.getElementById("advanced-filters-body"),
     advancedFilterBadge: document.getElementById("advanced-filter-badge"),
@@ -171,6 +185,8 @@
     metricDistance: document.getElementById("metric-distance"),
     searchInput: document.getElementById("search-input"),
     btnClearSearch: document.getElementById("btn-clear-search"),
+    exploreVisitDateInput: document.getElementById("explore-visit-date"),
+    exploreDateWeekday: document.getElementById("explore-date-weekday"),
     nearbySection: document.getElementById("nearby-section"),
     nearbyHeading: document.getElementById("nearby-heading"),
     nearbyList: document.getElementById("nearby-list"),
@@ -186,6 +202,7 @@
     scheduleSummary: document.getElementById("schedule-summary"),
     scheduleList: document.getElementById("schedule-list"),
     btnFitMap: document.getElementById("btn-fit-map"),
+    btnFloatingMap: document.getElementById("btn-floating-map"),
     btnResetSelection: document.getElementById("btn-reset-selection"),
     btnCopyLink: document.getElementById("btn-copy-link"),
     floatingSelectedCount: document.getElementById("floating-selected-count"),
@@ -1241,6 +1258,24 @@
       dom.btnResetFiltersInline.hidden = !anyFilter;
     }
 
+    if (dom.mobileMapCount) {
+      dom.mobileMapCount.hidden = selected === 0;
+      dom.mobileMapCount.textContent = String(selected);
+    }
+    if (dom.btnReverseRoute) {
+      dom.btnReverseRoute.hidden = selected < 2;
+    }
+    if (dom.exploreVisitDateInput && dom.exploreVisitDateInput.value !== state.visitDate) {
+      dom.exploreVisitDateInput.value = state.visitDate;
+    }
+    if (dom.visitDateInput && dom.visitDateInput.value !== state.visitDate) {
+      dom.visitDateInput.value = state.visitDate;
+    }
+    if (dom.exploreDateWeekday) {
+      const dayKo = WEEKDAY_KO[parseLocalDate(state.visitDate).getDay()];
+      dom.exploreDateWeekday.textContent = t("exploreDateHint", { day: dayKo });
+    }
+
     dom.floatingSelectedCount.textContent = t("floatingSelected", { n: selected });
     dom.floatingSubtext.textContent =
       selected > 0
@@ -1256,35 +1291,41 @@
       return;
     }
 
-    const featuredCourses = state.courses.filter(
-      (c) => c.courseId === "seocho-culture-belt"
-    );
+    const featuredCourses = state.courses.filter((c) => c.featured === true);
     const targetCourses =
-      featuredCourses.length > 0 ? featuredCourses : state.courses.slice(0, 1);
+      featuredCourses.length > 0 ? featuredCourses : state.courses.slice(0, 2);
 
     for (const course of targetCourses) {
       const isActive = state.activeCourseId === course.courseId;
-      const btn = document.createElement("button");
-      btn.type = "button";
-      btn.className = `course-chip${isActive ? " is-active" : ""}`;
-      btn.setAttribute("aria-pressed", String(isActive));
-      btn.title = course.description || course.title;
-
       const courseText = tCourse(course);
       const stopCount = (course.stops || []).length;
-      const codeEl = document.createElement("span");
-      codeEl.className = "course-chip-code";
-      codeEl.textContent = t("cultureBeltBadge", {
-        code: courseText.code,
-        n: stopCount,
-      });
 
-      const titleEl = document.createElement("span");
-      titleEl.className = "course-chip-title";
-      titleEl.textContent = courseText.title;
+      const card = document.createElement("div");
+      card.className = `trail-card${isActive ? " is-active" : ""}`;
+      card.dataset.courseId = course.courseId;
 
-      btn.append(codeEl, titleEl);
-      btn.addEventListener("click", () => {
+      const header = document.createElement("div");
+      header.className = "trail-card-header";
+
+      const titleGroup = document.createElement("div");
+      titleGroup.className = "trail-card-title-group";
+
+      const nameEl = document.createElement("strong");
+      nameEl.className = "trail-card-name";
+      nameEl.textContent = courseText.code;
+
+      const countEl = document.createElement("span");
+      countEl.className = "trail-card-count";
+      countEl.textContent = `(${stopCount}${t("unitPlaces") || "곳"})`;
+
+      titleGroup.append(nameEl, countEl);
+
+      const actionBtn = document.createElement("button");
+      actionBtn.type = "button";
+      actionBtn.className = "trail-card-btn";
+      actionBtn.setAttribute("aria-pressed", String(isActive));
+      actionBtn.textContent = isActive ? t("trailAddedActive") : t("addTrailNow");
+      actionBtn.addEventListener("click", () => {
         if (state.activeCourseId === course.courseId) {
           state.activeCourseId = null;
           renderAll();
@@ -1315,7 +1356,29 @@
         showToast(t("toastCourseAdded", { code: courseText.code, n: resolvedIds.length }));
       });
 
-      dom.coursePresets.appendChild(btn);
+      header.append(titleGroup, actionBtn);
+      card.appendChild(header);
+
+      if (course.badge) {
+        const badgeEl = document.createElement("span");
+        badgeEl.className = "trail-card-badge";
+        badgeEl.textContent = course.badge;
+        card.appendChild(badgeEl);
+      }
+
+      if (course.description) {
+        const descEl = document.createElement("p");
+        descEl.className = "trail-card-desc";
+        descEl.textContent = course.description;
+        card.appendChild(descEl);
+      }
+
+      const routeEl = document.createElement("p");
+      routeEl.className = "trail-card-route";
+      routeEl.textContent = courseText.title;
+      card.appendChild(routeEl);
+
+      dom.coursePresets.appendChild(card);
     }
   }
 
@@ -1635,16 +1698,16 @@
       btn.setAttribute("aria-selected", String(state.activeZone === zone));
 
       const labelSpan = document.createElement("span");
-      labelSpan.textContent = tZone(zone);
+      labelSpan.textContent =
+        state.lang === "ko" ? (ZONE_SHORT_KO[zone] || zone) : tZone(zone);
       const countSpan = document.createElement("span");
       countSpan.className = "tab-count";
-      countSpan.textContent = String(count);
+      countSpan.textContent = `(${count})`;
 
       btn.append(labelSpan, countSpan);
       btn.addEventListener("click", () => {
         state.activeCourseId = null;
         state.activeZone = zone;
-        state.activeTheme = "전체";
         state.activeDong = "전체";
         renderAll();
       });
@@ -2014,6 +2077,18 @@
 
       tags.append(sourceBadge, zoneBadge, dongBadge, catBadge);
 
+      // 공식 휴무일 필드가 확인된 장소에 한해 선택 요일 휴무 주의 배지 표시 (추정 금지)
+      if (String(place.officialClosed || "").trim()) {
+        const openStatus = evaluatePlaceOpenStatus(place, state.visitDate);
+        if (openStatus.code === "closed") {
+          const dayKo = WEEKDAY_KO[parseLocalDate(state.visitDate).getDay()];
+          const closedBadge = document.createElement("span");
+          closedBadge.className = "badge badge--closed-warn";
+          closedBadge.textContent = t("cardClosedWarn", { day: dayKo });
+          tags.appendChild(closedBadge);
+        }
+      }
+
       // 공공누리 사진 또는 한지 톤 플레이스홀더
       const mediaEl = createPlaceMediaElement(place, "card");
 
@@ -2111,14 +2186,26 @@
   /* ===== 상태 변경 액션 ===== */
   function toggleSelectPlace(stopId) {
     const idx = state.selectedIds.indexOf(stopId);
+    let wasAdded = false;
     if (idx >= 0) {
       state.selectedIds.splice(idx, 1);
     } else {
       state.selectedIds.push(stopId);
+      wasAdded = true;
     }
     state.selectedIds = optimizeRouteIds(state.selectedIds);
     writeSelectedIdsToHash();
     renderAll();
+
+    const place = state.placeById.get(stopId);
+    if (place) {
+      if (wasAdded) {
+        const pos = state.selectedIds.indexOf(stopId) + 1;
+        showToast(t("toastAddedOptimal", { title: tPlaceTitle(place), n: pos }));
+      } else {
+        showToast(t("toastRemovedFromRoute", { title: tPlaceTitle(place) }));
+      }
+    }
   }
 
   function toggleVisitedPlace(stopId) {
@@ -2199,12 +2286,48 @@
       dom.searchInput.focus();
     });
 
+    const syncVisitDate = (nextDate) => {
+      state.visitDate = nextDate || getTodayDateString();
+      if (dom.visitDateInput) dom.visitDateInput.value = state.visitDate;
+      if (dom.exploreVisitDateInput) dom.exploreVisitDateInput.value = state.visitDate;
+      renderSchedule();
+      renderMetrics();
+      renderPlacesList();
+    };
+
     if (dom.visitDateInput) {
       dom.visitDateInput.value = state.visitDate;
       dom.visitDateInput.addEventListener("change", () => {
-        state.visitDate = dom.visitDateInput.value || getTodayDateString();
-        renderSchedule();
-        renderMetrics();
+        syncVisitDate(dom.visitDateInput.value);
+      });
+    }
+
+    if (dom.exploreVisitDateInput) {
+      dom.exploreVisitDateInput.value = state.visitDate;
+      dom.exploreVisitDateInput.addEventListener("change", () => {
+        syncVisitDate(dom.exploreVisitDateInput.value);
+      });
+    }
+
+    if (dom.btnReverseRoute) {
+      dom.btnReverseRoute.addEventListener("click", () => {
+        if (state.selectedIds.length < 2) return;
+        state.selectedIds.reverse();
+        writeSelectedIdsToHash();
+        renderAll();
+        showToast(t("toastRouteReversed"));
+      });
+    }
+
+    if (dom.btnFloatingMap) {
+      dom.btnFloatingMap.addEventListener("click", () => {
+        if (window.innerWidth < 1024) {
+          setMobileView("map");
+        } else {
+          const mapEl = document.getElementById("map");
+          if (mapEl) mapEl.scrollIntoView({ behavior: "smooth", block: "center" });
+        }
+        fitMapToCurrentTargets();
       });
     }
 
