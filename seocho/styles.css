@@ -2185,3 +2185,59 @@ a:focus-visible {
 .control-field--action {
   justify-content: flex-end;
 }
+
+/* ===== 9-SubArea Collapsible Drawer ===== */
+.subarea-drawer {
+  padding-top: 6px;
+  border-top: 1px dashed var(--line);
+}
+
+.subarea-toggle-btn {
+  width: 100%;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px;
+  padding: 7px 11px;
+  border: 1px solid var(--line);
+  border-radius: var(--radius-sm);
+  background: var(--bg);
+  color: var(--ink);
+  font-size: 12.5px;
+  font-weight: 600;
+  cursor: pointer;
+  text-align: left;
+  transition: border-color 0.15s ease, background-color 0.15s ease, color 0.15s ease;
+}
+
+.subarea-toggle-btn:hover {
+  border-color: var(--primary);
+}
+
+.subarea-toggle-btn.is-filtered {
+  border-color: var(--primary);
+  background: var(--primary-soft);
+  color: var(--primary);
+}
+
+.subarea-chevron {
+  flex-shrink: 0;
+  font-size: 13px;
+  transition: transform 0.15s ease;
+}
+
+.subarea-toggle-btn[aria-expanded="true"] .subarea-chevron {
+  transform: rotate(180deg);
+}
+
+.subarea-drawer-body {
+  margin-top: 7px;
+  padding: 8px;
+  border: 1px solid var(--line);
+  border-radius: var(--radius-sm);
+  background: var(--bg);
+}
+
+.subarea-drawer-body[hidden] {
+  display: none;
+}

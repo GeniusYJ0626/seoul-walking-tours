@@ -203,11 +203,22 @@
           <span id="explore-date-weekday" class="explore-date-weekday"></span>
         </div>
 
-        <!-- 2단 컴팩트 필터: 1줄 권역 + 1줄 6대 테마 (AND 교집합) -->
+        <!-- 2단 컴팩트 필터: 접힘 9개 도보 생활권 서랍 + 상시 6대 테마 복수 선택(OR) -->
         <div class="compact-filters">
-          <div class="filter-row">
-            <span class="filter-row-label" data-i18n="zonesLabel">권역</span>
-            <div id="zone-tabs" class="zone-tabs" role="tablist" aria-label="서초 5대 권역 필터"></div>
+          <div class="subarea-drawer">
+            <button
+              type="button"
+              class="subarea-toggle-btn"
+              id="btn-toggle-subarea"
+              aria-expanded="false"
+              aria-controls="subarea-drawer-body"
+            >
+              <span id="subarea-toggle-label">도보 생활권으로 좁히기 (전체 77)</span>
+              <span class="subarea-chevron" aria-hidden="true">▾</span>
+            </button>
+            <div id="subarea-drawer-body" class="subarea-drawer-body" hidden>
+              <div id="zone-tabs" class="zone-tabs" role="tablist" aria-label="서초 9개 도보 생활권 필터"></div>
+            </div>
           </div>
           <div class="filter-row">
             <span class="filter-row-label" data-i18n="themesLabel">테마</span>

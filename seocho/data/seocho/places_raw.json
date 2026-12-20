@@ -59,7 +59,8 @@
       "tel": "02-3460-5300",
       "officialHours": "프로그램 별로 상이함",
       "officialClosed": "연중무휴",
-      "officialFee": ""
+      "officialFee": "",
+      "subArea": "양재역·우면동"
     },
     {
       "stopId": "tourapi-2357761",
@@ -79,7 +80,8 @@
       "tel": "서초구청 푸른도시과 02-2155-6889",
       "officialHours": "상시 개방",
       "officialClosed": "연중무휴",
-      "officialFee": ""
+      "officialFee": "",
+      "subArea": "내곡·헌인릉"
     },
     {
       "stopId": "tourapi-300076",
@@ -99,7 +101,8 @@
       "tel": "02-583-1475",
       "officialHours": "09:00~18:00",
       "officialClosed": "연중무휴",
-      "officialFee": ""
+      "officialFee": "",
+      "subArea": "예술의전당·악기거리"
     },
     {
       "stopId": "tourapi-1131275",
@@ -119,7 +122,8 @@
       "tel": "02-575-3895",
       "officialHours": "상시 개방",
       "officialClosed": "연중무휴",
-      "officialFee": ""
+      "officialFee": "",
+      "subArea": "양재천·매헌"
     },
     {
       "stopId": "tourapi-753981",
@@ -139,7 +143,8 @@
       "tel": "서초구청 푸른도시과 02-2155-5483",
       "officialHours": "상시 개방",
       "officialClosed": "연중무휴",
-      "officialFee": ""
+      "officialFee": "",
+      "subArea": "반포·고속터미널"
     },
     {
       "stopId": "tourapi-753983",
@@ -159,7 +164,8 @@
       "tel": "서울시청 공원여가과 02-3780-0838",
       "officialHours": "상시 개방",
       "officialClosed": "연중무휴",
-      "officialFee": ""
+      "officialFee": "",
+      "subArea": "반포·고속터미널"
     },
     {
       "stopId": "tourapi-729167",
@@ -179,7 +185,8 @@
       "tel": "무지개분수 운영사무실 02-3780-0578~9",
       "officialHours": "[비수기(3월 15일~6월, 9~10월)] 12:00 / 19:30 / 20:00 / 20:30 / 21:00 [성수기(7월~8월)] 12:00 / 19:30 / 20:00 / 20:30 / 21:00 / 21:30 ※ 매회 20분 가동",
       "officialClosed": "1월~3월 14일 / 11~12월 ※ 기상상황에 따라 분수 가동 중지될 수 있음",
-      "officialFee": ""
+      "officialFee": "",
+      "subArea": "반포·고속터미널"
     },
     {
       "stopId": "tourapi-970138",
@@ -199,7 +206,8 @@
       "tel": "02-3780-0541~4",
       "officialHours": "상시 개방",
       "officialClosed": "연중 무휴",
-      "officialFee": ""
+      "officialFee": "",
+      "subArea": "반포·고속터미널"
     },
     {
       "stopId": "tourapi-1021339",
@@ -219,7 +227,8 @@
       "tel": "02-120",
       "officialHours": "상시 개방※ 단, 매장 이용 시 매장 별로 상이할 수 있음",
       "officialClosed": "연중무휴※ 단, 매장 이용 시 매장 별로 상이할 수 있음",
-      "officialFee": ""
+      "officialFee": "",
+      "subArea": "반포·고속터미널"
     },
     {
       "stopId": "tourapi-2773409",
@@ -239,7 +248,8 @@
       "tel": "서초구청 푸른도시과 전화번호 02-2155-6861",
       "officialHours": "상시 개방",
       "officialClosed": "연중무휴",
-      "officialFee": ""
+      "officialFee": "",
+      "subArea": "서초 법조·강남역"
     },
     {
       "stopId": "tourapi-3351700",
@@ -259,7 +269,8 @@
       "tel": "서초문화예술공원 관리사무소 02-2155-8601",
       "officialHours": "상시 개방",
       "officialClosed": "연중무휴",
-      "officialFee": ""
+      "officialFee": "",
+      "subArea": "양재천·매헌"
     },
     {
       "stopId": "tourapi-970052",
@@ -279,7 +290,8 @@
       "tel": "1566-3433",
       "officialHours": "시설 별로 상이함",
       "officialClosed": "시설 별로 상이함",
-      "officialFee": ""
+      "officialFee": "",
+      "subArea": "반포·고속터미널"
     },
     {
       "stopId": "tourapi-2773271",
@@ -299,7 +311,8 @@
       "tel": "서초구청 푸른도시과 02-2155-6865",
       "officialHours": "상시 개방",
       "officialClosed": "연중무휴",
-      "officialFee": ""
+      "officialFee": "",
+      "subArea": "양재천·매헌"
     },
     {
       "stopId": "tourapi-2391348",
@@ -319,7 +332,8 @@
       "tel": "서초구청 정원여가과 02-2155-7167",
       "officialHours": "상시 개방",
       "officialClosed": "연중무휴",
-      "officialFee": ""
+      "officialFee": "",
+      "subArea": "양재천·매헌"
     },
     {
       "stopId": "tourapi-2779508",
@@ -339,7 +353,8 @@
       "tel": "서초구 푸른도시과 02-2155-6883",
       "officialHours": "상시 개방",
       "officialClosed": "연중무휴",
-      "officialFee": ""
+      "officialFee": "",
+      "subArea": "예술의전당·악기거리"
     },
     {
       "stopId": "tourapi-2757831",
@@ -359,7 +374,8 @@
       "tel": "서초구청 푸른도시과 02-2155-6883",
       "officialHours": "상시 개방",
       "officialClosed": "연중무휴",
-      "officialFee": ""
+      "officialFee": "",
+      "subArea": "양재역·우면동"
     },
     {
       "stopId": "tourapi-970342",
@@ -379,7 +395,8 @@
       "tel": "02-3780-0531~3",
       "officialHours": "상시 개방",
       "officialClosed": "연중 무휴",
-      "officialFee": ""
+      "officialFee": "",
+      "subArea": "잠원 한강·나루"
     },
     {
       "stopId": "tourapi-4001148",
@@ -399,7 +416,8 @@
       "tel": "고터세빛 관광안내센터 02-536-9472",
       "officialHours": "상시 개방",
       "officialClosed": "",
-      "officialFee": ""
+      "officialFee": "",
+      "subArea": "반포·고속터미널"
     },
     {
       "stopId": "tourapi-753986",
@@ -419,7 +437,8 @@
       "tel": "청권사 02-584-3121~4",
       "officialHours": "10:00~16:00",
       "officialClosed": "매주 토요일~일요일 / 법정공휴일",
-      "officialFee": ""
+      "officialFee": "",
+      "subArea": "방배·서리풀"
     },
     {
       "stopId": "tourapi-3526332",
@@ -439,7 +458,8 @@
       "tel": "02-779-7902~4",
       "officialHours": "상시 개방",
       "officialClosed": "연중무휴",
-      "officialFee": ""
+      "officialFee": "",
+      "subArea": "양재천·매헌"
     },
     {
       "stopId": "tourapi-130124",
@@ -459,7 +479,8 @@
       "tel": "02-580-3300",
       "officialHours": "09:00~18:00",
       "officialClosed": "매주 일요일",
-      "officialFee": "공연 별로 상이함"
+      "officialFee": "공연 별로 상이함",
+      "subArea": "예술의전당·악기거리"
     },
     {
       "stopId": "tourapi-130303",
@@ -479,7 +500,8 @@
       "tel": "02-590-0500",
       "officialHours": "- 목요일~화요일 09:00~18:00- 수요일 09:00~21:00)",
       "officialClosed": "매월 둘째, 넷째 월요일 / 일요일을 제외한 관공서의 공휴일",
-      "officialFee": "무료"
+      "officialFee": "무료",
+      "subArea": "반포·고속터미널"
     },
     {
       "stopId": "tourapi-753972",
@@ -499,7 +521,8 @@
       "tel": "02-578-3388",
       "officialHours": "- 하절기(3월~10월) 10:00~18:00 (입장 마감 17:30)- 동절기(11월~2월) 10:00~17:00 (입장 마감 16:30)",
       "officialClosed": "매주 월요일 (단, 월요일이 공휴일인 경우 개관하며, 그 다음날 휴관) / 1월 1일 / 설·추석 연휴 / 근로자의 날(5월 1일)",
-      "officialFee": "무료"
+      "officialFee": "무료",
+      "subArea": "양재천·매헌"
     },
     {
       "stopId": "tourapi-2718257",
@@ -519,7 +542,8 @@
       "tel": "02-534-5577",
       "officialHours": "매장 별 상이",
       "officialClosed": "매장 별 상이",
-      "officialFee": "매장 별 상이"
+      "officialFee": "매장 별 상이",
+      "subArea": "잠원 한강·나루"
     },
     {
       "stopId": "tourapi-2363243",
@@ -539,7 +563,8 @@
       "tel": "02-520-8700",
       "officialHours": "- 평일 09:00~22:00- 주말 09:00~18:00",
       "officialClosed": "매주 월요일 / 법정공휴일 / 임시 공휴일 / 도서관장이 필요하다고 인정한 경우",
-      "officialFee": "무료"
+      "officialFee": "무료",
+      "subArea": "반포·고속터미널"
     },
     {
       "stopId": "tourapi-1245865",
@@ -559,7 +584,8 @@
       "tel": "02-3477-2461",
       "officialHours": "심산기념문화센터09:00~18:00독서실09:00~23:00※ 시설 별로 상이함",
       "officialClosed": "연중무휴",
-      "officialFee": "시설 별로 상이함"
+      "officialFee": "시설 별로 상이함",
+      "subArea": "반포·고속터미널"
     },
     {
       "stopId": "tourapi-129747",
@@ -579,7 +605,8 @@
       "tel": "1668-1352",
       "officialHours": "공연/전시별로 상이함",
       "officialClosed": "공연/전시별로 상이함",
-      "officialFee": "공연/전시별로 상이함"
+      "officialFee": "공연/전시별로 상이함",
+      "subArea": "예술의전당·악기거리"
     },
     {
       "stopId": "tourapi-130156",
@@ -599,7 +626,8 @@
       "tel": "02-3497-8700",
       "officialHours": "[외교사전시실 / 외교체험실 / 기획전시실]- 월요일~금요일 09:30~17:00- 점심시간 12:00~13:00- 오전 입장마감 11:00- 오후 입장마감 16:00※ 외교사료관 입장 시 본인 확인을 위해 신분증 제시 필수(성인만 해당)※ 부처일정 및 여건에 따라 변동될 수 있음[외교문서열람실]월요일~금요일 09:30~17:00 (점심시간 12:00~13:00)",
       "officialClosed": "[외교사전시실 / 외교체험실 / 기획전시실]프로그램이 없는 토요일~일요일 / 법정공휴일[외교문서열람실]매주 토요일~일요일 / 법정공휴일",
-      "officialFee": "무료"
+      "officialFee": "무료",
+      "subArea": "양재역·우면동"
     },
     {
       "stopId": "tourapi-130951",
@@ -619,7 +647,8 @@
       "tel": "02-2105-8190",
       "officialHours": "화요일~토요일 10:00~17:30",
       "officialClosed": "매주 일요일~월요일 / 법정공휴일",
-      "officialFee": "무료"
+      "officialFee": "무료",
+      "subArea": "양재역·우면동"
     },
     {
       "stopId": "tourapi-129763",
@@ -639,7 +668,8 @@
       "tel": "0507-1402-5642",
       "officialHours": "10:00~18:00 (입장 마감 17:30)",
       "officialClosed": "매주 일요일, 월요일 / 법정공휴일",
-      "officialFee": "무료"
+      "officialFee": "무료",
+      "subArea": "예술의전당·악기거리"
     },
     {
       "stopId": "tourapi-2501597",
@@ -659,7 +689,8 @@
       "tel": "02-535-7034",
       "officialHours": "09:00~22:00※ 공연 별 상이하므로 홈페이지 참조 요망",
       "officialClosed": "연중무휴※ 공연 별 상이하므로 홈페이지 참조 요망",
-      "officialFee": "※ 공연 별 상이하므로 홈페이지 참조 요망"
+      "officialFee": "※ 공연 별 상이하므로 홈페이지 참조 요망",
+      "subArea": "예술의전당·악기거리"
     },
     {
       "stopId": "tourapi-2784052",
@@ -679,7 +710,8 @@
       "tel": "02-579-8100",
       "officialHours": "점포별 상이",
       "officialClosed": "점포별 상이",
-      "officialFee": ""
+      "officialFee": "",
+      "subArea": "양재천·매헌"
     },
     {
       "stopId": "heritage-seocho-1-cheonnyeonhyang",
@@ -705,7 +737,8 @@
           "url": "./images/seocho-hyangnamu-plaque.jpg",
           "caption": "아·태 사법정의 허브 및 서초역 향나무(천년향) · 서초구 향토유산 제1호 안내판"
         }
-      ]
+      ],
+      "subArea": "서초 법조·강남역"
     },
     {
       "stopId": "heritage-seocho-maljukgeori",
@@ -725,7 +758,8 @@
       "tel": "",
       "officialHours": "상시 개방 (야외)",
       "officialClosed": "연중무휴",
-      "officialFee": "무료"
+      "officialFee": "무료",
+      "subArea": "양재역·우면동"
     },
     {
       "stopId": "heritage-seoul-monument-30",
@@ -745,7 +779,8 @@
       "tel": "",
       "officialHours": "",
       "officialClosed": "",
-      "officialFee": ""
+      "officialFee": "",
+      "subArea": "양재역·우면동"
     },
     {
       "stopId": "tourapi-seocho-instrument",
@@ -765,7 +800,8 @@
       "tel": "",
       "officialHours": "",
       "officialClosed": "",
-      "officialFee": ""
+      "officialFee": "",
+      "subArea": "예술의전당·악기거리"
     },
     {
       "stopId": "tourapi-seocho-samsung",
@@ -785,7 +821,8 @@
       "tel": "",
       "officialHours": "",
       "officialClosed": "",
-      "officialFee": ""
+      "officialFee": "",
+      "subArea": "서초 법조·강남역"
     },
     {
       "stopId": "tourapi-seocho-gangnam-mall",
@@ -805,7 +842,8 @@
       "tel": "",
       "officialHours": "",
       "officialClosed": "",
-      "officialFee": ""
+      "officialFee": "",
+      "subArea": "서초 법조·강남역"
     },
     {
       "stopId": "tourapi-seocho-gotomall",
@@ -825,7 +863,8 @@
       "tel": "",
       "officialHours": "",
       "officialClosed": "",
-      "officialFee": ""
+      "officialFee": "",
+      "subArea": "반포·고속터미널"
     },
     {
       "stopId": "tourapi-seocho-bangbae-cafe",
@@ -845,7 +884,8 @@
       "tel": "",
       "officialHours": "",
       "officialClosed": "",
-      "officialFee": ""
+      "officialFee": "",
+      "subArea": "방배·서리풀"
     },
     {
       "stopId": "tourapi-seocho-bangbae-saigil",
@@ -865,7 +905,8 @@
       "tel": "",
       "officialHours": "",
       "officialClosed": "",
-      "officialFee": ""
+      "officialFee": "",
+      "subArea": "방배·서리풀"
     },
     {
       "stopId": "tourapi-seocho-yangjaecheon",
@@ -885,7 +926,8 @@
       "tel": "",
       "officialHours": "",
       "officialClosed": "",
-      "officialFee": ""
+      "officialFee": "",
+      "subArea": "양재천·매헌"
     },
     {
       "stopId": "heritage-13-01940000-11",
@@ -905,7 +947,8 @@
       "tel": "",
       "officialHours": "",
       "officialClosed": "",
-      "officialFee": ""
+      "officialFee": "",
+      "subArea": "내곡·헌인릉"
     },
     {
       "stopId": "tourapi-seocho-cheonggyesan",
@@ -925,7 +968,8 @@
       "tel": "",
       "officialHours": "",
       "officialClosed": "",
-      "officialFee": ""
+      "officialFee": "",
+      "subArea": "청계산·원지동"
     },
     {
       "stopId": "heritage-seoul-jamsil-mulberry",
@@ -951,7 +995,8 @@
           "url": "./images/jamsilli-mulberry-plaque.jpg",
           "caption": "잠실리 뽕나무 현장 표지석"
         }
-      ]
+      ],
+      "subArea": "잠원 한강·나루"
     },
     {
       "stopId": "heritage-seoul-wonjidong-buddha",
@@ -971,7 +1016,8 @@
       "tel": "",
       "officialHours": "",
       "officialClosed": "",
-      "officialFee": ""
+      "officialFee": "",
+      "subArea": "청계산·원지동"
     },
     {
       "stopId": "heritage-seocho-dongjaegi-ferry",
@@ -991,7 +1037,8 @@
       "tel": "",
       "officialHours": "상시 개방 (야외)",
       "officialClosed": "연중무휴",
-      "officialFee": "무료"
+      "officialFee": "무료",
+      "subArea": "반포·고속터미널"
     },
     {
       "stopId": "seocho-scourt-exhibition",
@@ -1011,7 +1058,8 @@
       "tel": "02-3480-1973",
       "officialHours": "09:30~17:30",
       "officialClosed": "매주 토요일~일요일 / 국경일 등 공휴일",
-      "officialFee": ""
+      "officialFee": "",
+      "subArea": "서초 법조·강남역"
     },
     {
       "stopId": "seocho-spo-museum",
@@ -1031,7 +1079,8 @@
       "tel": "02-3480-2107",
       "officialHours": "10:00, 14:00 (15명 이상 단체·초4 이상 예약제)",
       "officialClosed": "매주 토요일 / 공휴일",
-      "officialFee": ""
+      "officialFee": "",
+      "subArea": "서초 법조·강남역"
     },
     {
       "stopId": "seocho-yangjae-library",
@@ -1051,7 +1100,8 @@
       "tel": "02-3486-4050",
       "officialHours": "평일 09:00~22:00 / 주말 09:00~20:00",
       "officialClosed": "매주 금요일 / 법정공휴일",
-      "officialFee": ""
+      "officialFee": "",
+      "subArea": "양재천·매헌"
     },
     {
       "stopId": "tourapi-4061724",
@@ -1071,7 +1121,8 @@
       "tel": "02-536-9472",
       "officialHours": "11:00~20:00",
       "officialClosed": "",
-      "officialFee": ""
+      "officialFee": "",
+      "subArea": "반포·고속터미널"
     },
     {
       "stopId": "heritage-seoul-sangjin-tomb",
@@ -1091,7 +1142,8 @@
       "officialHours": "",
       "officialClosed": "",
       "officialFee": "",
-      "updatedAt": "2026-12-20T14:47:29+09:00"
+      "updatedAt": "2026-12-20T14:47:29+09:00",
+      "subArea": "방배·서리풀"
     },
     {
       "stopId": "heritage-seocho-namtaeryeong",
@@ -1111,7 +1163,8 @@
       "officialHours": "상시 개방 (야외)",
       "officialClosed": "연중무휴",
       "officialFee": "무료",
-      "updatedAt": "2026-12-20T14:47:29+09:00"
+      "updatedAt": "2026-12-20T14:47:29+09:00",
+      "subArea": "방배·서리풀"
     },
     {
       "stopId": "seocho-bangbae-forest-library",
@@ -1131,7 +1184,8 @@
       "officialHours": "",
       "officialClosed": "",
       "officialFee": "",
-      "updatedAt": "2026-12-20T14:47:29+09:00"
+      "updatedAt": "2026-12-20T14:47:29+09:00",
+      "subArea": "방배·서리풀"
     },
     {
       "stopId": "tourapi-827642",
@@ -1151,7 +1205,8 @@
       "officialHours": "[2월~5월] 09:00~18:00 (입장 마감 17:00) / [6월~8월] 09:00~18:30 (입장 마감 17:30) / [9월~10월] 09:00~18:00 (입장 마감 17:00) / [11월~1월] 09:00~17:30 (입장 마감 16:30)",
       "officialClosed": "매주 월요일 (단, 월요일이 공휴일인 경우 개방하며 그 다음 첫째 평일 휴관)",
       "officialFee": "",
-      "updatedAt": "2026-12-20T14:47:29+09:00"
+      "updatedAt": "2026-12-20T14:47:29+09:00",
+      "subArea": "내곡·헌인릉"
     },
     {
       "stopId": "seocho-court-main-building",
@@ -1171,7 +1226,8 @@
       "officialHours": "",
       "officialClosed": "",
       "officialFee": "",
-      "updatedAt": "2026-12-20T16:39:15+09:00"
+      "updatedAt": "2026-12-20T16:39:15+09:00",
+      "subArea": "서초 법조·강남역"
     },
     {
       "stopId": "seocho-seoripul-tunnel-site",
@@ -1191,7 +1247,8 @@
       "officialHours": "상시 개방 (야외)",
       "officialClosed": "연중무휴",
       "officialFee": "무료",
-      "updatedAt": "2026-12-20T16:39:15+09:00"
+      "updatedAt": "2026-12-20T16:39:15+09:00",
+      "subArea": "서초 법조·강남역"
     },
     {
       "stopId": "seocho-sampoong-site",
@@ -1211,7 +1268,8 @@
       "officialHours": "상시 개방 (야외)",
       "officialClosed": "연중무휴",
       "officialFee": "무료",
-      "updatedAt": "2026-12-20T16:39:15+09:00"
+      "updatedAt": "2026-12-20T16:39:15+09:00",
+      "subArea": "서초 법조·강남역"
     },
     {
       "stopId": "seocho-nuedari-bridge",
@@ -1231,7 +1289,8 @@
       "officialHours": "상시 개방 (야외)",
       "officialClosed": "연중무휴",
       "officialFee": "무료",
-      "updatedAt": "2026-12-20T16:39:15+09:00"
+      "updatedAt": "2026-12-20T16:39:15+09:00",
+      "subArea": "반포·고속터미널"
     },
     {
       "stopId": "heritage-seocho-jamwon-ferry",
@@ -1251,7 +1310,8 @@
       "officialHours": "상시 개방 (야외)",
       "officialClosed": "연중무휴",
       "officialFee": "무료",
-      "updatedAt": "2026-12-20T16:47:21+09:00"
+      "updatedAt": "2026-12-20T16:47:21+09:00",
+      "subArea": "잠원 한강·나루"
     },
     {
       "stopId": "heritage-seocho-isu-ferry",
@@ -1271,7 +1331,8 @@
       "officialHours": "상시 개방 (야외)",
       "officialClosed": "연중무휴",
       "officialFee": "무료",
-      "updatedAt": "2026-12-20T16:47:21+09:00"
+      "updatedAt": "2026-12-20T16:47:21+09:00",
+      "subArea": "반포·고속터미널"
     },
     {
       "stopId": "heritage-seocho-hannam-south",
@@ -1291,7 +1352,8 @@
       "officialHours": "상시 개방 (야외)",
       "officialClosed": "연중무휴",
       "officialFee": "무료",
-      "updatedAt": "2026-12-20T16:47:21+09:00"
+      "updatedAt": "2026-12-20T16:47:21+09:00",
+      "subArea": "잠원 한강·나루"
     },
     {
       "stopId": "heritage-seocho-eongubi-park",
@@ -1311,7 +1373,8 @@
       "officialHours": "상시 개방 (야외)",
       "officialClosed": "연중무휴",
       "officialFee": "무료",
-      "updatedAt": "2026-12-20T16:47:21+09:00"
+      "updatedAt": "2026-12-20T16:47:21+09:00",
+      "subArea": "반포·고속터미널"
     },
     {
       "stopId": "seocho-jamsugyo-bridge",
@@ -1331,7 +1394,8 @@
       "officialHours": "상시 개방 (야외)",
       "officialClosed": "연중무휴 (한강 수위 상승 시 통제)",
       "officialFee": "무료",
-      "updatedAt": "2026-12-20T16:47:21+09:00"
+      "updatedAt": "2026-12-20T16:47:21+09:00",
+      "subArea": "반포·고속터미널"
     },
     {
       "stopId": "seocho-express-bus-terminal",
@@ -1351,7 +1415,8 @@
       "officialHours": "",
       "officialClosed": "",
       "officialFee": "",
-      "updatedAt": "2026-12-20T16:47:21+09:00"
+      "updatedAt": "2026-12-20T16:47:21+09:00",
+      "subArea": "반포·고속터미널"
     },
     {
       "stopId": "heritage-seocho-dogumeori",
@@ -1371,7 +1436,8 @@
       "officialHours": "상시 개방 (야외)",
       "officialClosed": "연중무휴",
       "officialFee": "무료",
-      "updatedAt": "2026-12-20T16:57:46+09:00"
+      "updatedAt": "2026-12-20T16:57:46+09:00",
+      "subArea": "방배·서리풀"
     },
     {
       "stopId": "heritage-seocho-seongdwi",
@@ -1391,7 +1457,8 @@
       "officialHours": "상시 개방 (야외)",
       "officialClosed": "연중무휴",
       "officialFee": "무료",
-      "updatedAt": "2026-12-20T16:57:46+09:00"
+      "updatedAt": "2026-12-20T16:57:46+09:00",
+      "subArea": "방배·서리풀"
     },
     {
       "stopId": "heritage-seocho-dwitbeol",
@@ -1411,7 +1478,8 @@
       "officialHours": "상시 개방 (야외)",
       "officialClosed": "연중무휴",
       "officialFee": "무료",
-      "updatedAt": "2026-12-20T16:57:46+09:00"
+      "updatedAt": "2026-12-20T16:57:46+09:00",
+      "subArea": "방배·서리풀"
     },
     {
       "stopId": "heritage-seocho-sindong-office",
@@ -1431,7 +1499,8 @@
       "officialHours": "",
       "officialClosed": "",
       "officialFee": "",
-      "updatedAt": "2026-12-20T17:02:39+09:00"
+      "updatedAt": "2026-12-20T17:02:39+09:00",
+      "subArea": "서초 법조·강남역"
     },
     {
       "stopId": "heritage-seocho-cheongaesa",
@@ -1451,7 +1520,8 @@
       "officialHours": "",
       "officialClosed": "",
       "officialFee": "",
-      "updatedAt": "2026-12-20T17:07:48+09:00"
+      "updatedAt": "2026-12-20T17:07:48+09:00",
+      "subArea": "청계산·원지동"
     },
     {
       "stopId": "heritage-seocho-dallaenae-pass",
@@ -1471,7 +1541,8 @@
       "officialHours": "상시 개방 (야외)",
       "officialClosed": "연중무휴",
       "officialFee": "무료",
-      "updatedAt": "2026-12-20T17:07:48+09:00"
+      "updatedAt": "2026-12-20T17:07:48+09:00",
+      "subArea": "청계산·원지동"
     },
     {
       "stopId": "heritage-seocho-sinwon-bonmaeul",
@@ -1491,7 +1562,8 @@
       "officialHours": "상시 개방 (야외)",
       "officialClosed": "연중무휴",
       "officialFee": "무료",
-      "updatedAt": "2026-12-20T17:07:48+09:00"
+      "updatedAt": "2026-12-20T17:07:48+09:00",
+      "subArea": "내곡·헌인릉"
     },
     {
       "stopId": "heritage-seocho-angol-village",
@@ -1511,7 +1583,8 @@
       "officialHours": "상시 개방 (야외)",
       "officialClosed": "연중무휴",
       "officialFee": "무료",
-      "updatedAt": "2026-12-20T17:07:48+09:00"
+      "updatedAt": "2026-12-20T17:07:48+09:00",
+      "subArea": "내곡·헌인릉"
     },
     {
       "stopId": "heritage-seocho-hongssi-village",
@@ -1531,7 +1604,8 @@
       "officialHours": "상시 개방 (야외)",
       "officialClosed": "연중무휴",
       "officialFee": "무료",
-      "updatedAt": "2026-12-20T17:07:48+09:00"
+      "updatedAt": "2026-12-20T17:07:48+09:00",
+      "subArea": "내곡·헌인릉"
     },
     {
       "stopId": "seocho-heonin-furniture-complex",
@@ -1551,7 +1625,8 @@
       "officialHours": "",
       "officialClosed": "",
       "officialFee": "",
-      "updatedAt": "2026-12-20T17:07:48+09:00"
+      "updatedAt": "2026-12-20T17:07:48+09:00",
+      "subArea": "내곡·헌인릉"
     },
     {
       "stopId": "heritage-seocho-yeomtonggol",
@@ -1571,7 +1646,8 @@
       "officialHours": "상시 개방 (야외)",
       "officialClosed": "연중무휴",
       "officialFee": "무료",
-      "updatedAt": "2026-12-20T17:07:48+09:00"
+      "updatedAt": "2026-12-20T17:07:48+09:00",
+      "subArea": "내곡·헌인릉"
     },
     {
       "stopId": "heritage-seocho-tapseong-village",
@@ -1591,7 +1667,8 @@
       "officialHours": "상시 개방 (야외)",
       "officialClosed": "연중무휴",
       "officialFee": "무료",
-      "updatedAt": "2026-12-20T17:07:48+09:00"
+      "updatedAt": "2026-12-20T17:07:48+09:00",
+      "subArea": "내곡·헌인릉"
     }
   ]
 }

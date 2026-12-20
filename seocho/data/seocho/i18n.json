@@ -113,7 +113,9 @@
       "exploreDateHint": "{day}요일 기준 휴무 확인 중",
       "cardClosedWarn": "{day} 휴무 주의",
       "toastAddedOptimal": "'{title}'을(를) 담았습니다 · 최적 동선 {n}번으로 지도에 표시됨",
-      "toastRouteReversed": "출발과 도착 방향을 반전했습니다."
+      "toastRouteReversed": "출발과 도착 방향을 반전했습니다.",
+      "subAreaToggleDefault": "도보 생활권으로 좁히기 (전체 {n})",
+      "subAreaToggleActive": "생활권: {area} ({n})"
     },
     "en": {
       "pageTitle": "Seocho Walking Tours · Pick Your Route",
@@ -221,7 +223,9 @@
       "exploreDateHint": "Checking closures ({day})",
       "cardClosedWarn": "Closed on {day}",
       "toastAddedOptimal": "Added '{title}' · Stop #{n} on the optimal map route",
-      "toastRouteReversed": "Reversed start and end direction."
+      "toastRouteReversed": "Reversed start and end direction.",
+      "subAreaToggleDefault": "Narrow by Walking Area (All {n})",
+      "subAreaToggleActive": "Area: {area} ({n})"
     },
     "ja": {
       "pageTitle": "瑞草区ウォーキングツアー · マイコース作成",
@@ -329,7 +333,9 @@
       "exploreDateHint": "{day}曜日の休館確認中",
       "cardClosedWarn": "{day}休館注意",
       "toastAddedOptimal": "'{title}'を追加 · 最適ルート{n}番として地図に表示",
-      "toastRouteReversed": "出発と到着の方向を反転しました。"
+      "toastRouteReversed": "出発と到着の方向を反転しました。",
+      "subAreaToggleDefault": "散策エリアで絞り込む（全{n}）",
+      "subAreaToggleActive": "エリア：{area}（{n}）"
     },
     "zh": {
       "pageTitle": "瑞草区徒步导览 · 自由选线",
@@ -437,7 +443,9 @@
       "exploreDateHint": "正在核对周{day}休馆",
       "cardClosedWarn": "周{day}休馆注意",
       "toastAddedOptimal": "已添加'{title}' · 地图最优路线第{n}站",
-      "toastRouteReversed": "已反转起点与终点方向。"
+      "toastRouteReversed": "已反转起点与终点方向。",
+      "subAreaToggleDefault": "按步行片区筛选（全部{n}）",
+      "subAreaToggleActive": "片区：{area}（{n}）"
     }
   },
   "zones": {

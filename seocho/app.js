@@ -10,25 +10,18 @@
   const DEFAULT_CENTER = [37.4837, 127.0324];
   const DEFAULT_ZOOM = 13;
 
-  const ZONE_ORDER = [
+  const SUBAREA_ORDER = [
     "전체",
-    "반포·잠원 한강권",
-    "서초·예술의전당권",
-    "양재·매헌권",
-    "내곡·헌인릉권",
-    "방배·서리풀권",
-    "서초 기타",
+    "잠원 한강·나루",
+    "반포·고속터미널",
+    "예술의전당·악기거리",
+    "서초 법조·강남역",
+    "방배·서리풀",
+    "양재천·매헌",
+    "양재역·우면동",
+    "청계산·원지동",
+    "내곡·헌인릉",
   ];
-
-  const ZONE_SHORT_KO = {
-    "전체": "전체",
-    "반포·잠원 한강권": "반포·잠원",
-    "서초·예술의전당권": "서초·예당",
-    "양재·매헌권": "양재·매헌",
-    "내곡·헌인릉권": "내곡·헌인릉",
-    "방배·서리풀권": "방배·서리풀",
-    "서초 기타": "기타",
-  };
 
   const THEME_OPTIONS = [
     { id: "전체", label: "전체" },
@@ -145,7 +138,7 @@
     selectedIds: [], // 사용자가 선택한 순서대로 고정 stopId 보관
     visitedIds: new Set(),
     activeZone: "전체",
-    activeTheme: "전체",
+    activeThemes: new Set(),
     activeDong: "전체",
     searchQuery: "",
     visitDate: getTodayDateString(),
@@ -192,6 +185,9 @@
     nearbyList: document.getElementById("nearby-list"),
     btnCloseNearby: document.getElementById("btn-close-nearby"),
     coursePresets: document.getElementById("course-presets"),
+    btnToggleSubarea: document.getElementById("btn-toggle-subarea"),
+    subareaToggleLabel: document.getElementById("subarea-toggle-label"),
+    subareaDrawerBody: document.getElementById("subarea-drawer-body"),
     zoneTabs: document.getElementById("zone-tabs"),
     themeChips: document.getElementById("theme-chips"),
     dongChips: document.getElementById("dong-chips"),
@@ -838,15 +834,18 @@
 
     return state.places
       .filter((place) => {
-        if (state.activeZone !== "전체" && place.zone !== state.activeZone) {
+        if (
+          state.activeZone !== "전체" &&
+          (place.subArea || place.zone) !== state.activeZone
+        ) {
           return false;
         }
         if (state.activeDong !== "전체" && place.dong !== state.activeDong) {
           return false;
         }
-        if (state.activeTheme !== "전체") {
+        if (state.activeThemes.size > 0) {
           const themes = getPlaceThemes(place);
-          if (!themes.includes(state.activeTheme)) {
+          if (!themes.some((th) => state.activeThemes.has(th))) {
             return false;
           }
         }
@@ -878,15 +877,13 @@
     const counts = new Map();
     counts.set("전체", state.places.length);
     for (const place of state.places) {
-      const z = place.zone || "서초 기타";
-      counts.set(z, (counts.get(z) || 0) + 1);
+      const sa = place.subArea || place.zone || "서초 기타";
+      counts.set(sa, (counts.get(sa) || 0) + 1);
     }
 
-    return ZONE_ORDER.filter((zone) => {
-      if (zone === "전체") return true;
-      if (zone === "서초 기타") return (counts.get(zone) || 0) > 0;
-      return true;
-    }).map((zone) => ({ zone, count: counts.get(zone) || 0 }));
+    return SUBAREA_ORDER.filter((area) => area === "전체" || (counts.get(area) || 0) > 0).map(
+      (zone) => ({ zone, count: counts.get(zone) || 0 })
+    );
   }
 
   function getAvailableDongsForZone(zone) {
@@ -1243,7 +1240,7 @@
     // 세부 필터(코스·테마·법정동) 적용 배지 갱신
     let activeAdvancedCount = 0;
     if (state.activeCourseId) activeAdvancedCount += 1;
-    if (state.activeTheme !== "전체") activeAdvancedCount += 1;
+    if (state.activeThemes.size > 0) activeAdvancedCount += state.activeThemes.size;
     if (state.activeDong !== "전체") activeAdvancedCount += 1;
 
     if (dom.advancedFilterBadge) {
@@ -1346,7 +1343,7 @@
         state.activeCourseId = course.courseId;
         state.selectedIds = optimizeRouteIds(resolvedIds);
         state.activeZone = "전체";
-        state.activeTheme = "전체";
+        state.activeThemes.clear();
         state.activeDong = "전체";
         state.searchQuery = "";
         dom.searchInput.value = "";
@@ -1690,7 +1687,9 @@
     dom.zoneTabs.innerHTML = "";
     const zones = getAvailableZones();
 
+    let activeCount = state.places.length;
     for (const { zone, count } of zones) {
+      if (state.activeZone === zone) activeCount = count;
       const btn = document.createElement("button");
       btn.type = "button";
       btn.role = "tab";
@@ -1698,8 +1697,7 @@
       btn.setAttribute("aria-selected", String(state.activeZone === zone));
 
       const labelSpan = document.createElement("span");
-      labelSpan.textContent =
-        state.lang === "ko" ? (ZONE_SHORT_KO[zone] || zone) : tZone(zone);
+      labelSpan.textContent = zone === "전체" ? tZone("전체") : zone;
       const countSpan = document.createElement("span");
       countSpan.className = "tab-count";
       countSpan.textContent = `(${count})`;
@@ -1713,6 +1711,16 @@
       });
       dom.zoneTabs.appendChild(btn);
     }
+
+    if (dom.subareaToggleLabel) {
+      dom.subareaToggleLabel.textContent =
+        state.activeZone === "전체"
+          ? t("subAreaToggleDefault", { n: state.places.length })
+          : t("subAreaToggleActive", { area: state.activeZone, n: activeCount });
+    }
+    if (dom.btnToggleSubarea) {
+      dom.btnToggleSubarea.classList.toggle("is-filtered", state.activeZone !== "전체");
+    }
   }
 
   function renderThemeChips() {
@@ -1720,7 +1728,10 @@
     dom.themeChips.innerHTML = "";
 
     const basePlaces = state.places.filter((place) => {
-      if (state.activeZone !== "전체" && place.zone !== state.activeZone) {
+      if (
+        state.activeZone !== "전체" &&
+        (place.subArea || place.zone) !== state.activeZone
+      ) {
         return false;
       }
       if (state.activeDong !== "전체" && place.dong !== state.activeDong) {
@@ -1734,7 +1745,10 @@
         opt.id === "전체"
           ? basePlaces.length
           : basePlaces.filter((p) => getPlaceThemes(p).includes(opt.id)).length;
-      const isActive = state.activeTheme === opt.id;
+      const isActive =
+        opt.id === "전체"
+          ? state.activeThemes.size === 0
+          : state.activeThemes.has(opt.id);
 
       const btn = document.createElement("button");
       btn.type = "button";
@@ -1745,7 +1759,13 @@
 
       btn.addEventListener("click", () => {
         state.activeCourseId = null;
-        state.activeTheme = opt.id;
+        if (opt.id === "전체") {
+          state.activeThemes.clear();
+        } else if (state.activeThemes.has(opt.id)) {
+          state.activeThemes.delete(opt.id);
+        } else {
+          state.activeThemes.add(opt.id);
+        }
         renderAll();
       });
 
@@ -1756,7 +1776,7 @@
   function resetAllFilters() {
     state.activeCourseId = null;
     state.activeZone = "전체";
-    state.activeTheme = "전체";
+    state.activeThemes.clear();
     state.activeDong = "전체";
     state.searchQuery = "";
     dom.searchInput.value = "";
@@ -2240,6 +2260,14 @@
         dom.btnTogglePlanner.setAttribute("aria-expanded", String(!expanded));
         dom.plannerBody.hidden = expanded;
         updatePlannerToggleLabel();
+      });
+    }
+    if (dom.btnToggleSubarea && dom.subareaDrawerBody) {
+      dom.btnToggleSubarea.addEventListener("click", () => {
+        const expanded =
+          dom.btnToggleSubarea.getAttribute("aria-expanded") === "true";
+        dom.btnToggleSubarea.setAttribute("aria-expanded", String(!expanded));
+        dom.subareaDrawerBody.hidden = expanded;
       });
     }
     if (dom.btnToggleAdvancedFilters && dom.advancedFiltersBody) {
