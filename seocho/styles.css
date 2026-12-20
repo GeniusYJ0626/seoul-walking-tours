@@ -1582,6 +1582,15 @@ a:focus-visible {
 .footer-feedback-slot {
   color: var(--ink);
   font-weight: 500;
+  text-decoration: underline;
+  text-underline-offset: 2px;
+  text-decoration-color: rgba(31, 36, 40, 0.35);
+  transition: color 0.15s ease, text-decoration-color 0.15s ease;
+}
+
+.footer-feedback-slot:hover {
+  color: var(--primary);
+  text-decoration-color: var(--primary);
 }
 
 /* ===== Floating Bar ===== */
