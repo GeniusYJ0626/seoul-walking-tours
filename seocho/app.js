@@ -796,7 +796,7 @@
   function getFilteredPlaces() {
     const query = state.searchQuery.trim().toLowerCase();
 
-    // 공식 6코스 프리셋이 활성화된 경우 해당 코스 장소들을 걷는 순서대로 표시
+    // 추천 테마 코스 프리셋이 활성화된 경우 해당 코스 장소들을 걷는 순서대로 표시
     if (state.activeCourseId) {
       const course = state.courses.find((c) => c.courseId === state.activeCourseId);
       if (course) {
