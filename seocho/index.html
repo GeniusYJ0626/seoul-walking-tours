@@ -194,65 +194,80 @@
           </button>
         </div>
 
-        <!-- 방문 예정일 (기본 오늘 · 휴무 주의 배지 및 시간표 동시 연동) -->
-        <div class="explore-date-bar">
-          <label class="explore-date-label" for="explore-visit-date">
-            <span data-i18n="visitDateShort">방문일</span>
-            <input type="date" id="explore-visit-date" class="explore-date-input" />
-          </label>
-          <span id="explore-date-weekday" class="explore-date-weekday"></span>
-        </div>
+        <!-- 기본 접힘: 필터 · 방문일 · 생활권 · 6대 테마(OR) 통합 토글 -->
+        <div class="explore-filters-drawer">
+          <button
+            type="button"
+            class="subarea-toggle-btn explore-filters-toggle"
+            id="btn-toggle-explore-filters"
+            aria-expanded="false"
+            aria-controls="explore-filters-body"
+          >
+            <span id="explore-filters-label" data-i18n="exploreFiltersToggle">필터 · 방문일 · 생활권</span>
+            <span class="subarea-chevron" aria-hidden="true">▾</span>
+          </button>
 
-        <!-- 2단 컴팩트 필터: 접힘 9개 도보 생활권 서랍 + 상시 6대 테마 복수 선택(OR) -->
-        <div class="compact-filters">
-          <div class="subarea-drawer">
-            <button
-              type="button"
-              class="subarea-toggle-btn"
-              id="btn-toggle-subarea"
-              aria-expanded="false"
-              aria-controls="subarea-drawer-body"
-            >
-              <span id="subarea-toggle-label">도보 생활권으로 좁히기 (전체 77)</span>
-              <span class="subarea-chevron" aria-hidden="true">▾</span>
-            </button>
-            <div id="subarea-drawer-body" class="subarea-drawer-body" hidden>
-              <div id="zone-tabs" class="zone-tabs" role="tablist" aria-label="서초 9개 도보 생활권 필터"></div>
+          <div id="explore-filters-body" class="explore-filters-body" hidden>
+            <!-- 방문 예정일 (기본 오늘 · 휴무 주의 배지 및 시간표 동시 연동) -->
+            <div class="explore-date-bar">
+              <label class="explore-date-label" for="explore-visit-date">
+                <span data-i18n="visitDateShort">방문일</span>
+                <input type="date" id="explore-visit-date" class="explore-date-input" />
+              </label>
+              <span id="explore-date-weekday" class="explore-date-weekday"></span>
+            </div>
+
+            <!-- 9개 도보 생활권 (AND) + 6대 테마 복수 선택 (OR) -->
+            <div class="compact-filters">
+              <div class="filter-row">
+                <span class="filter-row-label" data-i18n="subAreasLabel">도보 생활권</span>
+                <div id="zone-tabs" class="zone-tabs" role="tablist" aria-label="서초 9개 도보 생활권 필터"></div>
+              </div>
+              <div class="filter-row">
+                <span class="filter-row-label" data-i18n="themesLabel">테마</span>
+                <div id="theme-chips" class="theme-chips" role="group" aria-label="서초 6대 테마 필터"></div>
+              </div>
             </div>
           </div>
-          <div class="filter-row">
-            <span class="filter-row-label" data-i18n="themesLabel">테마</span>
-            <div id="theme-chips" class="theme-chips" role="group" aria-label="서초 6대 테마 필터"></div>
-          </div>
         </div>
-
-        <!-- 동적 노출: 검색/선택 기준 함께 걷기 좋은 주변 장소 -->
-        <section id="nearby-section" class="nearby-section" hidden aria-live="polite">
-          <div class="nearby-header">
-            <h3 id="nearby-heading" class="nearby-heading"></h3>
-            <button type="button" class="btn-ghost btn-sm nearby-close-btn" id="btn-close-nearby" data-i18n="nearbyClose">
-              닫기
-            </button>
-          </div>
-          <div id="nearby-list" class="nearby-list"></div>
-        </section>
       </section>
 
-      <!-- 03. 서초 대표 길 · 추천 코스 (서초 문화벨트 + 고터·세빛 관광특구 길) -->
-      <section class="panel trails-panel" aria-labelledby="trails-heading">
-        <div class="panel-header panel-header--compact">
-          <div class="title-with-tag">
+      <!-- 03. 서초 대표 길 · 추천 코스 (기본 접힘 토글 · 검색 중 자동 숨김) -->
+      <section id="trails-panel" class="panel trails-panel trails-panel--collapsible" aria-labelledby="trails-heading">
+        <button
+          type="button"
+          class="accordion-trigger trails-toggle-btn"
+          id="btn-toggle-trails"
+          aria-expanded="false"
+          aria-controls="trails-body"
+        >
+          <span class="accordion-title-wrap">
             <span class="section-tag">03 · TRAILS</span>
-            <h2 id="trails-heading" data-i18n="trailsHeading">서초 대표 길 · 추천 코스</h2>
-          </div>
-        </div>
+            <strong id="trails-heading" class="accordion-title" data-i18n="trailsHeading">서초 대표 길 · 추천 코스</strong>
+            <span id="trails-count-badge" class="accordion-summary">(2)</span>
+          </span>
+          <span class="subarea-chevron" aria-hidden="true">▾</span>
+        </button>
 
-        <div id="course-presets" class="trail-cards" role="group" aria-label="서초 대표 길 및 추천 코스"></div>
+        <div id="trails-body" class="trails-body" hidden>
+          <div id="course-presets" class="trail-cards" role="group" aria-label="서초 대표 길 및 추천 코스"></div>
+        </div>
       </section>
 
-      <!-- 03. 장소 카드 목록 -->
+      <!-- 장소 카드 목록 (검색 시 1순위 본체 카드 최상단 노출) -->
       <section class="places-section" aria-label="서초구 답사 장소 목록">
         <div id="places-list" class="places-list"></div>
+      </section>
+
+      <!-- 동적 노출: 검색/선택 기준 함께 걷기 좋은 길 (주변 장소 추천 · 본체 카드 아래 2순위) -->
+      <section id="nearby-section" class="nearby-section" hidden aria-live="polite">
+        <div class="nearby-header">
+          <h3 id="nearby-heading" class="nearby-heading"></h3>
+          <button type="button" class="btn-ghost btn-sm nearby-close-btn" id="btn-close-nearby" data-i18n="nearbyClose">
+            닫기
+          </button>
+        </div>
+        <div id="nearby-list" class="nearby-list"></div>
       </section>
 
       <footer class="dossier-footer">

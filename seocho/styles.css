@@ -2241,3 +2241,63 @@ a:focus-visible {
 .subarea-drawer-body[hidden] {
   display: none;
 }
+
+/* ===== Collapsible 02 Filters & 03 Trails + Route Stops Toggle ===== */
+.explore-filters-drawer {
+  margin-top: 8px;
+}
+
+.explore-filters-body {
+  margin-top: 8px;
+}
+
+.explore-filters-body[hidden] {
+  display: none;
+}
+
+.trails-panel--collapsible {
+  padding: 10px 14px;
+}
+
+.trails-panel--collapsible[hidden] {
+  display: none;
+}
+
+.trails-toggle-btn {
+  width: 100%;
+}
+
+.trails-toggle-btn[aria-expanded="true"] .subarea-chevron {
+  transform: rotate(180deg);
+}
+
+.trails-body {
+  margin-top: 10px;
+  padding-top: 10px;
+  border-top: 1px solid var(--line);
+}
+
+.trails-body[hidden] {
+  display: none;
+}
+
+.trail-route-toggle {
+  align-self: flex-start;
+  padding: 3px 9px;
+  border: 1px solid var(--line);
+  border-radius: 999px;
+  background: var(--surface);
+  color: var(--primary);
+  font-size: 11.5px;
+  font-weight: 600;
+  cursor: pointer;
+}
+
+.trail-route-toggle:hover {
+  border-color: var(--primary);
+  background: var(--primary-soft);
+}
+
+.trail-card-route[hidden] {
+  display: none;
+}

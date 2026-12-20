@@ -145,6 +145,7 @@
     startTime: "10:00",
     nearbyAnchorId: null,
     nearbyDismissedQuery: null,
+    expandedTrailRoutes: new Set(),
     meta: null,
   };
 
@@ -185,6 +186,12 @@
     nearbyList: document.getElementById("nearby-list"),
     btnCloseNearby: document.getElementById("btn-close-nearby"),
     coursePresets: document.getElementById("course-presets"),
+    btnToggleExploreFilters: document.getElementById("btn-toggle-explore-filters"),
+    exploreFiltersLabel: document.getElementById("explore-filters-label"),
+    exploreFiltersBody: document.getElementById("explore-filters-body"),
+    trailsPanel: document.getElementById("trails-panel"),
+    btnToggleTrails: document.getElementById("btn-toggle-trails"),
+    trailsBody: document.getElementById("trails-body"),
     btnToggleSubarea: document.getElementById("btn-toggle-subarea"),
     subareaToggleLabel: document.getElementById("subarea-toggle-label"),
     subareaDrawerBody: document.getElementById("subarea-drawer-body"),
@@ -865,6 +872,20 @@
         return haystack.includes(query);
       })
       .sort((a, b) => {
+        if (query) {
+          const rank = (p) => {
+            const titleL = String(p.title || "").toLowerCase();
+            if (titleL === query) return 0;
+            if (titleL.includes(query)) return 1;
+            const st = findStoryForPlace(p);
+            const als = st && Array.isArray(st.aliases) ? st.aliases : [];
+            if (als.some((al) => String(al || "").toLowerCase().includes(query))) return 2;
+            return 3;
+          };
+          const ra = rank(a);
+          const rb = rank(b);
+          if (ra !== rb) return ra - rb;
+        }
         // 1순위: 상세 해설이 연결된 서초 대표 명소·유적 우선, 2순위: 가나다순
         const aHasStory = findStoryForPlace(a) ? 0 : 1;
         const bHasStory = findStoryForPlace(b) ? 0 : 1;
@@ -1255,6 +1276,28 @@
       dom.btnResetFiltersInline.hidden = !anyFilter;
     }
 
+    // 02 · EXPLORE 통합 필터 토글 상태 요약 (접혀 있어도 적용 상태 표시)
+    let exploreFilterCount = 0;
+    if (state.activeZone !== "전체") exploreFilterCount += 1;
+    exploreFilterCount += state.activeThemes.size;
+    if (state.visitDate && state.visitDate !== getTodayDateString()) {
+      exploreFilterCount += 1;
+    }
+    if (dom.exploreFiltersLabel) {
+      dom.exploreFiltersLabel.textContent =
+        exploreFilterCount > 0
+          ? t("exploreFiltersActive", { n: exploreFilterCount })
+          : t("exploreFiltersToggle");
+    }
+    if (dom.btnToggleExploreFilters) {
+      dom.btnToggleExploreFilters.classList.toggle("is-filtered", exploreFilterCount > 0);
+    }
+
+    // 검색 중에는 03 · TRAILS 자동 숨김 (본체 카드가 검색창 바로 아래에 1순위로 노출되도록)
+    if (dom.trailsPanel) {
+      dom.trailsPanel.hidden = state.searchQuery.trim().length > 0;
+    }
+
     if (dom.mobileMapCount) {
       dom.mobileMapCount.hidden = selected === 0;
       dom.mobileMapCount.textContent = String(selected);
@@ -1370,10 +1413,31 @@
         card.appendChild(descEl);
       }
 
+      const isRouteOpen = state.expandedTrailRoutes.has(course.courseId);
+      const routeToggleBtn = document.createElement("button");
+      routeToggleBtn.type = "button";
+      routeToggleBtn.className = "trail-route-toggle";
+      routeToggleBtn.setAttribute("aria-expanded", String(isRouteOpen));
+      routeToggleBtn.textContent = isRouteOpen ? t("hideTrailStops") : t("showTrailStops");
+
       const routeEl = document.createElement("p");
       routeEl.className = "trail-card-route";
+      routeEl.hidden = !isRouteOpen;
       routeEl.textContent = courseText.title;
-      card.appendChild(routeEl);
+
+      routeToggleBtn.addEventListener("click", () => {
+        const nextOpen = !state.expandedTrailRoutes.has(course.courseId);
+        if (nextOpen) {
+          state.expandedTrailRoutes.add(course.courseId);
+        } else {
+          state.expandedTrailRoutes.delete(course.courseId);
+        }
+        routeEl.hidden = !nextOpen;
+        routeToggleBtn.setAttribute("aria-expanded", String(nextOpen));
+        routeToggleBtn.textContent = nextOpen ? t("hideTrailStops") : t("showTrailStops");
+      });
+
+      card.append(routeToggleBtn, routeEl);
 
       dom.coursePresets.appendChild(card);
     }
@@ -2262,6 +2326,22 @@
         updatePlannerToggleLabel();
       });
     }
+    if (dom.btnToggleExploreFilters && dom.exploreFiltersBody) {
+      dom.btnToggleExploreFilters.addEventListener("click", () => {
+        const expanded =
+          dom.btnToggleExploreFilters.getAttribute("aria-expanded") === "true";
+        dom.btnToggleExploreFilters.setAttribute("aria-expanded", String(!expanded));
+        dom.exploreFiltersBody.hidden = expanded;
+      });
+    }
+    if (dom.btnToggleTrails && dom.trailsBody) {
+      dom.btnToggleTrails.addEventListener("click", () => {
+        const expanded =
+          dom.btnToggleTrails.getAttribute("aria-expanded") === "true";
+        dom.btnToggleTrails.setAttribute("aria-expanded", String(!expanded));
+        dom.trailsBody.hidden = expanded;
+      });
+    }
     if (dom.btnToggleSubarea && dom.subareaDrawerBody) {
       dom.btnToggleSubarea.addEventListener("click", () => {
         const expanded =
@@ -2296,6 +2376,7 @@
       state.nearbyDismissedQuery = null;
       state.searchQuery = dom.searchInput.value;
       dom.btnClearSearch.hidden = state.searchQuery.length === 0;
+      renderMetrics();
       renderCoursePresets();
       renderPlacesList();
       renderMap();
@@ -2308,6 +2389,7 @@
       state.nearbyDismissedQuery = null;
       dom.searchInput.value = "";
       dom.btnClearSearch.hidden = true;
+      renderMetrics();
       renderPlacesList();
       renderMap();
       fitMapToCurrentTargets();
