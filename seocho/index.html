@@ -158,12 +158,20 @@
         </div>
       </section>
 
-      <!-- 02. 2단 압축 필터 (상시: 검색 + 5대 권역 1줄 / 접힘: 추천 코스·테마·법정동) -->
+      <!-- 02. 장소 탐색 (검색 + 4대 테마 + 주변 장소 자동 추천) -->
       <section class="panel filter-panel" aria-labelledby="filter-heading">
         <div class="panel-header panel-header--compact">
           <div class="filter-title-row">
-            <h2 id="filter-heading" data-i18n="exploreHeading">장소 탐색</h2>
-            <span class="filter-count" id="filter-count">0곳 표시 중</span>
+            <div class="title-with-tag">
+              <span class="section-tag">02 · EXPLORE</span>
+              <h2 id="filter-heading" data-i18n="exploreHeading">장소 탐색</h2>
+            </div>
+            <div class="filter-title-actions">
+              <span class="filter-count" id="filter-count">0곳 표시 중</span>
+              <button type="button" class="btn-ghost btn-sm" id="btn-reset-filters-inline" hidden data-i18n="resetFilters">
+                필터 초기화
+              </button>
+            </div>
           </div>
         </div>
 
@@ -180,43 +188,38 @@
           </button>
         </div>
 
-        <!-- 상시 노출: 5대 도보 권역 (모바일 1줄 가로 스크롤) -->
-        <div id="zone-tabs" class="zone-tabs" role="tablist" aria-label="서초 5대 권역 필터"></div>
-
-        <!-- 접힘 서랍: 추천 코스 · 4대 테마 · 세부 법정동 -->
-        <div class="advanced-filter-bar">
-          <button
-            type="button"
-            class="advanced-filter-trigger"
-            id="btn-toggle-advanced-filters"
-            aria-expanded="false"
-            aria-controls="advanced-filters-body"
-          >
-            <span data-i18n="advancedFilters">추천 코스 · 테마 · 동 필터</span>
-            <span id="advanced-filter-badge" class="filter-active-badge" hidden>적용 중</span>
-            <span class="accordion-chevron" aria-hidden="true">▾</span>
-          </button>
-          <button type="button" class="btn-ghost btn-sm" id="btn-reset-filters-inline" hidden data-i18n="resetFilters">
-            필터 초기화
-          </button>
+        <!-- 상시 노출: 4대 테마 필터 (자동 줄바꿈) -->
+        <div class="filter-group filter-group--inline">
+          <span class="filter-label" data-i18n="themesLabel">4대 테마 필터</span>
+          <div id="theme-chips" class="theme-chips" role="group" aria-label="서초 4대 테마 필터"></div>
         </div>
 
-        <div id="advanced-filters-body" class="advanced-filters-body" hidden>
-          <div class="filter-group">
-            <span class="filter-label" data-i18n="coursesLabel">서초 문화벨트 · 추천 도보길 바로 담기</span>
-            <div id="course-presets" class="course-presets" role="group" aria-label="서초 문화벨트 및 추천 도보길 프리셋"></div>
+        <!-- 동적 노출: 검색/선택 기준 함께 걷기 좋은 주변 장소 -->
+        <section id="nearby-section" class="nearby-section" hidden aria-live="polite">
+          <div class="nearby-header">
+            <h3 id="nearby-heading" class="nearby-heading"></h3>
+            <button type="button" class="btn-ghost btn-sm nearby-close-btn" id="btn-close-nearby" data-i18n="nearbyClose">
+              닫기
+            </button>
           </div>
+          <div id="nearby-list" class="nearby-list"></div>
+        </section>
+      </section>
 
-          <div class="filter-group">
-            <span class="filter-label" data-i18n="themesLabel">4대 테마 필터</span>
-            <div id="theme-chips" class="theme-chips" role="group" aria-label="서초 4대 테마 필터"></div>
-          </div>
-
-          <div class="filter-group">
-            <span class="filter-label" data-i18n="dongsLabel">세부 법정동</span>
-            <div id="dong-chips" class="dong-chips" role="group" aria-label="법정동 필터"></div>
+      <!-- 03. 해설사 추천 · 권역별 도보길 (서초 문화벨트 + 전체 55 & 5대 권역 카드) -->
+      <section class="panel trails-panel" aria-labelledby="trails-heading">
+        <div class="panel-header panel-header--compact">
+          <div class="title-with-tag">
+            <span class="section-tag">03 · TRAILS</span>
+            <h2 id="trails-heading" data-i18n="trailsHeading">해설사 추천 · 권역별 도보길</h2>
           </div>
         </div>
+
+        <!-- 상단: 서초 문화벨트 (7곳 · 바로 담기) -->
+        <div id="course-presets" class="course-presets course-presets--featured" role="group" aria-label="서초 문화벨트 대표 도보길"></div>
+
+        <!-- 하단: 전체 55 + 5대 권역별 도보길 카드 -->
+        <div id="zone-tabs" class="zone-tabs zone-cards" role="tablist" aria-label="서초 5대 권역별 도보길"></div>
       </section>
 
       <!-- 03. 장소 카드 목록 -->

@@ -1,6 +1,11 @@
 {
   "schemaVersion": "1.0",
-  "languages": ["ko", "en", "ja", "zh"],
+  "languages": [
+    "ko",
+    "en",
+    "ja",
+    "zh"
+  ],
   "ui": {
     "ko": {
       "pageTitle": "서초구 도보 답사 · 골라 걷기",
@@ -34,10 +39,10 @@
       "exploreHeading": "장소 탐색",
       "showingCount": "{n}곳 표시 중",
       "searchPlaceholder": "장소명, 주소, 법정동 검색 (예: 헌인릉, 서리풀, 예술의전당)",
-      "advancedFilters": "추천 도보길 · 테마 · 동 필터",
+      "advancedFilters": "세부 법정동 필터",
       "filterActiveBadge": "적용 중 ({n})",
       "resetFilters": "필터 초기화",
-      "coursesLabel": "서초 문화벨트 · 추천 도보길 바로 담기",
+      "coursesLabel": "해설사 추천 · 도보길 바로 담기",
       "themesLabel": "4대 테마 필터",
       "dongsLabel": "세부 법정동",
       "allDongs": "전체 동",
@@ -91,7 +96,14 @@
       "closeDetail": "닫기",
       "durMin": "{m}분",
       "durHour": "{h}시간",
-      "durHourMin": "{h}시간 {m}분"
+      "durHourMin": "{h}시간 {m}분",
+      "nearbyHeading": "📍 {title} 근처 함께 걷기 좋은 곳 (직선거리 기준)",
+      "nearbyBtn": "근처 함께 보기",
+      "nearbyClose": "닫기",
+      "nearbyDistM": "{m}m",
+      "nearbyDistKm": "{km}km",
+      "trailsHeading": "해설사 추천 · 권역별 도보길",
+      "cultureBeltBadge": "{code} ({n}곳 · 바로 담기)"
     },
     "en": {
       "pageTitle": "Seocho Walking Tours · Pick Your Route",
@@ -125,10 +137,10 @@
       "exploreHeading": "Explore Seocho",
       "showingCount": "Showing {n} spots",
       "searchPlaceholder": "Search by place, address, or neighborhood (e.g. Heonilleung, Seoripul)",
-      "advancedFilters": "Curated Walks · Themes · Neighborhoods",
+      "advancedFilters": "Filter by Neighborhood",
       "filterActiveBadge": "Active ({n})",
       "resetFilters": "Reset Filters",
-      "coursesLabel": "Seocho Culture Belt & Curated Walks",
+      "coursesLabel": "Docent Picks · Add Curated Trail",
       "themesLabel": "4 Themes",
       "dongsLabel": "Neighborhood (Dong)",
       "allDongs": "All Dongs",
@@ -182,7 +194,14 @@
       "closeDetail": "Close",
       "durMin": "{m}m",
       "durHour": "{h}h",
-      "durHourMin": "{h}h {m}m"
+      "durHourMin": "{h}h {m}m",
+      "nearbyHeading": "📍 Good Nearby Stops around {title} (Straight-line)",
+      "nearbyBtn": "Nearby Spots",
+      "nearbyClose": "Close",
+      "nearbyDistM": "{m}m",
+      "nearbyDistKm": "{km}km",
+      "trailsHeading": "Docent Picks · Trails by Area",
+      "cultureBeltBadge": "{code} ({n} spots · Add All)"
     },
     "ja": {
       "pageTitle": "瑞草区ウォーキングツアー · マイコース作成",
@@ -216,10 +235,10 @@
       "exploreHeading": "スポット検索",
       "showingCount": "{n}件表示中",
       "searchPlaceholder": "場所名・住所・洞名で検索 (例: 献仁陵、ソリプル、芸術の殿堂)",
-      "advancedFilters": "おすすめ散策路 · テーマ · 洞フィルター",
+      "advancedFilters": "詳細地域フィルター",
       "filterActiveBadge": "適用中 ({n})",
       "resetFilters": "フィルター初期化",
-      "coursesLabel": "瑞草文化ベルト · おすすめ散策路",
+      "coursesLabel": "解説士おすすめ · 散策コース追加",
       "themesLabel": "4大テーマ",
       "dongsLabel": "詳細エリア (洞)",
       "allDongs": "すべて",
@@ -273,7 +292,14 @@
       "closeDetail": "閉じる",
       "durMin": "{m}分",
       "durHour": "{h}時間",
-      "durHourMin": "{h}時間{m}分"
+      "durHourMin": "{h}時間{m}分",
+      "nearbyHeading": "📍 {title} 周辺のおすすめスポット（直線距離）",
+      "nearbyBtn": "周辺スポット",
+      "nearbyClose": "閉じる",
+      "nearbyDistM": "{m}m",
+      "nearbyDistKm": "{km}km",
+      "trailsHeading": "解説士おすすめ · エリア別散策コース",
+      "cultureBeltBadge": "{code}（{n}か所 · 一括追加）"
     },
     "zh": {
       "pageTitle": "瑞草区徒步导览 · 自由选线",
@@ -307,10 +333,10 @@
       "exploreHeading": "探索景点",
       "showingCount": "显示 {n} 处",
       "searchPlaceholder": "搜索景点名称、地址或洞名 (如: 献仁陵、艺术殿堂)",
-      "advancedFilters": "推荐路线 · 主题 · 分区筛选",
+      "advancedFilters": "按行政洞筛选",
       "filterActiveBadge": "已筛选 ({n})",
       "resetFilters": "重置筛选",
-      "coursesLabel": "瑞草文化带 · 推荐步行路线",
+      "coursesLabel": "讲解员推荐 · 一键加入路线",
       "themesLabel": "四大主题",
       "dongsLabel": "细分洞区",
       "allDongs": "全部",
@@ -364,199 +390,610 @@
       "closeDetail": "关闭",
       "durMin": "{m}分钟",
       "durHour": "{h}小时",
-      "durHourMin": "{h}小时{m}分钟"
+      "durHourMin": "{h}小时{m}分钟",
+      "nearbyHeading": "📍 {title} 附近推荐顺游地点（直线距离）",
+      "nearbyBtn": "查看附近",
+      "nearbyClose": "关闭",
+      "nearbyDistM": "{m}m",
+      "nearbyDistKm": "{km}km",
+      "trailsHeading": "讲解员推荐 · 分区步行路线",
+      "cultureBeltBadge": "{code}（{n}处 · 一键加入）"
     }
   },
   "zones": {
-    "전체": { "en": "All Zones", "ja": "全エリア", "zh": "全部片区" },
-    "서초·예술의전당권": { "en": "Seocho · Arts Center", "ja": "瑞草・芸術の殿堂", "zh": "瑞草·艺术殿堂区" },
-    "반포·잠원 한강권": { "en": "Banpo · Jamwon Han River", "ja": "盤浦・蚕院 漢江", "zh": "盘浦·蚕院汉江区" },
-    "방배·서리풀권": { "en": "Bangbae · Seoripul", "ja": "方背・ソリプル", "zh": "方背·瑞草山公园区" },
-    "양재·매헌권": { "en": "Yangjae · Maeheon", "ja": "良才・梅軒", "zh": "良才·梅轩区" },
-    "내곡·헌인릉권": { "en": "Naegok · Heonilleung", "ja": "内谷・献仁陵", "zh": "内谷·献仁陵区" },
-    "서초 기타": { "en": "Other Seocho", "ja": "その他瑞草", "zh": "瑞草其他" }
+    "전체": {
+      "en": "All Zones",
+      "ja": "全エリア",
+      "zh": "全部片区"
+    },
+    "서초·예술의전당권": {
+      "en": "Seocho · Arts Center",
+      "ja": "瑞草・芸術の殿堂",
+      "zh": "瑞草·艺术殿堂区"
+    },
+    "반포·잠원 한강권": {
+      "en": "Banpo · Jamwon Han River",
+      "ja": "盤浦・蚕院 漢江",
+      "zh": "盘浦·蚕院汉江区"
+    },
+    "방배·서리풀권": {
+      "en": "Bangbae · Seoripul",
+      "ja": "方背・ソリプル",
+      "zh": "方背·瑞草山公园区"
+    },
+    "양재·매헌권": {
+      "en": "Yangjae · Maeheon",
+      "ja": "良才・梅軒",
+      "zh": "良才·梅轩区"
+    },
+    "내곡·헌인릉권": {
+      "en": "Naegok · Heonilleung",
+      "ja": "内谷・献仁陵",
+      "zh": "内谷·献仁陵区"
+    },
+    "서초 기타": {
+      "en": "Other Seocho",
+      "ja": "その他瑞草",
+      "zh": "瑞草其他"
+    }
   },
   "dongs": {
-    "서초동": { "en": "Seocho-dong", "ja": "瑞草洞", "zh": "瑞草洞" },
-    "반포동": { "en": "Banpo-dong", "ja": "盤浦洞", "zh": "盘浦洞" },
-    "잠원동": { "en": "Jamwon-dong", "ja": "蚕院洞", "zh": "蚕院洞" },
-    "방배동": { "en": "Bangbae-dong", "ja": "方背洞", "zh": "方背洞" },
-    "양재동": { "en": "Yangjae-dong", "ja": "良才洞", "zh": "良才洞" },
-    "우면동": { "en": "Umyeon-dong", "ja": "牛眠洞", "zh": "牛眠洞" },
-    "내곡동": { "en": "Naegok-dong", "ja": "内谷洞", "zh": "内谷洞" },
-    "원지동": { "en": "Wonji-dong", "ja": "院址洞", "zh": "院址洞" },
-    "염곡동": { "en": "Yeomgok-dong", "ja": "廉谷洞", "zh": "廉谷洞" },
-    "신원동": { "en": "Sinwon-dong", "ja": "新院洞", "zh": "新院洞" }
+    "서초동": {
+      "en": "Seocho-dong",
+      "ja": "瑞草洞",
+      "zh": "瑞草洞"
+    },
+    "반포동": {
+      "en": "Banpo-dong",
+      "ja": "盤浦洞",
+      "zh": "盘浦洞"
+    },
+    "잠원동": {
+      "en": "Jamwon-dong",
+      "ja": "蚕院洞",
+      "zh": "蚕院洞"
+    },
+    "방배동": {
+      "en": "Bangbae-dong",
+      "ja": "方背洞",
+      "zh": "方背洞"
+    },
+    "양재동": {
+      "en": "Yangjae-dong",
+      "ja": "良才洞",
+      "zh": "良才洞"
+    },
+    "우면동": {
+      "en": "Umyeon-dong",
+      "ja": "牛眠洞",
+      "zh": "牛眠洞"
+    },
+    "내곡동": {
+      "en": "Naegok-dong",
+      "ja": "内谷洞",
+      "zh": "内谷洞"
+    },
+    "원지동": {
+      "en": "Wonji-dong",
+      "ja": "院址洞",
+      "zh": "院址洞"
+    },
+    "염곡동": {
+      "en": "Yeomgok-dong",
+      "ja": "廉谷洞",
+      "zh": "廉谷洞"
+    },
+    "신원동": {
+      "en": "Sinwon-dong",
+      "ja": "新院洞",
+      "zh": "新院洞"
+    }
   },
   "categories": {
-    "관광지": { "en": "Attraction", "ja": "観光地", "zh": "观光景点" },
-    "문화시설": { "en": "Culture", "ja": "文化施設", "zh": "文化设施" },
-    "레포츠": { "en": "Leisure", "ja": "レジャー", "zh": "休闲运动" },
-    "사적": { "en": "Historic Site", "ja": "史跡", "zh": "史迹" },
-    "쇼핑": { "en": "Shopping", "ja": "ショッピング", "zh": "购物" },
-    "시도기념물": { "en": "Monument", "ja": "市記念物", "zh": "市纪念物" },
-    "역사유적": { "en": "Heritage", "ja": "歴史遺跡", "zh": "历史遗迹" },
-    "향토유산": { "en": "Local Heritage", "ja": "郷土遺産", "zh": "乡土遗产" },
-    "자연유산": { "en": "Natural Heritage", "ja": "自然遺産", "zh": "自然遗产" },
-    "유형문화유산": { "en": "Tangible Heritage", "ja": "有形文化遺産", "zh": "有形文化遗产" }
+    "관광지": {
+      "en": "Attraction",
+      "ja": "観光地",
+      "zh": "观光景点"
+    },
+    "문화시설": {
+      "en": "Culture",
+      "ja": "文化施設",
+      "zh": "文化设施"
+    },
+    "레포츠": {
+      "en": "Leisure",
+      "ja": "レジャー",
+      "zh": "休闲运动"
+    },
+    "사적": {
+      "en": "Historic Site",
+      "ja": "史跡",
+      "zh": "史迹"
+    },
+    "쇼핑": {
+      "en": "Shopping",
+      "ja": "ショッピング",
+      "zh": "购物"
+    },
+    "시도기념물": {
+      "en": "Monument",
+      "ja": "市記念物",
+      "zh": "市纪念物"
+    },
+    "역사유적": {
+      "en": "Heritage",
+      "ja": "歴史遺跡",
+      "zh": "历史遗迹"
+    },
+    "향토유산": {
+      "en": "Local Heritage",
+      "ja": "郷土遺産",
+      "zh": "乡土遗产"
+    },
+    "자연유산": {
+      "en": "Natural Heritage",
+      "ja": "自然遺産",
+      "zh": "自然遗产"
+    },
+    "유형문화유산": {
+      "en": "Tangible Heritage",
+      "ja": "有形文化遺産",
+      "zh": "有形文化遗产"
+    }
   },
   "sources": {
-    "한국관광공사 TourAPI": { "en": "KTO TourAPI", "ja": "韓国観光公社 TourAPI", "zh": "韩国观光公社 TourAPI" },
-    "국가유산청": { "en": "Korea Heritage Service", "ja": "国家遺産庁", "zh": "韩国国家遗产厅" },
-    "국가유산청 · 서울시 기념물": { "en": "KHS · Seoul Monument", "ja": "国家遺産庁・市記念物", "zh": "国家遗产厅·首尔纪念物" },
-    "서초구 향토유산": { "en": "Seocho Local Heritage", "ja": "瑞草区 郷土遺産", "zh": "瑞草区乡土遗产" },
-    "서초구청 관광 안내": { "en": "Seocho Tourism Guide", "ja": "瑞草区庁 観光案内", "zh": "瑞草区观光指南" },
-    "서초 지역사 · 향토자료": { "en": "Seocho Local History", "ja": "瑞草 郷土資料", "zh": "瑞草地方史料" }
+    "한국관광공사 TourAPI": {
+      "en": "KTO TourAPI",
+      "ja": "韓国観光公社 TourAPI",
+      "zh": "韩国观光公社 TourAPI"
+    },
+    "국가유산청": {
+      "en": "Korea Heritage Service",
+      "ja": "国家遺産庁",
+      "zh": "韩国国家遗产厅"
+    },
+    "국가유산청 · 서울시 기념물": {
+      "en": "KHS · Seoul Monument",
+      "ja": "国家遺産庁・市記念物",
+      "zh": "国家遗产厅·首尔纪念物"
+    },
+    "서초구 향토유산": {
+      "en": "Seocho Local Heritage",
+      "ja": "瑞草区 郷土遺産",
+      "zh": "瑞草区乡土遗产"
+    },
+    "서초구청 관광 안내": {
+      "en": "Seocho Tourism Guide",
+      "ja": "瑞草区庁 観光案内",
+      "zh": "瑞草区观光指南"
+    },
+    "서초 지역사 · 향토자료": {
+      "en": "Seocho Local History",
+      "ja": "瑞草 郷土資料",
+      "zh": "瑞草地方史料"
+    }
   },
   "themes": {
-    "전체": { "en": "All Themes", "ja": "全テーマ", "zh": "全部主题" },
-    "history_story": { "en": "History & Stories", "ja": "歴史ストーリー", "zh": "历史故事型" },
-    "forest_walk": { "en": "Urban Forest Walk", "ja": "都会の森散策", "zh": "城市森林漫步" },
-    "rainy_indoor": { "en": "Rainy Day Indoor", "ja": "雨の日・屋内", "zh": "雨天室内路线" },
-    "night_date": { "en": "Night View & Date", "ja": "夜景・デート", "zh": "夜景约会型" }
+    "전체": {
+      "en": "All Themes",
+      "ja": "全テーマ",
+      "zh": "全部主题"
+    },
+    "history_story": {
+      "en": "History & Stories",
+      "ja": "歴史ストーリー",
+      "zh": "历史故事型"
+    },
+    "forest_walk": {
+      "en": "Urban Forest Walk",
+      "ja": "都会の森散策",
+      "zh": "城市森林漫步"
+    },
+    "rainy_indoor": {
+      "en": "Rainy Day Indoor",
+      "ja": "雨の日・屋内",
+      "zh": "雨天室内路线"
+    },
+    "night_date": {
+      "en": "Night View & Date",
+      "ja": "夜景・デート",
+      "zh": "夜景约会型"
+    }
   },
   "courses": {
     "seocho-culture-belt": {
-      "en": { "code": "Culture Belt", "title": "Seocho Culture Belt (Arts Center → Some Sevit)" },
-      "ja": { "code": "文化ベルト", "title": "瑞草文化ベルト (芸術の殿堂 → セビッソム)" },
-      "zh": { "code": "文化带", "title": "瑞草文化带 (艺术殿堂 → 三光岛)" }
+      "en": {
+        "code": "Culture Belt",
+        "title": "Seocho Culture Belt (Arts Center → Some Sevit)"
+      },
+      "ja": {
+        "code": "文化ベルト",
+        "title": "瑞草文化ベルト (芸術の殿堂 → セビッソム)"
+      },
+      "zh": {
+        "code": "文化带",
+        "title": "瑞草文化带 (艺术殿堂 → 三光岛)"
+      }
     },
     "seocho-course-1": {
-      "en": { "code": "City Walk", "title": "Gangnam · Seocho Urban Walk (Samsung Town · Underground Mall)" },
-      "ja": { "code": "都心散策", "title": "江南・瑞草 都心散策路 (サムスンタウン・地下街)" },
-      "zh": { "code": "都市漫步", "title": "江南·瑞草 都市漫步路线 (三星城 · 地下购物中心)" }
+      "en": {
+        "code": "City Walk",
+        "title": "Gangnam · Seocho Urban Walk (Samsung Town · Underground Mall)"
+      },
+      "ja": {
+        "code": "都心散策",
+        "title": "江南・瑞草 都心散策路 (サムスンタウン・地下街)"
+      },
+      "zh": {
+        "code": "都市漫步",
+        "title": "江南·瑞草 都市漫步路线 (三星城 · 地下购物中心)"
+      }
     },
     "seocho-course-2": {
-      "en": { "code": "Bangbae Walk", "title": "Bangbae Alley & Heritage Walk (Cafe St · Saigil · Cheonggwonsa)" },
-      "ja": { "code": "方背散策", "title": "方背路地・歴史散策路 (カフェ通り・サイギル・清権祠)" },
-      "zh": { "code": "方背漫步", "title": "方背街巷·历史路线 (咖啡街 · 42街 · 清权祠)" }
+      "en": {
+        "code": "Bangbae Walk",
+        "title": "Bangbae Alley & Heritage Walk (Cafe St · Saigil · Cheonggwonsa)"
+      },
+      "ja": {
+        "code": "方背散策",
+        "title": "方背路地・歴史散策路 (カフェ通り・サイギル・清権祠)"
+      },
+      "zh": {
+        "code": "方背漫步",
+        "title": "方背街巷·历史路线 (咖啡街 · 42街 · 清权祠)"
+      }
     },
     "seocho-course-3": {
-      "en": { "code": "Yangjae Walk", "title": "Yangjae · Maeheon Forest Walk (Yangjaecheon · Citizens' Forest)" },
-      "ja": { "code": "良才の森", "title": "良才・梅軒 森の散策路 (良才川・市民の森・記念館)" },
-      "zh": { "code": "良才林道", "title": "良才·梅轩 森林漫步路线 (良才川 · 市民之林 · 纪念馆)" }
+      "en": {
+        "code": "Yangjae Walk",
+        "title": "Yangjae · Maeheon Forest Walk (Yangjaecheon · Citizens' Forest)"
+      },
+      "ja": {
+        "code": "良才の森",
+        "title": "良才・梅軒 森の散策路 (良才川・市民の森・記念館)"
+      },
+      "zh": {
+        "code": "良才林道",
+        "title": "良才·梅轩 森林漫步路线 (良才川 · 市民之林 · 纪念馆)"
+      }
     }
   },
   "places": {
     "seoul-arts-center": {
-      "en": { "title": "Seoul Arts Center", "summary": "Korea's premier arts complex with Concert Hall, Opera House, and Hangaram Art Museum." },
-      "ja": { "title": "芸術の殿堂", "summary": "音楽堂・オペラハウス・ハンガラム美術館が集まる韓国を代表する複合文化芸術空間。" },
-      "zh": { "title": "首尔艺术殿堂", "summary": "汇聚音乐厅、歌剧院与汉伽蓝美术馆的韩国代表性综合文化艺术中心。" }
+      "en": {
+        "title": "Seoul Arts Center",
+        "summary": "Korea's premier arts complex with Concert Hall, Opera House, and Hangaram Art Museum."
+      },
+      "ja": {
+        "title": "芸術の殿堂",
+        "summary": "音楽堂・オペラハウス・ハンガラム美術館が集まる韓国を代表する複合文化芸術空間。"
+      },
+      "zh": {
+        "title": "首尔艺术殿堂",
+        "summary": "汇聚音乐厅、歌剧院与汉伽蓝美术馆的韩国代表性综合文化艺术中心。"
+      }
     },
     "seocho-instrument-street": {
-      "en": { "title": "Seocho Instrument Street", "summary": "Korea's signature classical instrument workshops and music district opposite Seoul Arts Center." },
-      "ja": { "title": "瑞草楽器通り", "summary": "芸術の殿堂向かいにクラシック楽器工房や練習室が集まる音楽特化通り。" },
-      "zh": { "title": "瑞草乐器街", "summary": "位于艺术殿堂对面，汇聚古典乐器工坊与排练室的特色音乐文化街。" }
+      "en": {
+        "title": "Seocho Instrument Street",
+        "summary": "Korea's signature classical instrument workshops and music district opposite Seoul Arts Center."
+      },
+      "ja": {
+        "title": "瑞草楽器通り",
+        "summary": "芸術の殿堂向かいにクラシック楽器工房や練習室が集まる音楽特化通り。"
+      },
+      "zh": {
+        "title": "瑞草乐器街",
+        "summary": "位于艺术殿堂对面，汇聚古典乐器工坊与排练室的特色音乐文化街。"
+      }
     },
     "national-gugak-center": {
-      "en": { "title": "National Gugak Center", "summary": "National institution dedicated to traditional Korean music performances and the Gugak Museum." },
-      "ja": { "title": "国立国楽院", "summary": "韓国伝統音楽の公演と国楽博物館の展示を一緒に楽しめる国家代表伝統芸術機関。" },
-      "zh": { "title": "国立国乐院", "summary": "传承韩国传统音乐演出并设有国乐博物馆的国家级传统艺术机构。" }
+      "en": {
+        "title": "National Gugak Center",
+        "summary": "National institution dedicated to traditional Korean music performances and the Gugak Museum."
+      },
+      "ja": {
+        "title": "国立国楽院",
+        "summary": "韓国伝統音楽の公演と国楽博物館の展示を一緒に楽しめる国家代表伝統芸術機関。"
+      },
+      "zh": {
+        "title": "国立国乐院",
+        "summary": "传承韩国传统音乐演出并设有国乐博物馆的国家级传统艺术机构。"
+      }
     },
     "seocho-samsung-town": {
-      "en": { "title": "Seocho Samsung Town", "summary": "Modern high-rise business landmark and open public plaza near Gangnam Station." },
-      "ja": { "title": "瑞草サムスンタウン", "summary": "江南駅瑞草エリアの近代的スカイラインと開放広場が調和するビジネスランドマーク。" },
-      "zh": { "title": "瑞草三星城", "summary": "江南站瑞草一侧高楼林立、兼具开放广场的现代商务地标。" }
+      "en": {
+        "title": "Seocho Samsung Town",
+        "summary": "Modern high-rise business landmark and open public plaza near Gangnam Station."
+      },
+      "ja": {
+        "title": "瑞草サムスンタウン",
+        "summary": "江南駅瑞草エリアの近代的スカイラインと開放広場が調和するビジネスランドマーク。"
+      },
+      "zh": {
+        "title": "瑞草三星城",
+        "summary": "江南站瑞草一侧高楼林立、兼具开放广场的现代商务地标。"
+      }
     },
     "gangnam-underground-shopping": {
-      "en": { "title": "Gangnam Underground Shopping Center", "summary": "Weather-proof indoor shopping corridor directly connected to Gangnam Station." },
-      "ja": { "title": "江南駅地下ショッピングセンター", "summary": "雨の日でも快適に歩ける江南駅直結の大規模地下ショッピングアーケード。" },
-      "zh": { "title": "江南站地下购物中心", "summary": "直连江南站、雨雪天气也能舒适逛街的室内地下商业长廊。" }
+      "en": {
+        "title": "Gangnam Underground Shopping Center",
+        "summary": "Weather-proof indoor shopping corridor directly connected to Gangnam Station."
+      },
+      "ja": {
+        "title": "江南駅地下ショッピングセンター",
+        "summary": "雨の日でも快適に歩ける江南駅直結の大規模地下ショッピングアーケード。"
+      },
+      "zh": {
+        "title": "江南站地下购物中心",
+        "summary": "直连江南站、雨雪天气也能舒适逛街的室内地下商业长廊。"
+      }
     },
     "seocho-cheonnyeonhyang": {
-      "en": { "title": "Seocho Cheonnyeonhyang Juniper", "summary": "Seocho Local Heritage No. 1 (Jan 2026) and Seoul Protected Tree (Seo 22-3) at Seocho Station." },
-      "ja": { "title": "瑞草駅 千年香 (ビャクシン保護樹)", "summary": "瑞草区郷土遺産第1号(2026年1月指定)・ソウル市保護樹(瑞22-3)の古木。" },
-      "zh": { "title": "瑞草站 千年香古桧", "summary": "瑞草区乡土遗产第1号(2026年1月指定)及首尔市保护树(瑞22-3)古桧木。" }
+      "en": {
+        "title": "Seocho Cheonnyeonhyang Juniper",
+        "summary": "Seocho Local Heritage No. 1 (Jan 2026) and Seoul Protected Tree (Seo 22-3) at Seocho Station."
+      },
+      "ja": {
+        "title": "瑞草駅 千年香 (ビャクシン保護樹)",
+        "summary": "瑞草区郷土遺産第1号(2026年1月指定)・ソウル市保護樹(瑞22-3)の古木。"
+      },
+      "zh": {
+        "title": "瑞草站 千年香古桧",
+        "summary": "瑞草区乡土遗产第1号(2026年1月指定)及首尔市保护树(瑞22-3)古桧木。"
+      }
     },
     "national-library-of-korea": {
-      "en": { "title": "National Library of Korea (Book Street)", "summary": "Korea's national library anchoring Seocho's 510m Book Street along Banpo-daero." },
-      "ja": { "title": "国立中央図書館 (瑞草本のある通り)", "summary": "瑞草文化ベルト第4区間「本のある通り」の中心となる韓国の国家代表図書館。" },
-      "zh": { "title": "国立中央图书馆 (瑞草书香街)", "summary": "位于瑞草文化带“书香街”核心地段的韩国国家代表图书馆。" }
+      "en": {
+        "title": "National Library of Korea (Book Street)",
+        "summary": "Korea's national library anchoring Seocho's 510m Book Street along Banpo-daero."
+      },
+      "ja": {
+        "title": "国立中央図書館 (瑞草本のある通り)",
+        "summary": "瑞草文化ベルト第4区間「本のある通り」の中心となる韓国の国家代表図書館。"
+      },
+      "zh": {
+        "title": "国立中央图书馆 (瑞草书香街)",
+        "summary": "位于瑞草文化带“书香街”核心地段的韩国国家代表图书馆。"
+      }
     },
     "some-sevit": {
-      "en": { "title": "Some Sevit (Floating Islands)", "summary": "Three iconic floating cultural islands on the Han River at Banpo Hangang Park." },
-      "ja": { "title": "セビッソム (三光島)", "summary": "盤浦漢江公園の水辺に浮かぶ3つの人工島からなる複合文化・夜景スポット。" },
-      "zh": { "title": "三光岛 (Some Sevit)", "summary": "盘浦汉江公园江面上由三座人工浮岛组成的综合文化与夜景地标。" }
+      "en": {
+        "title": "Some Sevit (Floating Islands)",
+        "summary": "Three iconic floating cultural islands on the Han River at Banpo Hangang Park."
+      },
+      "ja": {
+        "title": "セビッソム (三光島)",
+        "summary": "盤浦漢江公園の水辺に浮かぶ3つの人工島からなる複合文化・夜景スポット。"
+      },
+      "zh": {
+        "title": "三光岛 (Some Sevit)",
+        "summary": "盘浦汉江公园江面上由三座人工浮岛组成的综合文化与夜景地标。"
+      }
     },
     "banpo-rainbow-fountain": {
-      "en": { "title": "Banpo Bridge Moonlight Rainbow Fountain", "summary": "Iconic musical bridge fountain illuminating the Han River beside Some Sevit." },
-      "ja": { "title": "盤浦大橋 月光レインボー噴水", "summary": "音楽と照明に合わせて漢江へ水を放つ盤浦大橋の名物噴水。" },
-      "zh": { "title": "盘浦大桥月光彩虹喷泉", "summary": "伴随音乐与灯光在汉江上绽放的盘浦大桥标志性夜景喷泉。" }
+      "en": {
+        "title": "Banpo Bridge Moonlight Rainbow Fountain",
+        "summary": "Iconic musical bridge fountain illuminating the Han River beside Some Sevit."
+      },
+      "ja": {
+        "title": "盤浦大橋 月光レインボー噴水",
+        "summary": "音楽と照明に合わせて漢江へ水を放つ盤浦大橋の名物噴水。"
+      },
+      "zh": {
+        "title": "盘浦大桥月光彩虹喷泉",
+        "summary": "伴随音乐与灯光在汉江上绽放的盘浦大桥标志性夜景喷泉。"
+      }
     },
     "seorae-village": {
-      "en": { "title": "Seorae Village", "summary": "Seoul's French-Korean neighborhood known for artisan bakeries, cafes, and quiet lanes." },
-      "ja": { "title": "ソレマウル (フランス人村)", "summary": "ベーカリーやカフェが並ぶ異国情緒あふれる盤浦洞の散策エリア。" },
-      "zh": { "title": "西来村 (法国村)", "summary": "以法式烘焙坊、咖啡馆与静谧街巷闻名的盘浦洞异国风情街区。" }
+      "en": {
+        "title": "Seorae Village",
+        "summary": "Seoul's French-Korean neighborhood known for artisan bakeries, cafes, and quiet lanes."
+      },
+      "ja": {
+        "title": "ソレマウル (フランス人村)",
+        "summary": "ベーカリーやカフェが並ぶ異国情緒あふれる盤浦洞の散策エリア。"
+      },
+      "zh": {
+        "title": "西来村 (法国村)",
+        "summary": "以法式烘焙坊、咖啡馆与静谧街巷闻名的盘浦洞异国风情街区。"
+      }
     },
     "banpo-gotomall": {
-      "en": { "title": "Banpo GOTOMALL", "summary": "Major underground shopping arcade at Express Bus Terminal Station linking to the Han River." },
-      "ja": { "title": "盤浦 GOTOMALL (高速ターミナル地下街)", "summary": "高速ターミナル駅地下に広がるソウル屈指の大型地下ショッピングモール。" },
-      "zh": { "title": "盘浦 GOTOMALL (高速巴士客运站地下街)", "summary": "位于高速巴士客运站地下的大型室内购物长廊，直通汉江公园。" }
+      "en": {
+        "title": "Banpo GOTOMALL",
+        "summary": "Major underground shopping arcade at Express Bus Terminal Station linking to the Han River."
+      },
+      "ja": {
+        "title": "盤浦 GOTOMALL (高速ターミナル地下街)",
+        "summary": "高速ターミナル駅地下に広がるソウル屈指の大型地下ショッピングモール。"
+      },
+      "zh": {
+        "title": "盘浦 GOTOMALL (高速巴士客运站地下街)",
+        "summary": "位于高速巴士客运站地下的大型室内购物长廊，直通汉江公园。"
+      }
     },
     "montmartre-park": {
-      "en": { "title": "Montmartre Park", "summary": "Gentle hilltop lawn park linking Seorae Village and Seoripul Park via Nue Bridge." },
-      "ja": { "title": "モンマルトル公園", "summary": "ソレマウルとヌエ橋でつながる緑豊かな丘の都市公園。" },
-      "zh": { "title": "蒙马特公园", "summary": "经由蚕桥连接西来村与瑞草山公园的缓坡草坪公园。" }
+      "en": {
+        "title": "Montmartre Park",
+        "summary": "Gentle hilltop lawn park linking Seorae Village and Seoripul Park via Nue Bridge."
+      },
+      "ja": {
+        "title": "モンマルトル公園",
+        "summary": "ソレマウルとヌエ橋でつながる緑豊かな丘の都市公園。"
+      },
+      "zh": {
+        "title": "蒙马特公园",
+        "summary": "经由蚕桥连接西来村与瑞草山公园的缓坡草坪公园。"
+      }
     },
     "jamwon-hangang-park": {
-      "en": { "title": "Jamwon Hangang Park", "summary": "Scenic riverside walking and cycling park stretching along the southern Han River." },
-      "ja": { "title": "蚕院漢江公園", "summary": "漢南大橋と東湖大橋の間の南岸に続く開放的な水辺公園。" },
-      "zh": { "title": "蚕院汉江公园", "summary": "沿汉江南岸绵延展开的开阔江滨步道与休闲公园。" }
+      "en": {
+        "title": "Jamwon Hangang Park",
+        "summary": "Scenic riverside walking and cycling park stretching along the southern Han River."
+      },
+      "ja": {
+        "title": "蚕院漢江公園",
+        "summary": "漢南大橋と東湖大橋の間の南岸に続く開放的な水辺公園。"
+      },
+      "zh": {
+        "title": "蚕院汉江公园",
+        "summary": "沿汉江南岸绵延展开的开阔江滨步道与休闲公园。"
+      }
     },
     "bangbae-cafe-street": {
-      "en": { "title": "Bangbae Cafe Street", "summary": "Calm tree-lined neighborhood street filled with classic cafes and restaurants." },
-      "ja": { "title": "方背洞カフェ通り", "summary": "落ち着いた並木道に老舗カフェやレストランが並ぶ方背洞の名所。" },
-      "zh": { "title": "方背洞咖啡街", "summary": "绿树成荫、聚集众多老字号咖啡馆与餐厅的静谧街区。" }
+      "en": {
+        "title": "Bangbae Cafe Street",
+        "summary": "Calm tree-lined neighborhood street filled with classic cafes and restaurants."
+      },
+      "ja": {
+        "title": "方背洞カフェ通り",
+        "summary": "落ち着いた並木道に老舗カフェやレストランが並ぶ方背洞の名所。"
+      },
+      "zh": {
+        "title": "方背洞咖啡街",
+        "summary": "绿树成荫、聚集众多老字号咖啡馆与餐厅的静谧街区。"
+      }
     },
     "bangbae-saigil": {
-      "en": { "title": "Bangbae Saigil (42-gil)", "summary": "Quiet residential art alley lined with craft workshops, small galleries, and boutiques." },
-      "ja": { "title": "方背サイギル (方背42ギル)", "summary": "住宅街の路地に工房や小さなギャラリーが集まる文化芸術通り。" },
-      "zh": { "title": "方背42街 (方背Saigil)", "summary": "藏身住宅巷弄中的手作工坊、小画廊与独立买手店艺术街。" }
+      "en": {
+        "title": "Bangbae Saigil (42-gil)",
+        "summary": "Quiet residential art alley lined with craft workshops, small galleries, and boutiques."
+      },
+      "ja": {
+        "title": "方背サイギル (方背42ギル)",
+        "summary": "住宅街の路地に工房や小さなギャラリーが集まる文化芸術通り。"
+      },
+      "zh": {
+        "title": "方背42街 (方背Saigil)",
+        "summary": "藏身住宅巷弄中的手作工坊、小画廊与独立买手店艺术街。"
+      }
     },
     "cheonggwonsa": {
-      "en": { "title": "Tomb of Prince Hyoryeong (Cheonggwonsa)", "summary": "Historic shrine and royal tomb of Prince Hyoryeong, elder brother of King Sejong." },
-      "ja": { "title": "孝寧大君墓域 (清権祠)", "summary": "世宗大王の兄・孝寧大君の祠堂と墓域が都心に残る貴重な歴史遺跡。" },
-      "zh": { "title": "孝宁大君墓园 (清权祠)", "summary": "朝鲜世宗大王之兄孝宁大君的祠堂与墓园，闹中取静的历史遗迹。" }
+      "en": {
+        "title": "Tomb of Prince Hyoryeong (Cheonggwonsa)",
+        "summary": "Historic shrine and royal tomb of Prince Hyoryeong, elder brother of King Sejong."
+      },
+      "ja": {
+        "title": "孝寧大君墓域 (清権祠)",
+        "summary": "世宗大王の兄・孝寧大君の祠堂と墓域が都心に残る貴重な歴史遺跡。"
+      },
+      "zh": {
+        "title": "孝宁大君墓园 (清权祠)",
+        "summary": "朝鲜世宗大王之兄孝宁大君的祠堂与墓园，闹中取静的历史遗迹。"
+      }
     },
     "seoripul-park": {
-      "en": { "title": "Seoripul Park", "summary": "Lush urban forest trail and Seoripul Bridge connecting Bangbae, Seocho, and Banpo." },
-      "ja": { "title": "ソリプル公園", "summary": "方背・瑞草・盤浦を結ぶ緑豊かな都会の森の散策路。" },
-      "zh": { "title": "瑞草山公园 (Seoripul Park)", "summary": "连接方背、瑞草与盘浦的郁郁葱葱的城市森林步道。" }
+      "en": {
+        "title": "Seoripul Park",
+        "summary": "Lush urban forest trail and Seoripul Bridge connecting Bangbae, Seocho, and Banpo."
+      },
+      "ja": {
+        "title": "ソリプル公園",
+        "summary": "方背・瑞草・盤浦を結ぶ緑豊かな都会の森の散策路。"
+      },
+      "zh": {
+        "title": "瑞草山公园 (Seoripul Park)",
+        "summary": "连接方背、瑞草与盘浦的郁郁葱葱的城市森林步道。"
+      }
     },
     "maeheon-citizens-forest": {
-      "en": { "title": "Maeheon Citizens' Forest", "summary": "Iconic metasequoia forest park in Yangjae connecting directly to Yangjaecheon Stream." },
-      "ja": { "title": "梅軒市民の森 (良才市民の森)", "summary": "メタセコイア並木と良才川が続く瑞草を代表する都会の森。" },
-      "zh": { "title": "梅轩市民之林 (良才市民之林)", "summary": "水杉林荫道与良才川相连的瑞草代表性城市森林公园。" }
+      "en": {
+        "title": "Maeheon Citizens' Forest",
+        "summary": "Iconic metasequoia forest park in Yangjae connecting directly to Yangjaecheon Stream."
+      },
+      "ja": {
+        "title": "梅軒市民の森 (良才市民の森)",
+        "summary": "メタセコイア並木と良才川が続く瑞草を代表する都会の森。"
+      },
+      "zh": {
+        "title": "梅轩市民之林 (良才市民之林)",
+        "summary": "水杉林荫道与良才川相连的瑞草代表性城市森林公园。"
+      }
     },
     "yun-bong-gil-memorial": {
-      "en": { "title": "Maeheon Yun Bong-gil Memorial Hall", "summary": "Indoor museum honoring independence activist Yun Bong-gil inside Citizens' Forest." },
-      "ja": { "title": "梅軒尹奉吉義士記念館", "summary": "独立運動家・尹奉吉義士の生涯と遺品を展示する記念館。" },
-      "zh": { "title": "梅轩尹奉吉义士纪念馆", "summary": "位于市民之林内、展示独立运动家尹奉吉生平与遗物的室内纪念馆。" }
+      "en": {
+        "title": "Maeheon Yun Bong-gil Memorial Hall",
+        "summary": "Indoor museum honoring independence activist Yun Bong-gil inside Citizens' Forest."
+      },
+      "ja": {
+        "title": "梅軒尹奉吉義士記念館",
+        "summary": "独立運動家・尹奉吉義士の生涯と遺品を展示する記念館。"
+      },
+      "zh": {
+        "title": "梅轩尹奉吉义士纪念馆",
+        "summary": "位于市民之林内、展示独立运动家尹奉吉生平与遗物的室内纪念馆。"
+      }
     },
     "yangjaecheon-lovers-street": {
-      "en": { "title": "Yangjaecheon Lovers Street", "summary": "Cherry-blossom embankment promenade and riverside cafe street in Yangjae." },
-      "ja": { "title": "良才川 恋人の通り", "summary": "桜並木とカフェ通りが良才川沿いに続く人気の水辺散策路。" },
-      "zh": { "title": "良才川恋人街", "summary": "沿良才川堤岸延展的樱花林荫道与河畔咖啡街。" }
+      "en": {
+        "title": "Yangjaecheon Lovers Street",
+        "summary": "Cherry-blossom embankment promenade and riverside cafe street in Yangjae."
+      },
+      "ja": {
+        "title": "良才川 恋人の通り",
+        "summary": "桜並木とカフェ通りが良才川沿いに続く人気の水辺散策路。"
+      },
+      "zh": {
+        "title": "良才川恋人街",
+        "summary": "沿良才川堤岸延展的樱花林荫道与河畔咖啡街。"
+      }
     },
     "maljukgeori-yangjae-station": {
-      "en": { "title": "Maljukgeori (Historic Yangjae Post Station)", "summary": "Historic Joseon-era post station marker near Yangjae Station Exit 7." },
-      "ja": { "title": "マルジュッコリ (良才駅跡)", "summary": "朝鮮時代の交通要衝・良才駅跡と標石が残る歴史スポット。" },
-      "zh": { "title": "马粥街 (良才驿旧址)", "summary": "朝鲜时代三南大路交通要冲良才驿旧址及历史碑石所在地。" }
+      "en": {
+        "title": "Maljukgeori (Historic Yangjae Post Station)",
+        "summary": "Historic Joseon-era post station marker near Yangjae Station Exit 7."
+      },
+      "ja": {
+        "title": "マルジュッコリ (良才駅跡)",
+        "summary": "朝鮮時代の交通要衝・良才駅跡と標石が残る歴史スポット。"
+      },
+      "zh": {
+        "title": "马粥街 (良才驿旧址)",
+        "summary": "朝鲜时代三南大路交通要冲良才驿旧址及历史碑石所在地。"
+      }
     },
     "wolsan-daegun-taesil": {
-      "en": { "title": "Placenta Chamber of Prince Wolsan", "summary": "Seoul Monument No. 30 (1462) on Mt. Taebong summit in Umyeon-dong." },
-      "ja": { "title": "月山大君 李婷 胎室", "summary": "ソウル市記念物第30号(1462年立石)、牛眠洞・胎峰山山頂の王室胎室遺跡。" },
-      "zh": { "title": "月山大君李婷胎室", "summary": "首尔市纪念物第30号(1462年立石)，位于牛眠洞胎峰山顶的王室遗迹。" }
+      "en": {
+        "title": "Placenta Chamber of Prince Wolsan",
+        "summary": "Seoul Monument No. 30 (1462) on Mt. Taebong summit in Umyeon-dong."
+      },
+      "ja": {
+        "title": "月山大君 李婷 胎室",
+        "summary": "ソウル市記念物第30号(1462年立石)、牛眠洞・胎峰山山頂の王室胎室遺跡。"
+      },
+      "zh": {
+        "title": "月山大君李婷胎室",
+        "summary": "首尔市纪念物第30号(1462年立石)，位于牛眠洞胎峰山顶的王室遗迹。"
+      }
     },
     "heonilleung": {
-      "en": { "title": "Heonilleung Royal Tombs (UNESCO)", "summary": "UNESCO World Heritage Joseon royal tombs of King Taejong and King Sunjo in Naegok-dong." },
-      "ja": { "title": "ソウル献陵と仁陵 (献仁陵)", "summary": "朝鮮太宗と純祖の王陵が並ぶユネスコ世界遺産の森の散策地。" },
-      "zh": { "title": "首尔献陵与仁陵 (献仁陵)", "summary": "安葬朝鲜太宗与纯祖的联合国教科文组织世界遗产王陵。" }
+      "en": {
+        "title": "Heonilleung Royal Tombs (UNESCO)",
+        "summary": "UNESCO World Heritage Joseon royal tombs of King Taejong and King Sunjo in Naegok-dong."
+      },
+      "ja": {
+        "title": "ソウル献陵と仁陵 (献仁陵)",
+        "summary": "朝鮮太宗と純祖の王陵が並ぶユネスコ世界遺産の森の散策地。"
+      },
+      "zh": {
+        "title": "首尔献陵与仁陵 (献仁陵)",
+        "summary": "安葬朝鲜太宗与纯祖的联合国教科文组织世界遗产王陵。"
+      }
     },
     "cheonggyesan-wonteogol": {
-      "en": { "title": "Mt. Cheonggyesan Wonteogol Trailhead", "summary": "Popular forest trailhead in Wonji-dong featuring the historic 275-year-old oak tree." },
-      "ja": { "title": "清渓山 ウォントゴル入口", "summary": "院址洞の保護樹(樹齢約275年のアベマキ)の記録が残る清渓山の森の入口。" },
-      "zh": { "title": "清溪山院址谷入口", "summary": "位于院址洞、留有约275年古栓皮栎保护树记录的清溪山森林步道入口。" }
+      "en": {
+        "title": "Mt. Cheonggyesan Wonteogol Trailhead",
+        "summary": "Popular forest trailhead in Wonji-dong featuring the historic 275-year-old oak tree."
+      },
+      "ja": {
+        "title": "清渓山 ウォントゴル入口",
+        "summary": "院址洞の保護樹(樹齢約275年のアベマキ)の記録が残る清渓山の森の入口。"
+      },
+      "zh": {
+        "title": "清溪山院址谷入口",
+        "summary": "位于院址洞、留有约275年古栓皮栎保护树记录的清溪山森林步道入口。"
+      }
     }
   }
 }

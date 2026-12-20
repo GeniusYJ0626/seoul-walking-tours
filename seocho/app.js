@@ -138,6 +138,8 @@
     searchQuery: "",
     visitDate: getTodayDateString(),
     startTime: "10:00",
+    nearbyAnchorId: null,
+    nearbyDismissedQuery: null,
     meta: null,
   };
 
@@ -169,6 +171,10 @@
     metricDistance: document.getElementById("metric-distance"),
     searchInput: document.getElementById("search-input"),
     btnClearSearch: document.getElementById("btn-clear-search"),
+    nearbySection: document.getElementById("nearby-section"),
+    nearbyHeading: document.getElementById("nearby-heading"),
+    nearbyList: document.getElementById("nearby-list"),
+    btnCloseNearby: document.getElementById("btn-close-nearby"),
     coursePresets: document.getElementById("course-presets"),
     zoneTabs: document.getElementById("zone-tabs"),
     themeChips: document.getElementById("theme-chips"),
@@ -1250,7 +1256,13 @@
       return;
     }
 
-    for (const course of state.courses) {
+    const featuredCourses = state.courses.filter(
+      (c) => c.courseId === "seocho-culture-belt"
+    );
+    const targetCourses =
+      featuredCourses.length > 0 ? featuredCourses : state.courses.slice(0, 1);
+
+    for (const course of targetCourses) {
       const isActive = state.activeCourseId === course.courseId;
       const btn = document.createElement("button");
       btn.type = "button";
@@ -1259,9 +1271,13 @@
       btn.title = course.description || course.title;
 
       const courseText = tCourse(course);
+      const stopCount = (course.stops || []).length;
       const codeEl = document.createElement("span");
       codeEl.className = "course-chip-code";
-      codeEl.textContent = courseText.code;
+      codeEl.textContent = t("cultureBeltBadge", {
+        code: courseText.code,
+        n: stopCount,
+      });
 
       const titleEl = document.createElement("span");
       titleEl.className = "course-chip-title";
@@ -1607,6 +1623,7 @@
   }
 
   function renderZoneTabs() {
+    if (!dom.zoneTabs) return;
     dom.zoneTabs.innerHTML = "";
     const zones = getAvailableZones();
 
@@ -1686,6 +1703,7 @@
   }
 
   function renderDongChips() {
+    if (!dom.dongChips) return;
     dom.dongChips.innerHTML = "";
     const dongs = getAvailableDongsForZone(state.activeZone);
 
@@ -1779,8 +1797,126 @@
     }
   }
 
+  function formatNearbyDistance(meters) {
+    if (meters < 1000) {
+      return t("nearbyDistM", { m: Math.max(10, Math.round(meters / 10) * 10) });
+    }
+    return t("nearbyDistKm", { km: (meters / 1000).toFixed(1) });
+  }
+
+  function getNearbyPlaces(anchorPlace, limit = 6) {
+    if (!anchorPlace || !hasValidCoords(anchorPlace)) return [];
+    return state.places
+      .filter((p) => p.stopId !== anchorPlace.stopId && hasValidCoords(p))
+      .map((p) => ({ place: p, meters: haversineMeters(anchorPlace, p) }))
+      .sort((a, b) => a.meters - b.meters)
+      .slice(0, limit);
+  }
+
+  function renderNearbySection(filteredPlaces) {
+    if (!dom.nearbySection || !dom.nearbyList || !dom.nearbyHeading) return;
+    let anchor = null;
+    if (state.nearbyAnchorId) {
+      anchor = state.places.find((p) => p.stopId === state.nearbyAnchorId) || null;
+    } else {
+      const q = state.searchQuery.trim();
+      if (
+        q.length > 0 &&
+        state.nearbyDismissedQuery !== q &&
+        Array.isArray(filteredPlaces) &&
+        filteredPlaces.length > 0
+      ) {
+        const qLower = q.toLowerCase();
+        const validFiltered = filteredPlaces.filter((p) => hasValidCoords(p));
+        anchor =
+          validFiltered.find((p) => (p.title || "").toLowerCase() === qLower) ||
+          validFiltered.find((p) => (p.title || "").toLowerCase().includes(qLower)) ||
+          validFiltered[0] ||
+          null;
+      }
+    }
+
+    if (!anchor || !hasValidCoords(anchor)) {
+      dom.nearbySection.hidden = true;
+      dom.nearbyList.innerHTML = "";
+      return;
+    }
+
+    const nearbyItems = getNearbyPlaces(anchor, 6);
+    if (nearbyItems.length === 0) {
+      dom.nearbySection.hidden = true;
+      dom.nearbyList.innerHTML = "";
+      return;
+    }
+
+    dom.nearbyHeading.textContent = t("nearbyHeading", { title: tPlaceTitle(anchor) });
+    dom.nearbyList.innerHTML = "";
+
+    const selectedOrderMap = new Map(
+      state.selectedIds.map((id, idx) => [id, idx + 1])
+    );
+
+    for (const { place, meters } of nearbyItems) {
+      const order = selectedOrderMap.get(place.stopId);
+      const isSelected = typeof order === "number";
+
+      const item = document.createElement("div");
+      item.className = `nearby-item${isSelected ? " is-selected" : ""}`;
+
+      const top = document.createElement("div");
+      top.className = "nearby-item-top";
+
+      const title = document.createElement("span");
+      title.className = "nearby-item-title";
+      title.textContent = tPlaceTitle(place);
+
+      const distBadge = document.createElement("span");
+      distBadge.className = "nearby-dist-badge";
+      distBadge.textContent = formatNearbyDistance(meters);
+
+      top.append(title, distBadge);
+
+      const meta = document.createElement("div");
+      meta.className = "nearby-item-meta";
+      meta.textContent = `${tZone(place.zone || "")} · ${tDong(place.dong || "")}`;
+
+      const actions = document.createElement("div");
+      actions.className = "nearby-item-actions";
+
+      const pickLabel = document.createElement("label");
+      pickLabel.className = "visited-toggle";
+
+      const pickInput = document.createElement("input");
+      pickInput.type = "checkbox";
+      pickInput.checked = isSelected;
+      pickInput.setAttribute("aria-label", `${place.title} 내 동선에 담기`);
+      pickInput.addEventListener("change", () => {
+        toggleSelectPlace(place.stopId);
+      });
+
+      const pickText = document.createElement("span");
+      pickText.textContent = isSelected
+        ? t("inRoute", { n: order })
+        : t("addToRoute");
+      pickLabel.append(pickInput, pickText);
+
+      const detailBtn = document.createElement("button");
+      detailBtn.type = "button";
+      detailBtn.className = "link-btn";
+      detailBtn.textContent = t("viewDetail");
+      detailBtn.addEventListener("click", () => openDetailModal(place));
+
+      actions.append(pickLabel, detailBtn);
+      item.append(top, meta, actions);
+      dom.nearbyList.appendChild(item);
+    }
+
+    dom.nearbySection.hidden = false;
+  }
+
   function renderPlacesList() {
     const filtered = getFilteredPlaces();
+    renderNearbySection(filtered);
     if (dom.mobileTabCount) {
       dom.mobileTabCount.textContent = `(${filtered.length})`;
     }
@@ -1922,6 +2058,20 @@
       actions.appendChild(detailBtn);
 
       if (hasValidCoords(place)) {
+        const nearbyBtn = document.createElement("button");
+        nearbyBtn.type = "button";
+        nearbyBtn.className = "link-btn";
+        nearbyBtn.textContent = t("nearbyBtn");
+        nearbyBtn.addEventListener("click", () => {
+          state.nearbyAnchorId = place.stopId;
+          state.nearbyDismissedQuery = null;
+          renderNearbySection(getFilteredPlaces());
+          if (dom.nearbySection && !dom.nearbySection.hidden) {
+            dom.nearbySection.scrollIntoView({ behavior: "smooth", block: "nearest" });
+          }
+        });
+        actions.appendChild(nearbyBtn);
+
         const focusBtn = document.createElement("button");
         focusBtn.type = "button";
         focusBtn.className = "link-btn";
@@ -2017,8 +2167,18 @@
       dom.btnResetFiltersInline.addEventListener("click", resetAllFilters);
     }
 
+    if (dom.btnCloseNearby) {
+      dom.btnCloseNearby.addEventListener("click", () => {
+        state.nearbyAnchorId = null;
+        state.nearbyDismissedQuery = state.searchQuery.trim() || null;
+        if (dom.nearbySection) dom.nearbySection.hidden = true;
+      });
+    }
+
     dom.searchInput.addEventListener("input", () => {
       state.activeCourseId = null;
+      state.nearbyAnchorId = null;
+      state.nearbyDismissedQuery = null;
       state.searchQuery = dom.searchInput.value;
       dom.btnClearSearch.hidden = state.searchQuery.length === 0;
       renderCoursePresets();
@@ -2029,6 +2189,8 @@
 
     dom.btnClearSearch.addEventListener("click", () => {
       state.searchQuery = "";
+      state.nearbyAnchorId = null;
+      state.nearbyDismissedQuery = null;
       dom.searchInput.value = "";
       dom.btnClearSearch.hidden = true;
       renderPlacesList();
