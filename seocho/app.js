@@ -408,6 +408,12 @@
 
     wrapper.classList.add("has-photo");
 
+    const creditText = String(place.imageCredit ?? "").trim() || place.source || "";
+    const isNoCropLicense = /[34]\s*유형/.test(creditText);
+    if (isNoCropLicense) {
+      wrapper.classList.add("place-media--no-crop");
+    }
+
     const img = document.createElement("img");
     img.className = "place-media-img";
     img.src = safeUrl;
@@ -415,16 +421,15 @@
     img.loading = "lazy";
     img.decoding = "async";
 
-    const creditText = String(place.imageCredit ?? "").trim() || place.source || "";
     let creditEl = null;
     if (creditText) {
-      creditEl = document.createElement("span");
+      creditEl = document.createElement("div");
       creditEl.className = "place-media-credit";
       creditEl.textContent = `${t("photoCreditPrefix")}${creditText}`;
     }
 
     img.addEventListener("error", () => {
-      wrapper.classList.remove("has-photo");
+      wrapper.classList.remove("has-photo", "place-media--no-crop");
       wrapper.innerHTML = "";
       wrapper.appendChild(
         buildHanjiPlaceholder(place, t("photoError"))
