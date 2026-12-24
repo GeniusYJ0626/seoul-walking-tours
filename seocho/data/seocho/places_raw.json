@@ -135,8 +135,8 @@
       "lat": 37.496478,
       "lng": 127.004042,
       "summary": "관광지 · 서울 서초구 반포동 산59-1",
-      "imageUrl": "",
-      "imageCredit": "",
+      "imageUrl": "./images/montmartre-park.webp",
+      "imageCredit": "Wikimedia Commons · Clément Chevallier · CC BY-SA 4.0",
       "source": "한국관광공사 TourAPI",
       "updatedAt": "2026-12-19T15:26:21+09:00",
       "officialUrl": "",
@@ -144,7 +144,8 @@
       "officialHours": "상시 개방",
       "officialClosed": "연중무휴",
       "officialFee": "",
-      "subArea": "반포·고속터미널"
+      "subArea": "반포·고속터미널",
+      "imageSourceUrl": "https://commons.wikimedia.org/wiki/File:Parc_Montmartre_(Seorae_Village).jpg"
     },
     {
       "stopId": "tourapi-753983",
@@ -876,8 +877,8 @@
       "lat": 37.49325,
       "lng": 126.98965,
       "summary": "오랜 역사를 지닌 방배동 특유의 고즈넉한 카페와 레스토랑이 모인 골목길",
-      "imageUrl": "",
-      "imageCredit": "",
+      "imageUrl": "./images/bangbae-cafe-street.webp",
+      "imageCredit": "서울연구원 서울연구데이터서비스 · 공공누리 1유형",
       "source": "서초구청 관광 안내",
       "updatedAt": "2026-12-19T15:26:21+09:00",
       "officialUrl": "",
@@ -885,7 +886,8 @@
       "officialHours": "",
       "officialClosed": "",
       "officialFee": "",
-      "subArea": "방배·서리풀"
+      "subArea": "방배·서리풀",
+      "imageSourceUrl": "https://data.si.re.kr/photo/06O02204Dd50000"
     },
     {
       "stopId": "tourapi-seocho-bangbae-saigil",
@@ -1050,8 +1052,8 @@
       "lat": 37.492602,
       "lng": 127.005199,
       "summary": "법의 의미와 역사, 법원의 역할을 소개하고 모의재판 법정·어린이 법체험실을 운영하는 사법 전시 공간.",
-      "imageUrl": "",
-      "imageCredit": "",
+      "imageUrl": "./images/supreme-court.webp",
+      "imageCredit": "Wikimedia Commons · Seoul Institute · CC BY 4.0",
       "source": "서초구청 관광 안내",
       "updatedAt": "2026-12-20T00:12:01+09:00",
       "officialUrl": "https://www.scourt.go.kr",
@@ -1059,7 +1061,8 @@
       "officialHours": "09:30~17:30",
       "officialClosed": "매주 토요일~일요일 / 국경일 등 공휴일",
       "officialFee": "",
-      "subArea": "서초 법조·강남역"
+      "subArea": "서초 법조·강남역",
+      "imageSourceUrl": "https://commons.wikimedia.org/wiki/File:Supreme_Court_of_Korea_(2020).jpg"
     },
     {
       "stopId": "seocho-spo-museum",
@@ -1156,15 +1159,16 @@
       "lng": 126.988698,
       "source": "서초 지역사 · 향토자료",
       "summary": "조선시대 한양에서 과천·수원을 거쳐 삼남 지방으로 이어지던 삼남대로의 관문 고개",
-      "imageUrl": "",
-      "imageCredit": "",
+      "imageUrl": "./images/namtaeryeong-stone.webp",
+      "imageCredit": "Wikimedia Commons · 최광모 · CC BY-SA 4.0",
       "officialUrl": "",
       "tel": "",
       "officialHours": "상시 개방 (야외)",
       "officialClosed": "연중무휴",
       "officialFee": "무료",
       "updatedAt": "2026-12-20T14:47:29+09:00",
-      "subArea": "방배·서리풀"
+      "subArea": "방배·서리풀",
+      "imageSourceUrl": "https://commons.wikimedia.org/wiki/File:20150217%EB%82%A8%ED%83%9C%EB%A0%B9_%EC%98%9B%EA%B8%B8_%ED%91%9C%EC%84%9D30.jpg"
     },
     {
       "stopId": "seocho-bangbae-forest-library",
@@ -1261,15 +1265,16 @@
       "lng": 127.013471,
       "source": "국가기록원 · 서울시",
       "summary": "1995년 6월 29일 삼풍백화점 붕괴 사고가 발생한 자리(현 주상복합단지, 위령탑은 양재 매헌시민의숲)",
-      "imageUrl": "",
-      "imageCredit": "",
+      "imageUrl": "./images/sampoong-site-acrovista.webp",
+      "imageCredit": "Wikimedia Commons · LERK · CC BY-SA 4.0",
       "officialUrl": "",
       "tel": "",
       "officialHours": "상시 개방 (야외)",
       "officialClosed": "연중무휴",
       "officialFee": "무료",
       "updatedAt": "2026-12-20T16:39:15+09:00",
-      "subArea": "서초 법조·강남역"
+      "subArea": "서초 법조·강남역",
+      "imageSourceUrl": "https://commons.wikimedia.org/wiki/File:Seocho-dong_Acrovista_20181123_140840.jpg"
     },
     {
       "stopId": "seocho-nuedari-bridge",
@@ -1282,15 +1287,16 @@
       "lng": 127.005251,
       "source": "서초구청 관광 안내",
       "summary": "2009년 11월 19일 개통한 길이 80m의 누에고치 모양 보도교로 몽마르뜨공원과 서리풀공원을 연결",
-      "imageUrl": "",
-      "imageCredit": "",
+      "imageUrl": "./images/nuedari.webp",
+      "imageCredit": "서울연구원 서울연구데이터서비스 · 공공누리 1유형",
       "officialUrl": "",
       "tel": "",
       "officialHours": "상시 개방 (야외)",
       "officialClosed": "연중무휴",
       "officialFee": "무료",
       "updatedAt": "2026-12-20T16:39:15+09:00",
-      "subArea": "반포·고속터미널"
+      "subArea": "반포·고속터미널",
+      "imageSourceUrl": "https://data.si.re.kr/photo/06O00605Dc60000"
     },
     {
       "stopId": "heritage-seocho-jamwon-ferry",
@@ -1345,15 +1351,16 @@
       "lng": 127.016546,
       "source": "서초구청 관광 안내",
       "summary": "조선시대 경강 3진의 하나였던 한강진과 이어지던 남단 길목으로, 1969년 한남대교 건설로 경부고속도로와 연결",
-      "imageUrl": "",
-      "imageCredit": "",
+      "imageUrl": "./images/hannam-bridge.webp",
+      "imageCredit": "Wikimedia Commons · Christian Bolz (크리스티안 볼츠) · CC BY-SA 4.0",
       "officialUrl": "",
       "tel": "",
       "officialHours": "상시 개방 (야외)",
       "officialClosed": "연중무휴",
       "officialFee": "무료",
       "updatedAt": "2026-12-20T16:47:21+09:00",
-      "subArea": "잠원 한강·나루"
+      "subArea": "잠원 한강·나루",
+      "imageSourceUrl": "https://commons.wikimedia.org/wiki/File:Hannam_Bridge_in_Winter.jpg"
     },
     {
       "stopId": "heritage-seocho-eongubi-park",
@@ -1387,15 +1394,16 @@
       "lng": 126.996738,
       "source": "서울미래유산",
       "summary": "1976년 7월 15일 완공되어 서울미래유산(2013-224)으로 선정된 반포대교 하단의 잠수식 교량",
-      "imageUrl": "",
-      "imageCredit": "",
+      "imageUrl": "./images/jamsugyo.webp",
+      "imageCredit": "Wikimedia Commons · Jaeseop An · CC BY-SA 3.0",
       "officialUrl": "",
       "tel": "",
       "officialHours": "상시 개방 (야외)",
       "officialClosed": "연중무휴 (한강 수위 상승 시 통제)",
       "officialFee": "무료",
       "updatedAt": "2026-12-20T16:47:21+09:00",
-      "subArea": "반포·고속터미널"
+      "subArea": "반포·고속터미널",
+      "imageSourceUrl": "https://commons.wikimedia.org/wiki/File:Hangang_Park_(69068419).jpeg"
     },
     {
       "stopId": "seocho-express-bus-terminal",
@@ -1408,15 +1416,16 @@
       "lng": 127.005657,
       "source": "서울미래유산",
       "summary": "서울미래유산(2013-132)으로 선정된 강남·서초 광역 교통 거점",
-      "imageUrl": "",
-      "imageCredit": "",
+      "imageUrl": "./images/express-bus-terminal.webp",
+      "imageCredit": "Wikimedia Commons · 이강철 · CC BY-SA 4.0",
       "officialUrl": "",
       "tel": "",
       "officialHours": "",
       "officialClosed": "",
       "officialFee": "",
       "updatedAt": "2026-12-20T16:47:21+09:00",
-      "subArea": "반포·고속터미널"
+      "subArea": "반포·고속터미널",
+      "imageSourceUrl": "https://commons.wikimedia.org/wiki/File:Seoul_Express_Bus_Terminal.jpg"
     },
     {
       "stopId": "heritage-seocho-dogumeori",
@@ -1639,15 +1648,16 @@
       "lng": 127.053344,
       "source": "서초구청 · 《서울 洞의 역사》",
       "summary": "염곡동 지명의 배경이 된 염통골 옛 마을과 옴우물(오두물·웃물) 터",
-      "imageUrl": "",
-      "imageCredit": "",
+      "imageUrl": "./images/yeomgok-otumul.webp",
+      "imageCredit": "Wikimedia Commons · Ojye00 · CC BY-SA 3.0",
       "officialUrl": "https://www.seocho.go.kr/site/seocho/04/10404060400002015070703.jsp",
       "tel": "",
       "officialHours": "상시 개방 (야외)",
       "officialClosed": "연중무휴",
       "officialFee": "무료",
       "updatedAt": "2026-12-20T17:07:48+09:00",
-      "subArea": "내곡·헌인릉"
+      "subArea": "내곡·헌인릉",
+      "imageSourceUrl": "https://commons.wikimedia.org/wiki/File:%EC%98%BB%EC%9A%B0%EB%AC%BC.jpg"
     },
     {
       "stopId": "heritage-seocho-tapseong-village",
