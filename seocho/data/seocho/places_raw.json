@@ -144,8 +144,7 @@
       "officialHours": "상시 개방",
       "officialClosed": "연중무휴",
       "officialFee": "",
-      "subArea": "반포·고속터미널",
-      "imageSourceUrl": "https://commons.wikimedia.org/wiki/File:Parc_Montmartre_(Seorae_Village).jpg"
+      "subArea": "반포·고속터미널"
     },
     {
       "stopId": "tourapi-753983",
@@ -829,7 +828,7 @@
       "stopId": "tourapi-seocho-gangnam-mall",
       "title": "강남역 지하쇼핑센터",
       "category": "쇼핑",
-      "address": "서울특별시 서초구 강남대로 지하 396 (서초동)",
+      "address": "서울특별시 강남구 강남대로 지하 396 (역삼동, 강남역 · 서초동 경계 접경)",
       "dong": "서초동",
       "zone": "서초·예술의전당권",
       "lat": 37.497942,
@@ -886,8 +885,7 @@
       "officialHours": "",
       "officialClosed": "",
       "officialFee": "",
-      "subArea": "방배·서리풀",
-      "imageSourceUrl": "https://data.si.re.kr/photo/06O02204Dd50000"
+      "subArea": "방배·서리풀"
     },
     {
       "stopId": "tourapi-seocho-bangbae-saigil",
@@ -1061,8 +1059,7 @@
       "officialHours": "09:30~17:30",
       "officialClosed": "매주 토요일~일요일 / 국경일 등 공휴일",
       "officialFee": "",
-      "subArea": "서초 법조·강남역",
-      "imageSourceUrl": "https://commons.wikimedia.org/wiki/File:Supreme_Court_of_Korea_(2020).jpg"
+      "subArea": "서초 법조·강남역"
     },
     {
       "stopId": "seocho-spo-museum",
@@ -1080,8 +1077,8 @@
       "updatedAt": "2026-12-20T00:12:01+09:00",
       "officialUrl": "https://www.spo.go.kr",
       "tel": "02-3480-2107",
-      "officialHours": "10:00, 14:00 (15명 이상 단체·초4 이상 예약제)",
-      "officialClosed": "매주 토요일 / 공휴일",
+      "officialHours": "방문 전 공식 안내 확인",
+      "officialClosed": "방문 전 공식 안내 확인",
       "officialFee": "",
       "subArea": "서초 법조·강남역"
     },
@@ -1167,8 +1164,7 @@
       "officialClosed": "연중무휴",
       "officialFee": "무료",
       "updatedAt": "2026-12-20T14:47:29+09:00",
-      "subArea": "방배·서리풀",
-      "imageSourceUrl": "https://commons.wikimedia.org/wiki/File:20150217%EB%82%A8%ED%83%9C%EB%A0%B9_%EC%98%9B%EA%B8%B8_%ED%91%9C%EC%84%9D30.jpg"
+      "subArea": "방배·서리풀"
     },
     {
       "stopId": "seocho-bangbae-forest-library",
@@ -1273,8 +1269,7 @@
       "officialClosed": "연중무휴",
       "officialFee": "무료",
       "updatedAt": "2026-12-20T16:39:15+09:00",
-      "subArea": "서초 법조·강남역",
-      "imageSourceUrl": "https://commons.wikimedia.org/wiki/File:Seocho-dong_Acrovista_20181123_140840.jpg"
+      "subArea": "서초 법조·강남역"
     },
     {
       "stopId": "seocho-nuedari-bridge",
@@ -1295,8 +1290,7 @@
       "officialClosed": "연중무휴",
       "officialFee": "무료",
       "updatedAt": "2026-12-20T16:39:15+09:00",
-      "subArea": "반포·고속터미널",
-      "imageSourceUrl": "https://data.si.re.kr/photo/06O00605Dc60000"
+      "subArea": "반포·고속터미널"
     },
     {
       "stopId": "heritage-seocho-jamwon-ferry",
@@ -1359,8 +1353,7 @@
       "officialClosed": "연중무휴",
       "officialFee": "무료",
       "updatedAt": "2026-12-20T16:47:21+09:00",
-      "subArea": "잠원 한강·나루",
-      "imageSourceUrl": "https://commons.wikimedia.org/wiki/File:Hannam_Bridge_in_Winter.jpg"
+      "subArea": "잠원 한강·나루"
     },
     {
       "stopId": "heritage-seocho-eongubi-park",
@@ -1402,8 +1395,7 @@
       "officialClosed": "연중무휴 (한강 수위 상승 시 통제)",
       "officialFee": "무료",
       "updatedAt": "2026-12-20T16:47:21+09:00",
-      "subArea": "반포·고속터미널",
-      "imageSourceUrl": "https://commons.wikimedia.org/wiki/File:Hangang_Park_(69068419).jpeg"
+      "subArea": "반포·고속터미널"
     },
     {
       "stopId": "seocho-express-bus-terminal",
@@ -1424,8 +1416,7 @@
       "officialClosed": "",
       "officialFee": "",
       "updatedAt": "2026-12-20T16:47:21+09:00",
-      "subArea": "반포·고속터미널",
-      "imageSourceUrl": "https://commons.wikimedia.org/wiki/File:Seoul_Express_Bus_Terminal.jpg"
+      "subArea": "반포·고속터미널"
     },
     {
       "stopId": "heritage-seocho-dogumeori",
@@ -1494,7 +1485,7 @@
       "stopId": "heritage-seocho-sindong-office",
       "title": "옛 신동출장소 (현 서초문화예술정보학교)",
       "category": "역사유적",
-      "address": "서울특별시 서초구 강남대로47길 일대 (서초2동, 현 서초문화예술정보학교)",
+      "address": "서울특별시 서초구 남부순환로347길 69 (서초동, 현 서초문화예술정보학교)",
       "dong": "서초동",
       "zone": "서초·예술의전당권",
       "lat": 37.487717,
@@ -1656,15 +1647,14 @@
       "officialClosed": "연중무휴",
       "officialFee": "무료",
       "updatedAt": "2026-12-20T17:07:48+09:00",
-      "subArea": "내곡·헌인릉",
-      "imageSourceUrl": "https://commons.wikimedia.org/wiki/File:%EC%98%BB%EC%9A%B0%EB%AC%BC.jpg"
+      "subArea": "내곡·헌인릉"
     },
     {
       "stopId": "heritage-seocho-tapseong-village",
       "title": "탑성마을(탑골)",
       "category": "역사유적",
-      "address": "서울특별시 서초구 내곡동 탑성마을 일대",
-      "dong": "내곡동",
+      "address": "서울특별시 서초구 염곡동 탑성마을 일대 (탑성말길 일대)",
+      "dong": "염곡동",
       "zone": "내곡·헌인릉권",
       "lat": 37.457293,
       "lng": 127.056962,

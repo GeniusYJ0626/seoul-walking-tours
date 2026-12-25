@@ -122,7 +122,11 @@
       "showTrailStops": "경유지 보기 ▾",
       "hideTrailStops": "경유지 접기 ▴",
       "footerArchiveBase": "자료 기준 2026-12 · 서초 도보 답사 아카이브 (초안)",
-      "footerFeedbackNotice": "오류 제보·수정 요청 안내"
+      "footerFeedbackNotice": "오류 제보·수정 요청 안내",
+      "pinAsStart": "출발로 고정",
+      "pinnedStart": "출발 고정됨",
+      "toastStartPinned": "'{title}'을(를) 1번 출발지로 고정했습니다.",
+      "toastStartUnpinned": "출발지 고정을 해제하고 자동 최적 경로로 돌아왔습니다."
     },
     "en": {
       "pageTitle": "Seocho Walking Tours · Pick Your Route",
@@ -239,7 +243,11 @@
       "showTrailStops": "Show Stops ▾",
       "hideTrailStops": "Hide Stops ▴",
       "footerArchiveBase": "Data as of 2026-12 · Seocho Walking Archive (Draft)",
-      "footerFeedbackNotice": "Report an error / request edits"
+      "footerFeedbackNotice": "Report an error / request edits",
+      "pinAsStart": "Set as start",
+      "pinnedStart": "Pinned start",
+      "toastStartPinned": "Pinned '{title}' as Stop #1.",
+      "toastStartUnpinned": "Start pin cleared. Restored automatic optimal route."
     },
     "ja": {
       "pageTitle": "瑞草区ウォーキングツアー · マイコース作成",
@@ -356,7 +364,11 @@
       "showTrailStops": "経由地を見る ▾",
       "hideTrailStops": "経由地を閉じる ▴",
       "footerArchiveBase": "資料基準 2026-12 · 瑞草徒歩踏査アーカイブ (草案)",
-      "footerFeedbackNotice": "誤り報告・修正依頼のご案内"
+      "footerFeedbackNotice": "誤り報告・修正依頼のご案内",
+      "pinAsStart": "出発地に固定",
+      "pinnedStart": "出発地固定中",
+      "toastStartPinned": "「{title}」を1番出発地に固定しました。",
+      "toastStartUnpinned": "出発地の固定を解除し、自動最適ルートに戻しました。"
     },
     "zh": {
       "pageTitle": "瑞草区徒步导览 · 自由选线",
@@ -473,7 +485,11 @@
       "showTrailStops": "查看途经点 ▾",
       "hideTrailStops": "收起途经点 ▴",
       "footerArchiveBase": "资料基准 2026-12 · 瑞草徒步踏查档案 (草案)",
-      "footerFeedbackNotice": "纠错反馈·修改请求说明"
+      "footerFeedbackNotice": "纠错反馈·修改请求说明",
+      "pinAsStart": "设为起点",
+      "pinnedStart": "已固定起点",
+      "toastStartPinned": "已将“{title}”固定为第1站起点。",
+      "toastStartUnpinned": "已取消起点固定，恢复自动最优路线。"
     }
   },
   "zones": {

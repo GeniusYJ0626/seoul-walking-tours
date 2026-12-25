@@ -136,6 +136,7 @@
     activeCourseId: null,
     activeDetailStopId: null,
     selectedIds: [], // 사용자가 선택한 순서대로 고정 stopId 보관
+    pinnedStartId: null, // 사용자가 1번 출발지로 고정한 stopId (null이면 자동 최적 출발지)
     visitedIds: new Set(),
     activeZone: "전체",
     activeThemes: new Set(),
@@ -620,8 +621,18 @@
     return route;
   }
 
-  function optimizeRouteIds(stopIds) {
-    if (!Array.isArray(stopIds) || stopIds.length <= 2) {
+  function optimizeRouteIds(stopIds, pinnedStartId = state.pinnedStartId) {
+    if (!Array.isArray(stopIds) || stopIds.length <= 1) {
+      return Array.isArray(stopIds) ? stopIds.slice() : [];
+    }
+
+    const validPinnedId =
+      pinnedStartId && stopIds.includes(pinnedStartId) ? pinnedStartId : null;
+
+    if (stopIds.length === 2) {
+      if (validPinnedId && stopIds[0] !== validPinnedId) {
+        return [validPinnedId, stopIds[0]];
+      }
       return stopIds.slice();
     }
 
@@ -637,12 +648,34 @@
       }
     }
 
+    const pinnedPlace = validPinnedId
+      ? withCoords.find((p) => p.stopId === validPinnedId) || null
+      : null;
+
     if (withCoords.length <= 2) {
-      return [...withCoords.map((p) => p.stopId), ...withoutCoords];
+      let orderedCoords = withCoords.map((p) => p.stopId);
+      if (pinnedPlace && orderedCoords[0] !== pinnedPlace.stopId) {
+        orderedCoords = [
+          pinnedPlace.stopId,
+          ...orderedCoords.filter((id) => id !== pinnedPlace.stopId),
+        ];
+      }
+      if (validPinnedId && !pinnedPlace) {
+        return [
+          validPinnedId,
+          ...orderedCoords,
+          ...withoutCoords.filter((id) => id !== validPinnedId),
+        ];
+      }
+      return [...orderedCoords, ...withoutCoords];
     }
 
     const firstPickedId = withCoords[0].stopId;
-    const candidateStarts = withCoords.length <= 25 ? withCoords : [withCoords[0]];
+    const candidateStarts = pinnedPlace
+      ? [pinnedPlace]
+      : withCoords.length <= 25
+      ? withCoords
+      : [withCoords[0]];
 
     let bestRoute = null;
     let bestDist = Infinity;
@@ -675,15 +708,23 @@
       }
     }
 
-    // 사용자가 처음 고른 출발점이 뒤쪽 끝과 더 가까우면 방향을 반전해 자연스럽게 시작
-    if (bestRoute && bestRoute.length >= 2) {
+    // 출발지 고정이 없을 때만: 처음 고른 출발점이 뒤쪽 끝과 더 가까우면 방향을 반전해 자연스럽게 시작
+    if (!pinnedPlace && bestRoute && bestRoute.length >= 2) {
       const idx = bestRoute.findIndex((p) => p.stopId === firstPickedId);
       if (idx > bestRoute.length / 2) {
         bestRoute = bestRoute.slice().reverse();
       }
     }
 
-    return [...(bestRoute || withCoords).map((p) => p.stopId), ...withoutCoords];
+    const orderedWithCoords = (bestRoute || withCoords).map((p) => p.stopId);
+    if (validPinnedId && !pinnedPlace) {
+      return [
+        validPinnedId,
+        ...orderedWithCoords,
+        ...withoutCoords.filter((id) => id !== validPinnedId),
+      ];
+    }
+    return [...orderedWithCoords, ...withoutCoords];
   }
 
   function baseStayMinutes(place) {
@@ -776,32 +817,86 @@
     }
   }
 
-  /* ===== URL 해시 (#s=stopId1,stopId2) 동기화 ===== */
-  function readSelectedIdsFromHash() {
-    const hash = window.location.hash || "";
-    const match = hash.match(/#s=([^&]+)/);
-    if (!match) return [];
+  /* ===== URL 해시 (#s=stopId1,stopId2&d=YYYY-MM-DD&t=HH:MM&start=stopId1) 동기화 ===== */
+  function isValidDateString(str) {
+    if (!/^\d{4}-\d{2}-\d{2}$/.test(String(str || ""))) return false;
+    const [y, m, d] = str.split("-").map(Number);
+    const dt = new Date(y, m - 1, d);
+    return (
+      !Number.isNaN(dt.getTime()) &&
+      dt.getFullYear() === y &&
+      dt.getMonth() === m - 1 &&
+      dt.getDate() === d
+    );
+  }
 
-    const rawIds = match[1]
-      .split(",")
-      .map((token) => {
-        try {
-          return decodeURIComponent(token.trim());
-        } catch {
-          return token.trim();
-        }
-      })
-      .filter(Boolean);
+  function isValidTimeString(str) {
+    return /^([01]\d|2[0-3]):[0-5]\d$/.test(String(str || ""));
+  }
+
+  function decodeHashToken(token) {
+    try {
+      return decodeURIComponent(String(token || "").trim());
+    } catch {
+      return String(token || "").trim();
+    }
+  }
+
+  function readStateFromHash() {
+    const rawHash = (window.location.hash || "").replace(/^#/, "");
+    const params = new Map();
+    if (rawHash) {
+      for (const part of rawHash.split("&")) {
+        const eqIdx = part.indexOf("=");
+        if (eqIdx <= 0) continue;
+        const key = part.slice(0, eqIdx).trim();
+        const val = part.slice(eqIdx + 1);
+        if (key) params.set(key, val);
+      }
+    }
 
     const validUnique = [];
     const seen = new Set();
-    for (const id of rawIds) {
-      if (state.placeById.has(id) && !seen.has(id)) {
-        seen.add(id);
-        validUnique.push(id);
+    const sRaw = params.get("s") || "";
+    if (sRaw) {
+      for (const token of sRaw.split(",")) {
+        const id = decodeHashToken(token);
+        if (id && state.placeById.has(id) && !seen.has(id)) {
+          seen.add(id);
+          validUnique.push(id);
+        }
       }
     }
-    return validUnique;
+
+    const dRaw = decodeHashToken(params.get("d") || "");
+    const tRaw = decodeHashToken(params.get("t") || "");
+    const startRaw = decodeHashToken(params.get("start") || "");
+
+    const visitDate = isValidDateString(dRaw) ? dRaw : getTodayDateString();
+    const startTime = isValidTimeString(tRaw) ? tRaw : "10:00";
+    const pinnedStartId =
+      startRaw && validUnique.length >= 2 && validUnique.includes(startRaw)
+        ? startRaw
+        : null;
+
+    return {
+      selectedIds: validUnique,
+      visitDate,
+      startTime,
+      pinnedStartId,
+    };
+  }
+
+  function applyStateFromHash() {
+    const parsed = readStateFromHash();
+    state.selectedIds = parsed.selectedIds;
+    state.visitDate = parsed.visitDate;
+    state.startTime = parsed.startTime;
+    state.pinnedStartId = parsed.pinnedStartId;
+
+    if (dom.visitDateInput) dom.visitDateInput.value = state.visitDate;
+    if (dom.exploreVisitDateInput) dom.exploreVisitDateInput.value = state.visitDate;
+    if (dom.startTimeInput) dom.startTimeInput.value = state.startTime;
   }
 
   function writeSelectedIdsToHash() {
@@ -812,7 +907,21 @@
       return;
     }
     const encoded = state.selectedIds.map((id) => encodeURIComponent(id)).join(",");
-    history.replaceState(currentState, "", `${baseUrl}#s=${encoded}`);
+    const parts = [`s=${encoded}`];
+    if (isValidDateString(state.visitDate)) {
+      parts.push(`d=${encodeURIComponent(state.visitDate)}`);
+    }
+    if (isValidTimeString(state.startTime)) {
+      parts.push(`t=${encodeURIComponent(state.startTime)}`);
+    }
+    if (
+      state.pinnedStartId &&
+      state.selectedIds.length >= 2 &&
+      state.selectedIds.includes(state.pinnedStartId)
+    ) {
+      parts.push(`start=${encodeURIComponent(state.pinnedStartId)}`);
+    }
+    history.replaceState(currentState, "", `${baseUrl}#${parts.join("&")}`);
   }
 
   /* ===== 필터링 ===== */
@@ -1389,7 +1498,8 @@
           return;
         }
         state.activeCourseId = course.courseId;
-        state.selectedIds = optimizeRouteIds(resolvedIds);
+        state.pinnedStartId = null;
+        state.selectedIds = optimizeRouteIds(resolvedIds, null);
         state.activeZone = "전체";
         state.activeThemes.clear();
         state.activeDong = "전체";
@@ -1959,6 +2069,9 @@
 
       top.append(titleGroup, time);
 
+      const metaRow = document.createElement("div");
+      metaRow.className = "schedule-meta-row";
+
       const meta = document.createElement("div");
       meta.className = "schedule-meta";
       const moveText =
@@ -1969,8 +2082,34 @@
               km: (item.legMeters / 1000).toFixed(1),
             });
       meta.textContent = `${t("scheduleStay", { min: item.stayMinutes })} · ${moveText} · ${tDong(item.place.dong)}`;
+      metaRow.appendChild(meta);
 
-      body.append(top, meta);
+      if (schedule.entries.length >= 2) {
+        const isPinned = state.pinnedStartId === item.place.stopId;
+        const pinBtn = document.createElement("button");
+        pinBtn.type = "button";
+        pinBtn.className = isPinned ? "schedule-pin-btn is-pinned" : "schedule-pin-btn";
+        pinBtn.textContent = isPinned ? t("pinnedStart") : t("pinAsStart");
+        pinBtn.setAttribute("aria-pressed", String(isPinned));
+        pinBtn.addEventListener("click", () => {
+          if (state.pinnedStartId === item.place.stopId) {
+            state.pinnedStartId = null;
+            state.selectedIds = optimizeRouteIds(state.selectedIds, null);
+            writeSelectedIdsToHash();
+            renderAll();
+            showToast(t("toastStartUnpinned"));
+          } else {
+            state.pinnedStartId = item.place.stopId;
+            state.selectedIds = optimizeRouteIds(state.selectedIds, state.pinnedStartId);
+            writeSelectedIdsToHash();
+            renderAll();
+            showToast(t("toastStartPinned", { title: tPlaceTitle(item.place) }));
+          }
+        });
+        metaRow.appendChild(pinBtn);
+      }
+
+      body.append(top, metaRow);
       row.append(orderBadge, body);
       dom.scheduleList.appendChild(row);
     }
@@ -2305,11 +2444,17 @@
     let wasAdded = false;
     if (idx >= 0) {
       state.selectedIds.splice(idx, 1);
+      if (state.pinnedStartId === stopId) {
+        state.pinnedStartId = null;
+      }
     } else {
       state.selectedIds.push(stopId);
       wasAdded = true;
     }
-    state.selectedIds = optimizeRouteIds(state.selectedIds);
+    if (state.selectedIds.length < 2) {
+      state.pinnedStartId = null;
+    }
+    state.selectedIds = optimizeRouteIds(state.selectedIds, state.pinnedStartId);
     writeSelectedIdsToHash();
     renderAll();
 
@@ -2432,6 +2577,7 @@
       state.visitDate = nextDate || getTodayDateString();
       if (dom.visitDateInput) dom.visitDateInput.value = state.visitDate;
       if (dom.exploreVisitDateInput) dom.exploreVisitDateInput.value = state.visitDate;
+      if (state.selectedIds.length > 0) writeSelectedIdsToHash();
       renderSchedule();
       renderMetrics();
       renderPlacesList();
@@ -2454,6 +2600,7 @@
     if (dom.btnReverseRoute) {
       dom.btnReverseRoute.addEventListener("click", () => {
         if (state.selectedIds.length < 2) return;
+        state.pinnedStartId = null;
         state.selectedIds.reverse();
         writeSelectedIdsToHash();
         renderAll();
@@ -2475,6 +2622,7 @@
 
     dom.startTimeInput.addEventListener("change", () => {
       state.startTime = dom.startTimeInput.value || "10:00";
+      if (state.selectedIds.length > 0) writeSelectedIdsToHash();
       renderSchedule();
       renderMetrics();
     });
@@ -2489,6 +2637,7 @@
         return;
       }
       state.activeCourseId = null;
+      state.pinnedStartId = null;
       state.selectedIds = [];
       writeSelectedIdsToHash();
       renderAll();
@@ -2510,7 +2659,7 @@
     });
 
     window.addEventListener("hashchange", () => {
-      state.selectedIds = readSelectedIdsFromHash();
+      applyStateFromHash();
       renderAll();
     });
 
@@ -2593,7 +2742,7 @@
       dom.dataMeta.textContent = `데이터 기준: 공공데이터 정제본 · 총 ${totalCount}곳 (실사진 ${photoCount}곳) · 갱신 ${updated}`;
 
       renderCoursePresets();
-      state.selectedIds = readSelectedIdsFromHash();
+      applyStateFromHash();
       renderAll();
     } catch (error) {
       showBanner(
